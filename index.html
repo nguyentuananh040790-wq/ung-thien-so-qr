@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Ứng Thiên Số — Chuyển đổi số xã Ứng Thiên - Hà Nội</title>
+<meta property="og:title" content="Ứng Thiên Số — Chuyển đổi số xã Ứng Thiên - Hà Nội">
+<meta property="og:description" content="Mở trực tiếp Fanpage Ứng Thiên Số trên ứng dụng Facebook để nhận hướng dẫn VNeID, iHanoi, Dịch vụ công và cảnh báo lừa đảo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    font-family: 'Noto Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(160deg, #0B4F9E 0%, #072754 100%);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 20px;
+  }
+  .card {
+    width: 100%;
+    max-width: 420px;
+    background: #FFFFFF;
+    color: #111827;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    text-align: center;
+  }
+  .top-banner {
+    background: linear-gradient(135deg, #0B4F9E 0%, #072754 100%);
+    padding: 28px 24px 22px;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(0, 212, 255, 0.16);
+    border: 1px solid rgba(0, 212, 255, 0.45);
+    color: #E0F7FF;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .top-banner h1 { font-size: 30px; font-weight: 800; color: #F5B700; letter-spacing: 0.03em; }
+  .top-banner p { font-size: 14px; color: #D9E8FF; margin-top: 6px; font-weight: 500; }
+  .stripe { height: 8px; display: flex; }
+  .stripe-red { flex: 65; background: #C81E1E; }
+  .stripe-gold { flex: 35; background: #F5B700; }
+  .body { padding: 26px 24px 28px; }
+  .status { font-size: 15px; color: #334155; line-height: 1.55; margin-bottom: 22px; }
+  .status strong { color: #0B4F9E; }
+  .btn-primary {
+    display: block; width: 100%;
+    background: linear-gradient(90deg, #0B4F9E 0%, #1463BD 100%);
+    color: #FFFFFF; text-decoration: none;
+    font-size: 17px; font-weight: 800;
+    padding: 16px 20px; border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(11, 79, 158, 0.3);
+    margin-bottom: 12px;
+  }
+  .btn-secondary {
+    display: block; width: 100%;
+    background: #F1F5F9; color: #1E293B; text-decoration: none;
+    font-size: 15px; font-weight: 700; padding: 13px 18px; border-radius: 12px;
+  }
+  .hint { margin-top: 18px; font-size: 13px; color: #475569; line-height: 1.5; }
+  .footer {
+    background: #F8FAFC; border-top: 1px solid #E2E8F0;
+    padding: 14px 20px; font-size: 12.5px; font-weight: 700; color: #072754;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="top-banner">
+      <div class="badge">Chuyển đổi số xã Ứng Thiên</div>
+      <h1>ỨNG THIÊN SỐ</h1>
+      <p>Chuyển đổi số xã Ứng Thiên - Hà Nội</p>
+    </div>
+    <div class="stripe"><div class="stripe-red"></div><div class="stripe-gold"></div></div>
+    <div class="body">
+      <p class="status" id="statusText">Đang mở trực tiếp ứng dụng <strong>Facebook</strong> tới Fanpage <strong>Ứng Thiên Số</strong>...</p>
+      <a id="openAppBtn" class="btn-primary" href="https://www.facebook.com/ungthientech">Mở ứng dụng Facebook &amp; Theo dõi</a>
+      <a class="btn-secondary" href="https://www.facebook.com/ungthientech">Mở bằng trình duyệt web</a>
+      <p class="hint">Khi ứng dụng Facebook mở ra, bà con chỉ cần chạm nút <strong>Theo dõi</strong> để nhận hướng dẫn VNeID, iHanoi, Dịch vụ công và cảnh báo lừa đảo miễn phí.</p>
+    </div>
+    <div class="footer">ĐẢNG ỦY XÃ ỨNG THIÊN &nbsp;|&nbsp; fb.com/ungthientech</div>
+  </div>
+<script>
+(function () {
+  var PAGE_ID = "2319281481645559";
+  var WEB_URL = "https://www.facebook.com/ungthientech";
+  var ua = navigator.userAgent || navigator.vendor || window.opera || "";
+  var isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+  var isAndroid = /Android/i.test(ua);
+  var deepLink = WEB_URL;
+  if (isIOS) {
+    deepLink = "fb://profile/" + PAGE_ID;
+  } else if (isAndroid) {
+    deepLink = "intent://page/" + PAGE_ID + "?referrer=app_link#Intent;package=com.facebook.katana;scheme=fb;S.browser_fallback_url=" + encodeURIComponent(WEB_URL) + ";end";
+  }
+  var btn = document.getElementById("openAppBtn");
+  if (btn) btn.href = deepLink;
+  if (isIOS || isAndroid) {
+    var start = Date.now();
+    window.location.href = deepLink;
+    setTimeout(function () {
+      if (!document.hidden && (Date.now() - start) < 2200) {
+        document.getElementById("statusText").innerHTML = "Bấm nút màu xanh bên dưới để mở thẳng <strong>Fanpage Ứng Thiên Số</strong> trên ứng dụng Facebook:";
+      }
+    }, 1200);
+  } else {
+    window.location.replace(WEB_URL);
+  }
+})();
+</script>
+</body>
+</html>
