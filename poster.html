@@ -1,10 +1,132 @@
- <div id="previewModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:9999;padding:18px;overflow:auto;text-align:center;">
-  <div style="margin-bottom:12px;">
-    <button onclick="document.getElementById('previewModal').style.display='none'" style="background:#F5B700;color:#072754;border:none;padding:10px 22px;border-radius:8px;font-weight:800;font-size:15px;">Đóng</button>
+ <!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poster QR A4 — Fanpage Ứng Thiên Số</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans', sans-serif;
+    background: #0E1726;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 20px 16px 48px; color: #FFFFFF;
+  }
+  .toolbar {
+    display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; justify-content: center;
+  }
+  .toolbar button {
+    border: none; padding: 12px 20px; border-radius: 10px;
+    font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+  }
+  .btn-png { background: #F5B700; color: #072754; }
+  .btn-qr  { background: #00D4FF; color: #072754; }
+  .btn-prt { background: #FFFFFF; color: #072754; }
+  .poster {
+    width: 210mm; min-height: 297mm;
+    background: linear-gradient(170deg, #0B4F9E 0%, #072754 68%, #051B3B 100%);
+    display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+  }
+  .header { padding: 18mm 16mm 12mm; text-align: center; }
+  .kicker {
+    display: inline-block; border: 1.5px solid rgba(0, 212, 255, 0.55);
+    background: rgba(0, 212, 255, 0.12); color: #E0F7FF;
+    font-size: 13pt; font-weight: 700; padding: 5px 18px; border-radius: 999px;
+    letter-spacing: 0.06em; margin-bottom: 7mm; text-transform: uppercase;
+  }
+  .header h1 { font-size: 46pt; font-weight: 900; color: #F5B700; letter-spacing: 0.03em; line-height: 1.15; }
+  .header .sub { font-size: 18pt; font-weight: 700; color: #FFFFFF; margin-top: 4mm; letter-spacing: 0.04em; text-transform: uppercase; }
+  .stripe { height: 4mm; display: flex; width: 100%; }
+  .stripe-red { flex: 65; background: #C81E1E; }
+  .stripe-gold { flex: 35; background: #F5B700; }
+  .main {
+    flex: 1; padding: 13mm 16mm 12mm;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  }
+  .qr-frame {
+    background: #FFFFFF; padding: 10mm; border-radius: 10mm;
+    border: 3mm solid #F5B700; box-shadow: 0 14px 40px rgba(0,0,0,0.35);
+  }
+  #qrcode, #qrcode img, #qrcode canvas { width: 82mm !important; height: 82mm !important; }
+  .qr-cta { margin-top: 8mm; font-size: 22pt; font-weight: 900; color: #FFFFFF; letter-spacing: 0.03em; text-align: center; text-transform: uppercase; }
+  .qr-subcta { margin-top: 2.5mm; font-size: 13pt; color: #CFE4FF; text-align: center; }
+  .benefits { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-top: 9mm; }
+  .b-item {
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(0,212,255,0.35);
+    border-radius: 5mm; padding: 5mm 6mm; font-size: 12pt; line-height: 1.45; color: #F8FAFC;
+  }
+  .b-item strong { display: block; color: #F5B700; font-size: 12.5pt; margin-bottom: 1.5mm; }
+  .steps {
+    width: 100%; display: flex; justify-content: space-between; gap: 4mm; margin-top: 8mm;
+    background: rgba(5, 27, 59, 0.72); border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 5mm; padding: 4.5mm 6mm; font-size: 11.5pt; color: #E2EEFF; font-weight: 700;
+  }
+  .steps span { color: #F5B700; }
+  .footer {
+    background: #041530; padding: 7mm 16mm; display: flex; justify-content: space-between; align-items: center;
+    font-size: 13pt; font-weight: 700; color: #FFFFFF; border-top: 1px solid rgba(255,255,255,0.15);
+  }
+  .footer .gold { color: #F5B700; margin: 0 8px; }
+  @media print {
+    body { background: none; padding: 0; }
+    .toolbar { display: none; }
+    .poster { box-shadow: none; width: 210mm; height: 297mm; }
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="btn-png" id="btnSavePng" onclick="savePosterPng()">Tải ảnh Poster PNG siêu nét</button>
+    <button class="btn-qr" onclick="saveQrOnly()">Tải riêng mã QR (.PNG)</button>
+    <button class="btn-prt" onclick="window.print()">In khổ A4 / Lưu PDF</button>
   </div>
-  <p style="color:#E0F7FF;font-size:14px;margin-bottom:12px;font-weight:700;">Nhấn giữ trực tiếp vào ảnh bên dưới → chọn "Lưu vào Ảnh" (Save to Photos)</p>
-  <img id="previewImg" style="max-width:100%;height:auto;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,0.6);" />
-</div>
+
+  <div class="poster" id="posterCard">
+    <div class="header">
+      <div class="kicker">Chuyển đổi số cơ quan Đảng &amp; Chính quyền xã</div>
+      <h1>ỨNG THIÊN SỐ</h1>
+      <div class="sub">Chuyển đổi số xã Ứng Thiên - Hà Nội</div>
+    </div>
+    <div class="stripe"><div class="stripe-red"></div><div class="stripe-gold"></div></div>
+    <div class="main">
+      <div class="qr-frame"><div id="qrcode"></div></div>
+      <div>
+        <div class="qr-cta">QUÉT MÃ QR ĐỂ THEO DÕI NGAY</div>
+        <div class="qr-subcta">Tự động mở thẳng ứng dụng Facebook — Không cần đăng nhập lại</div>
+      </div>
+      <div class="benefits">
+        <div class="b-item"><strong>01. Tiện ích công dân số</strong>Hướng dẫn từng bước VNeID mức 2, ứng dụng iHanoi &amp; Dịch vụ công trực tuyến.</div>
+        <div class="b-item"><strong>02. 4 Thủ tục Đảng điện tử</strong>Cẩm nang trực quan cho đảng viên &amp; các kế hoạch chuyển đổi số của xã, Thành phố.</div>
+        <div class="b-item"><strong>03. Cảnh báo lừa đảo sớm</strong>Nhận diện kịp thời chiêu trò lừa đảo trực tuyến, bảo vệ an toàn cho bà con.</div>
+        <div class="b-item"><strong>04. Bản tin AI Ứng Thiên</strong>Video ngắn 50 giây dễ xem, dễ nhớ cập nhật thông tin chuyển đổi số hàng tuần.</div>
+      </div>
+      <div class="steps">
+        <div><span>Bước 1:</span> Mở Camera hoặc Zalo</div>
+        <div><span>Bước 2:</span> Quét mã QR phía trên</div>
+        <div><span>Bước 3:</span> Bấm Theo dõi trên Facebook</div>
+      </div>
+    </div>
+    <div class="footer">
+      <div>ĐẢNG ỦY XÃ ỨNG THIÊN <span class="gold">|</span> Fanpage: Ứng Thiên Số</div>
+      <div>fb.com/ungthientech</div>
+    </div>
+  </div>
+
+  <div id="previewModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:9999;padding:18px;overflow:auto;text-align:center;">
+    <div style="margin-bottom:12px;">
+      <button onclick="document.getElementById('previewModal').style.display='none'" style="background:#F5B700;color:#072754;border:none;padding:10px 22px;border-radius:8px;font-weight:800;font-size:15px;">Đóng</button>
+    </div>
+    <p style="color:#E0F7FF;font-size:14px;margin-bottom:12px;font-weight:700;">Nhấn giữ trực tiếp vào ảnh bên dưới → chọn "Lưu vào Ảnh" (Save to Photos)</p>
+    <img id="previewImg" style="max-width:100%;height:auto;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,0.6);" />
+  </div>
 
 <script>
   new QRCode(document.getElementById("qrcode"), {
@@ -66,3 +188,5 @@
     }
   }
 </script>
+</body>
+</html>
