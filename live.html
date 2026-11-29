@@ -245,11 +245,7 @@
     <div class="ticker-label">Thông tin số</div>
     <div class="ticker-track">
       <div class="ticker-text">
-        ★ CHÀO MỪNG BÀ CON ĐẾN VỚI BẢN TIN CHUYỂN ĐỔI SỐ XÃ ỨNG THIÊN - HÀ NỘI &nbsp;&nbsp;•&nbsp;&nbsp;
-        ★ KẾ HOẠCH 457/KH-UBND: ĐÁNH GIÁ NĂNG LỰC SỐ HỆ THỐNG CHÍNH TRỊ HÀ NỘI NĂM 2026 — TRỰC TUYẾN 100%, KHÔNG CÔNG KHAI ĐIỂM CÁ NHÂN &nbsp;&nbsp;•&nbsp;&nbsp;
-        ★ CẢNH BÁO LỪA ĐẢO: TUYỆT ĐỐI KHÔNG BẤM LINK LẠ, KHÔNG CUNG CẤP MÃ OTP, KHÔNG CHUYỂN TIỀN CHO NGƯỜI TỰ XƯNG CÔNG AN, ĐIỆN LỰC, NGÂN HÀNG &nbsp;&nbsp;•&nbsp;&nbsp;
-        ★ NỘP HỒ SƠ KHAI SINH 3 TRONG 1, THƯỜNG TRÚ, TẠM TRÚ TRỰC TUYẾN NHANH CHÓNG TẠI DICHVUCONG.GOV.VN VÀ VNEID &nbsp;&nbsp;•&nbsp;&nbsp;
-        ★ QUÉT MÃ QR BÊN PHẢI MÀN HÌNH ĐỂ THEO DÕI FANPAGE ỨNG THIÊN SỐ NGAY HÔM NAY!
+      XÃ ỨNG THIÊN ĐÁNH GIÁ KẾT QUẢ NĂM 2026: KINH TẾ TĂNG 9%, TỶ LỆ GIẢI QUYẾT THỦ TỤC HÀNH CHÍNH ĐẠT 99,09%  •  ★ HÀ NỘI RA MẮT NỀN TẢNG ĐO LƯỜNG CHUYỂN ĐỔI SỐ, PHỔ CẬP KỸ NĂNG SỐ CHO HƠN 834.000 LƯỢT NGƯỜI DÂN  •  ★ BÀ CON LẤY SỐ THỨ TỰ DỊCH VỤ CÔNG ONLINE TRÊN ỨNG DỤNG IHANOI TỪ 20 GIỜ TỐI HÔM TRƯỚC ĐỂ KHỎI CHỜ ĐỢI  •  ★ CẢNH BÁO LỪA ĐẢO CHUYỂN TIỀN CỌC TRỰC TUYẾN, LÀM GIẢ HỒ SƠ NHÀ Ở XÃ HỘI VÀ XỬ PHẠT TIN GIẢ TRÊN MẠNG XÃ HỘI  •  ★ THỜI TIẾT HÀ NỘI VÀ XÃ ỨNG THIÊN HÔM NAY NGÀY NẮNG 25 ĐẾN 27 ĐỘ C, SÁNG VÀ ĐÊM TRỜI RÉT 15 ĐẾN 17 ĐỘ C
       </div>
     </div>
   </footer>
@@ -287,75 +283,149 @@
   setInterval(updateClock, 1000);
 
   // 6 Chuyên đề luân phiên tự động (22 giây / slide)
-  var slides = [
-    {
-      cat: "Cẩm nang Đảng bộ số",
-      title: "4 Thủ tục hành chính Đảng điện tử cần biết năm 2026",
-      points: [
-        { h: "1. Thu, nộp đảng phí trực tuyến", p: "Thực hiện theo Quy định 01-QĐ/TW và Quyết định 762-QĐ/VPTW trên Cổng DVC Đảng." },
-        { h: "2. Chuyển sinh hoạt Đảng chính thức", p: "Nộp hồ sơ điện tử theo Quyết định 806-QĐ/BTCTW, theo dõi tiến độ minh bạch." },
-        { h: "3. Chuyển sinh hoạt Đảng tạm thời", p: "Thực hiện nhanh gọn theo Quy định 208-QĐ/TW khi công tác, học tập dài ngày." },
-        { h: "4. Giấy giới thiệu nơi cư trú (QĐ 221)", p: "Xác nhận sinh hoạt nơi cư trú cho đảng viên đang công tác theo Quy định 221-QĐ/TW." }
-      ],
-      callout: "<span>Kênh thực hiện chính thức:</span> sotaydangvien.dcs.vn &amp; dichvucong.dcs.vn"
-    },
-    {
-      cat: "Tiện ích Công dân số",
-      title: "Liên kết tài khoản hưởng An sinh xã hội trên VNeID",
-      points: [
-        { h: "Bước 1: Mở ứng dụng VNeID", p: "Đăng nhập tài khoản định danh mức 2, chọn mục An sinh xã hội tại màn hình chính." },
-        { h: "Bước 2: Chọn Tài khoản hưởng", p: "Nhấn vào mục Tài khoản hưởng An sinh xã hội và nhập mã passcode bảo mật." },
-        { h: "Bước 3: Chọn Ngân hàng liên kết", p: "Chọn ngân hàng (Agribank, BIDV, Vietcombank, VietinBank, MB...) và nhập số tài khoản." },
-        { h: "Bước 4: Gửi yêu cầu xác nhận", p: "Kiểm tra lại thông tin và bấm Gửi; tiền trợ cấp sẽ được chi trả an toàn, minh bạch." }
-      ],
-      callout: "<span>Lưu ý:</span> Chỉ thao tác trực tiếp trên ứng dụng VNeID chính thức, không qua đường link lạ!"
-    },
-    {
-      cat: "Kế hoạch 457/KH-UBND · Hà Nội",
-      title: "Đánh giá năng lực số hệ thống chính trị Hà Nội năm 2026",
-      points: [
-        { h: "100% Lãnh đạo chủ chốt xã, phường", p: "Bí thư Đảng ủy, Chủ tịch HĐND, UBND, MTTQ các xã, phường hoàn thành trong Tháng 11/2026." },
-        { h: "Tối thiểu 70% Đảng viên, CBCCVC", p: "Đảng viên, cán bộ, công chức, viên chức và người lao động hoàn thành trong Tháng 12/2026." },
-        { h: "Trực tuyến 100% — Không tập trung", p: "Thực hiện trên nền tảng Bình dân học vụ số, hệ thống tự chấm điểm và trả hồ sơ cá nhân." },
-        { h: "Nguyên tắc 3 KHÔNG thực chất", p: "Không công khai điểm/thứ hạng · Không thay quy trình cán bộ · Không làm bài hộ.", red: true }
-      ],
-      callout: "<span>Chu trình khép kín:</span> Đánh giá ➔ Bồi dưỡng ➔ Thực hành ➔ Đánh giá lại (Tập huấn năm 2027)"
-    },
-    {
-      cat: "Dịch vụ công cấp xã",
-      title: "Thủ tục Liên thông 3 trong 1 cho trẻ em dưới 6 tuổi",
-      points: [
-        { h: "Nộp 1 lần — Giải quyết 3 việc", p: "Đăng ký khai sinh + Đăng ký thường trú + Cấp thẻ Bảo hiểm y tế cho trẻ dưới 6 tuổi." },
-        { h: "Giấy tờ cần chuẩn bị sẵn", p: "Giấy chứng sinh bản chính (chụp rõ nét), CCCD/VNeID của cha mẹ và giấy đăng ký kết hôn." },
-        { h: "Thời gian xử lý nhanh gọn", p: "Khai sinh giải quyết ngay trong ngày; kết quả thường trú và thẻ BHYT liên thông tự động." },
-        { h: "Nộp online ngay tại nhà", p: "Truy cập Cổng Dịch vụ công Quốc gia (dichvucong.gov.vn) hoặc ứng dụng VNeID." }
-      ],
-      callout: "<span>Mã thủ tục chính thức:</span> 2.002621 · Tiếp nhận tại UBND xã Ứng Thiên phối hợp Công an &amp; BHXH"
-    },
-    {
-      cat: "Lá chắn An toàn mạng",
-      title: "Cảnh báo thủ đoạn lừa đảo trực tuyến — Quy tắc 3 KHÔNG",
-      points: [
-        { h: "KHÔNG bấm đường link lạ", p: "Cảnh giác tin nhắn giả mạo cập nhật VNeID, tiền điện, phạt nguội, quà tặng ngân hàng.", red: true },
-        { h: "KHÔNG cung cấp mã OTP", p: "Cơ quan Công an, Thuế, Ngân hàng không bao giờ yêu cầu đọc mã OTP hay cài app ngoài.", red: true },
-        { h: "KHÔNG chuyển tiền qua điện thoại", p: "Mọi yêu cầu chuyển tiền để 'xác minh tài khoản' hay 'phục vụ điều tra' đều là lừa đảo.", red: true },
-        { h: "Kiểm chứng ngay khi nghi ngờ", p: "Ngắt máy lập tức, hỏi người thân hoặc báo ngay Công an xã Ứng Thiên để được hỗ trợ." }
-      ],
-      callout: "<span>Hãy chia sẻ cho người lớn tuổi trong gia đình cùng phòng tránh an toàn!</span>"
-    },
-    {
-      cat: "Công dân số Thủ đô",
-      title: "Ứng dụng iHanoi & Các thủ tục cư trú tại Công an xã",
-      points: [
-        { h: "Đăng nhập iHanoi bằng VNeID", p: "Tải ứng dụng iHanoi trên App Store / CH Play để gửi phản ánh hiện trường và tra cứu tiện ích." },
-        { h: "Đăng ký Thường trú & Tạm trú", p: "Nộp hồ sơ trực tuyến nhanh chóng qua VNeID hoặc dichvucong.gov.vn (Mã 1.004222 / 1.004194)." },
-        { h: "Xác nhận thông tin về cư trú", p: "Yêu cầu cấp xác nhận cư trú trực tuyến gửi về Công an xã Ứng Thiên (Mã 1.010041)." },
-        { h: "Tra cứu & Thanh toán online", p: "Dùng mã hồ sơ tra cứu tiến độ và thanh toán lệ phí minh bạch trên Cổng Dịch vụ công Quốc gia." }
-      ],
-      callout: "<span>Đầu mối hỗ trợ:</span> Nhắn tin trực tiếp Fanpage Ứng Thiên Số hoặc Bộ phận Một cửa xã Ứng Thiên"
-    }
-  ];
-
+ var slides = [
+  {
+    cat: "Thời sự xã Ứng Thiên",
+    title: "Xã Ứng Thiên đánh giá kết quả năm 2026, triển khai trọng tâm tháng 12",
+    points: [
+      {
+        h: "Kinh tế tăng trưởng tích cực",
+        p: "Hội nghị giao ban bốn trục ngày 27 tháng 11 ghi nhận kinh tế xã ước tăng 9 phần trăm, thu ngân sách đạt 212 tỷ đồng."
+      },
+      {
+        h: "Chuyển đổi số phủ khắp thôn",
+        p: "Mô hình Thôn số và 1.000 công dân số tiên phong triển khai đủ 19 thôn; tỷ lệ giải quyết thủ tục hành chính đạt 99,09 phần trăm."
+      },
+      {
+        h: "An sinh, xây dựng Đảng vững",
+        p: "Toàn xã đã khám sức khỏe miễn phí cho 26.863 người dân, giải quyết việc làm vượt chỉ tiêu và kết nạp 45 đảng viên mới."
+      },
+      {
+        h: "Quyết liệt nhiệm vụ tháng 12",
+        p: "Bí thư Đảng ủy xã yêu cầu tháo gỡ vướng mắc giải phóng mặt bằng, quản lý đất công, đầu tư hạ tầng, không để việc tồn đọng."
+      }
+    ],
+    callout: "<span>Điểm nhấn / Nguồn:</span> Trang Thông tin điện tử xã Ứng Thiên"
+  },
+  {
+    cat: "Chuyển đổi số Hà Nội",
+    title: "Hà Nội ra mắt Nền tảng đo lường và giám sát chuyển đổi số",
+    points: [
+      {
+        h: "Tổng kết cao điểm 100 ngày",
+        p: "UBND Thành phố tổng kết đợt cao điểm chuyển đổi số với 29 trên 33 nhiệm vụ hoàn thành; khối xã, phường hoàn thành trọn vẹn 8 nhiệm vụ."
+      },
+      {
+        h: "Lan tỏa Bình dân học vụ số",
+        p: "Sau một năm triển khai, hơn 834.000 lượt người dân Thủ đô được phổ cập kỹ năng số qua 5.467 Tổ chuyển đổi số cộng đồng."
+      },
+      {
+        h: "Mở rộng nhóm cộng đồng iHanoi",
+        p: "Toàn bộ 2.770 thôn, tổ dân phố đã lập nhóm cộng đồng số trên iHanoi với gần 500.000 người tham gia và 433 chợ dùng thanh toán số."
+      },
+      {
+        h: "Dữ liệu dùng chung phục vụ dân",
+        p: "Thành phố đã chuẩn hóa hồ sơ sức khỏe điện tử đạt 96,94 phần trăm dân số, giúp giảm giấy tờ khi làm thủ tục hành chính."
+      }
+    ],
+    callout: "<span>Điểm nhấn / Nguồn:</span> Cổng Thông tin điện tử Thành phố Hà Nội và Báo Hà Nội Mới"
+  },
+  {
+    cat: "Hướng dẫn tiện ích số",
+    title: "Các bước lấy số thứ tự dịch vụ công trực tuyến trên ứng dụng iHanoi",
+    points: [
+      {
+        h: "Bước 1: Đăng nhập bằng VNeID",
+        p: "Mở ứng dụng iHanoi, chọn mục Tài khoản, bấm Đăng nhập bằng VNeID, đồng ý chia sẻ thông tin và nhập mã xác thực OTP."
+      },
+      {
+        h: "Bước 2: Chọn mục Đặt lịch",
+        p: "Tại màn hình trang chủ ứng dụng iHanoi, bà con nhấn vào chức năng Dịch vụ công, sau đó chọn tiếp mục Đặt lịch trực tuyến."
+      },
+      {
+        h: "Bước 3: Nhận số thứ tự",
+        p: "Chọn đúng Chi nhánh Trung tâm Phục vụ hành chính công và lĩnh vực thủ tục cần giải quyết để hệ thống tự động cấp số thứ tự."
+      },
+      {
+        h: "Lưu ý khung giờ đăng ký",
+        p: "Mỗi công dân được lấy một số thứ tự trực tuyến mỗi ngày cho một lĩnh vực; hệ thống mở đăng ký từ 20 giờ tối hôm trước."
+      }
+    ],
+    callout: "<span>Điểm nhấn / Nguồn:</span> Trung tâm Phục vụ hành chính công Thành phố Hà Nội"
+  },
+  {
+    cat: "Cảnh báo an toàn mạng",
+    title: "Cảnh giác thủ đoạn lừa đảo giao dịch trực tuyến và tin giả mạng xã hội",
+    points: [
+      {
+        h: "Nhận tiền trước rồi chặn liên lạc",
+        p: "Công an Hà Nội vừa khởi tố vụ dùng tài khoản mạng xã hội đông người theo dõi để chào mời giao dịch, nhận tiền trước rồi chặn liên lạc.",
+        red: true
+      },
+      {
+        h: "Lừa đảo hồ sơ nhà ở xã hội",
+        p: "Cơ quan Công an khởi tố nhóm đối tượng làm giả 28 bộ hồ sơ nhà ở xã hội và lừa đặt cọc 300 triệu đồng, có nạn nhân tại Hà Nội.",
+        red: true
+      },
+      {
+        h: "Xử phạt nặng hành vi tung tin giả",
+        p: "Bộ Công an cảnh báo trường hợp bị phạt 12,5 triệu đồng vì đăng tin chưa kiểm chứng trên mạng xã hội gây hoang mang phụ huynh học sinh.",
+        red: true
+      },
+      {
+        h: "Nguyên tắc tự bảo vệ an toàn",
+        p: "Bà con không chuyển tiền cọc cho tài khoản không rõ danh tính, luôn kiểm chứng nguồn tin chính thống và lưu chứng từ báo cơ quan Công an."
+      }
+    ],
+    callout: "<span>Điểm nhấn / Nguồn:</span> Cổng Thông tin điện tử Bộ Công an và Báo Hà Nội Mới"
+  },
+  {
+    cat: "Kinh tế - An sinh Thủ đô",
+    title: "Hà Nội vận động hơn 10,5 tỷ chăm lo trẻ em và kích cầu tiêu dùng xanh",
+    points: [
+      {
+        h: "Chăm lo trẻ em có hoàn cảnh khó",
+        p: "Quỹ Bảo trợ trẻ em Hà Nội vận động hơn 10,5 tỷ đồng trong năm 2026, trực tiếp trao hỗ trợ cho 300 em nhỏ vào sáng 28 tháng 11."
+      },
+      {
+        h: "Quỹ Thiện Tâm hỗ trợ trẻ Ứng Thiên",
+        p: "Trong chương trình, 84 em nhỏ tại các xã phía Nam, bao gồm xã Ứng Thiên, được nhận kinh phí hỗ trợ thường xuyên và học bổng ý nghĩa."
+      },
+      {
+        h: "Tiếp nối nguồn lực an sinh 2027",
+        p: "Các nhà tài trợ tiếp tục cam kết ủng hộ hơn 7 tỷ đồng cho trẻ em khó khăn Thủ đô năm 2027, riêng Quỹ Thiện Tâm cam kết 6 tỷ đồng."
+      },
+      {
+        h: "Kích cầu tiêu dùng số, tiêu dùng xanh",
+        p: "Hội chợ khuyến mại Hà Nội đêm không ngủ diễn ra đến hết ngày 30 tháng 11 tại hơn 200 điểm bán, ưu đãi sâu khi thanh toán không tiền mặt."
+      }
+    ],
+    callout: "<span>Điểm nhấn / Nguồn:</span> Báo Hà Nội Mới và Cổng Thông tin điện tử Thành phố Hà Nội"
+  },
+  {
+    cat: "Thời tiết xã Ứng Thiên",
+    title: "Dự báo thời tiết Hà Nội và xã Ứng Thiên ngày 29 tháng 11 năm 2026",
+    points: [
+      {
+        h: "Ngày nắng ráo, đêm không mưa",
+        p: "Khu vực Hà Nội hôm nay ít mây, ban ngày trời nắng, đêm không mưa, gió đông bắc đến đông hoạt động ở mức cấp 2 đến cấp 3."
+      },
+      {
+        h: "Sáng và đêm rét, trưa nắng ấm",
+        p: "Nhiệt độ thấp nhất từ 15 đến 17 độ C vào sáng sớm và đêm; cao nhất ban ngày đạt 25 đến 27 độ C, biên độ nhiệt khá rộng."
+      },
+      {
+        h: "Giữ ấm bảo vệ sức khỏe gia đình",
+        p: "Chênh lệch nhiệt độ ngày và đêm khoảng 10 độ C; người cao tuổi và trẻ nhỏ cần mặc ấm vào sáng sớm và khi ra ngoài buổi tối."
+      },
+      {
+        h: "Lưu ý sương mù khi đi lại",
+        p: "Khu vực ngoại thành phía Nam như xã Ứng Thiên sáng sớm có nơi có sương mù; bà con giảm tốc độ và chú ý quan sát khi tham gia giao thông."
+      }
+    ],
+    callout: "<span>Điểm nhấn / Nguồn:</span> Trung tâm Dự báo khí tượng thủy văn Quốc gia qua Báo Nhân Dân"
+  }
+];
   var idx = 0;
   var DURATION = 22000;
   var elapsed = 0;
