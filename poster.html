@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
   @page { size: A4 portrait; margin: 0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -15,14 +16,19 @@
     font-family: 'Noto Sans', sans-serif;
     background: #0E1726;
     display: flex; flex-direction: column; align-items: center;
-    padding: 24px 16px 48px; color: #FFFFFF;
+    padding: 20px 16px 48px; color: #FFFFFF;
   }
-  .toolbar { display: flex; gap: 12px; margin-bottom: 20px; }
+  .toolbar {
+    display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; justify-content: center;
+  }
   .toolbar button {
-    background: #F5B700; color: #072754; border: none;
-    padding: 12px 24px; border-radius: 10px;
-    font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
+    border: none; padding: 12px 20px; border-radius: 10px;
+    font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
   }
+  .btn-png { background: #F5B700; color: #072754; }
+  .btn-qr  { background: #00D4FF; color: #072754; }
+  .btn-prt { background: #FFFFFF; color: #072754; }
   .poster {
     width: 210mm; min-height: 297mm;
     background: linear-gradient(170deg, #0B4F9E 0%, #072754 68%, #051B3B 100%);
@@ -78,9 +84,12 @@
 </head>
 <body>
   <div class="toolbar">
-    <button onclick="window.print()">In Poster khổ A4 / Lưu PDF siêu nét</button>
+    <button class="btn-png" id="btnSavePng" onclick="savePosterPng()">Tải ảnh Poster PNG siêu nét</button>
+    <button class="btn-qr" onclick="saveQrOnly()">Tải riêng mã QR (.PNG)</button>
+    <button class="btn-prt" onclick="window.print()">In khổ A4 / Lưu PDF</button>
   </div>
-  <div class="poster">
+
+  <div class="poster" id="posterCard">
     <div class="header">
       <div class="kicker">Chuyển đổi số cơ quan Đảng &amp; Chính quyền xã</div>
       <h1>ỨNG THIÊN SỐ</h1>
@@ -110,6 +119,7 @@
       <div>fb.com/ungthientech</div>
     </div>
   </div>
+
 <script>
   new QRCode(document.getElementById("qrcode"), {
     text: "https://nguyentuananh040790-wq.github.io/ung-thien-so-qr/",
@@ -117,6 +127,31 @@
     colorDark: "#072754", colorLight: "#ffffff",
     correctLevel: QRCode.CorrectLevel.H
   });
+
+  function savePosterPng() {
+    var btn = document.getElementById("btnSavePng");
+    btn.textContent = "Đang xuất ảnh siêu nét...";
+    html2canvas(document.getElementById("posterCard"), {
+      scale: 3, useCORS: true, backgroundColor: "#072754"
+    }).then(function (canvas) {
+      var link = document.createElement("a");
+      link.download = "Poster_QR_UngThienSo_A4.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      btn.textContent = "Tải ảnh Poster PNG siêu nét";
+    });
+  }
+
+  function saveQrOnly() {
+    var canvas = document.querySelector("#qrcode canvas");
+    var img = document.querySelector("#qrcode img");
+    var dataUrl = canvas ? canvas.toDataURL("image/png") : (img ? img.src : "");
+    if (!dataUrl) return;
+    var link = document.createElement("a");
+    link.download = "Ma_QR_UngThienSo_DeepLink.png";
+    link.href = dataUrl;
+    link.click();
+  }
 </script>
 </body>
 </html>
