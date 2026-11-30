@@ -3,12 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1920, initial-scale=1.0">
-<title>Bản tin Số Trực tuyến — Xã Ứng Thiên, Hà Nội</title>
+<title>Bản tin Số Trực tuyến v2 — Xã Ứng Thiên, Hà Nội</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
+  :root {
+    --theme-main: #0B4F9E;
+    --theme-dark: #072754;
+    --theme-accent: #F5B700;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     width: 100vw; height: 100vh; overflow: hidden;
@@ -17,13 +21,13 @@
   }
   .studio {
     width: 100%; height: 100%;
-    background: radial-gradient(circle at 18% 20%, #0E5CB8 0%, #072754 55%, #041630 100%);
+    background: radial-gradient(circle at 18% 18%, var(--theme-main) 0%, var(--theme-dark) 58%, #04132B 100%);
     display: flex; flex-direction: column;
     position: relative;
+    transition: background 0.8s ease;
   }
-  /* Subtle animated grid */
   .grid-bg {
-    position: absolute; inset: 0; pointer-events: none; opacity: 0.14;
+    position: absolute; inset: 0; pointer-events: none; opacity: 0.13;
     background-image:
       linear-gradient(rgba(0,212,255,0.35) 1px, transparent 1px),
       linear-gradient(90deg, rgba(0,212,255,0.35) 1px, transparent 1px);
@@ -34,8 +38,8 @@
   .topbar {
     position: relative; z-index: 3;
     display: flex; align-items: center; justify-content: space-between;
-    padding: 22px 48px;
-    background: rgba(4, 22, 48, 0.72);
+    padding: 20px 48px;
+    background: rgba(4, 19, 43, 0.78);
     border-bottom: 4px solid #C81E1E;
   }
   .topbar::after {
@@ -55,119 +59,141 @@
     animation: pulse 1.2s infinite;
   }
   @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.78); } }
-  .brand-name { font-size: 32px; font-weight: 900; color: #F5B700; letter-spacing: 0.03em; line-height: 1.1; }
-  .brand-sub  { font-size: 16px; font-weight: 600; color: #CFE4FF; margin-top: 3px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .brand-name { font-size: 30px; font-weight: 900; color: #F5B700; letter-spacing: 0.03em; line-height: 1.1; }
+  .brand-sub  { font-size: 15px; font-weight: 600; color: #CFE4FF; margin-top: 3px; text-transform: uppercase; letter-spacing: 0.06em; }
 
   .clock-box { text-align: right; }
-  .clock-time { font-size: 40px; font-weight: 900; color: #FFFFFF; letter-spacing: 0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
-  .clock-date { font-size: 16px; font-weight: 600; color: #7DD3FC; margin-top: 6px; }
+  .clock-time { font-size: 38px; font-weight: 900; color: #FFFFFF; letter-spacing: 0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .clock-date { font-size: 15px; font-weight: 600; color: #7DD3FC; margin-top: 5px; }
 
-  /* MAIN STAGE */
+  /* MAIN STAGE: 60% Content / 40% Visual Illustration */
   .stage {
     position: relative; z-index: 2; flex: 1;
-    display: grid; grid-template-columns: 1fr 410px; gap: 36px;
-    padding: 36px 48px 28px; min-height: 0;
+    display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 34px;
+    padding: 32px 48px 26px; min-height: 0;
   }
 
-  /* SLIDE CARD */
+  /* LEFT: CONTENT PANEL */
   .slide-panel {
-    background: rgba(255, 255, 255, 0.97); color: #111827;
+    background: rgba(255, 255, 255, 0.98); color: #111827;
     border-radius: 24px; overflow: hidden;
     display: flex; flex-direction: column;
     box-shadow: 0 24px 60px rgba(0,0,0,0.42);
-    position: relative;
   }
   .slide-header {
-    background: linear-gradient(120deg, #0B4F9E 0%, #08336B 100%);
-    padding: 28px 40px; color: #FFFFFF;
-    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(120deg, var(--theme-main) 0%, var(--theme-dark) 100%);
+    padding: 26px 36px; color: #FFFFFF;
+    display: flex; align-items: flex-start; justify-content: space-between;
   }
   .slide-cat {
-    display: inline-block; background: rgba(245, 183, 0, 0.18);
+    display: inline-block; background: rgba(245, 183, 0, 0.2);
     border: 1.5px solid #F5B700; color: #F5B700;
-    font-size: 15px; font-weight: 800; padding: 6px 16px; border-radius: 999px;
+    font-size: 14px; font-weight: 800; padding: 5px 15px; border-radius: 999px;
     text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px;
   }
-  .slide-title { font-size: 36px; font-weight: 900; line-height: 1.24; color: #FFFFFF; }
+  .slide-title { font-size: 33px; font-weight: 900; line-height: 1.26; color: #FFFFFF; }
   .slide-counter {
-    font-size: 26px; font-weight: 900; color: #7DD3FC;
-    background: rgba(255,255,255,0.1); padding: 12px 22px; border-radius: 14px;
-    flex-shrink: 0; margin-left: 20px;
+    font-size: 22px; font-weight: 900; color: #E0F2FE;
+    background: rgba(255,255,255,0.14); padding: 10px 18px; border-radius: 12px;
+    flex-shrink: 0; margin-left: 18px;
   }
   .slide-body {
-    flex: 1; padding: 34px 40px;
+    flex: 1; padding: 28px 36px;
     display: flex; flex-direction: column; justify-content: space-between;
     background: #F4F7FB;
   }
   .points {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 22px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
   }
   .pt {
-    background: #FFFFFF; border: 1.5px solid #D6E2F0; border-left: 6px solid #0B4F9E;
-    border-radius: 16px; padding: 22px 24px;
+    background: #FFFFFF; border: 1.5px solid #D6E2F0; border-left: 6px solid var(--theme-main);
+    border-radius: 16px; padding: 20px 22px;
     box-shadow: 0 4px 12px rgba(7,39,84,0.05);
   }
   .pt.red { border-left-color: #C81E1E; }
-  .pt h3 { font-size: 22px; font-weight: 800; color: #072754; margin-bottom: 8px; }
+  .pt h3 { font-size: 20px; font-weight: 800; color: #072754; margin-bottom: 7px; line-height: 1.3; }
   .pt.red h3 { color: #B91C1C; }
-  .pt p { font-size: 19px; color: #334155; line-height: 1.48; font-weight: 500; }
+  .pt p { font-size: 17.5px; color: #334155; line-height: 1.48; font-weight: 500; }
 
   .slide-callout {
-    background: #0B4F9E; color: #FFFFFF; border-radius: 14px;
-    padding: 18px 26px; font-size: 20px; font-weight: 700;
-    display: flex; align-items: center; justify-content: space-between;
+    background: var(--theme-main); color: #FFFFFF; border-radius: 14px;
+    padding: 16px 24px; font-size: 18.5px; font-weight: 700;
   }
   .slide-callout span { color: #F5B700; font-weight: 800; }
 
   .progress-track { height: 7px; background: #CBD5E1; width: 100%; }
   .progress-bar { height: 100%; background: linear-gradient(90deg, #C81E1E, #F5B700); width: 0%; transition: width 0.25s linear; }
 
-  /* RIGHT SIDEBAR */
-  .sidebar {
-    display: flex; flex-direction: column; gap: 24px;
+  /* RIGHT: VISUAL ILLUSTRATION / PHOTO SHOWCASE */
+  .media-panel {
+    border-radius: 24px; overflow: hidden;
+    background: #072146;
+    border: 2px solid rgba(0, 212, 255, 0.35);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    display: flex; flex-direction: column;
+    position: relative;
   }
-  .qr-card {
+  .media-stage {
+    flex: 1; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 42%, rgba(14, 92, 184, 0.55) 0%, #051836 85%);
+  }
+  .media-photo {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    animation: kenburns 30s ease-in-out forwards;
+  }
+  @keyframes kenburns {
+    0%   { transform: scale(1.0) translate(0, 0); }
+    100% { transform: scale(1.09) translate(-1.5%, -1.5%); }
+  }
+  .vector-art {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 40px; text-align: center;
+    animation: floatIn 0.8s ease;
+  }
+  @keyframes floatIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  .vector-badge {
+    width: 240px; height: 240px; border-radius: 50%;
     background: rgba(255,255,255,0.08);
-    border: 1.5px solid rgba(0,212,255,0.4);
-    border-radius: 22px; padding: 26px; text-align: center;
-    display: flex; flex-direction: column; align-items: center;
+    border: 3px solid rgba(245, 183, 0, 0.65);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 50px rgba(0, 212, 255, 0.25);
+    margin-bottom: 28px;
   }
-  .qr-card h2 { font-size: 22px; font-weight: 900; color: #F5B700; text-transform: uppercase; margin-bottom: 16px; }
-  .qr-box {
-    background: #FFFFFF; padding: 16px; border-radius: 18px;
-    border: 4px solid #F5B700;
+  .vector-headline {
+    font-size: 30px; font-weight: 900; color: #F5B700;
+    letter-spacing: 0.02em; line-height: 1.3; margin-bottom: 12px;
   }
-  #liveQr, #liveQr img, #liveQr canvas { width: 230px !important; height: 230px !important; }
-  .qr-note { font-size: 16px; color: #E0F2FE; margin-top: 14px; line-height: 1.45; font-weight: 600; }
+  .vector-sub {
+    font-size: 19px; color: #DCEBFF; line-height: 1.5; max-width: 520px; font-weight: 600;
+  }
 
-  .status-card {
-    flex: 1;
-    background: rgba(4, 22, 48, 0.72);
-    border: 1.5px solid rgba(255,255,255,0.16);
-    border-radius: 22px; padding: 24px 26px;
-    display: flex; flex-direction: column; justify-content: space-between;
+  .media-tag {
+    position: absolute; top: 20px; left: 20px; z-index: 3;
+    background: rgba(4, 19, 43, 0.82);
+    border: 1px solid rgba(245, 183, 0, 0.6);
+    color: #F5B700; font-size: 14px; font-weight: 800;
+    padding: 7px 16px; border-radius: 999px; letter-spacing: 0.05em;
+    text-transform: uppercase;
   }
-  .eq-row { display: flex; align-items: flex-end; gap: 6px; height: 34px; margin-bottom: 12px; }
-  .eq-bar {
-    width: 8px; background: #00D4FF; border-radius: 4px;
-    animation: eq 1.1s ease-in-out infinite alternate;
+  .media-caption {
+    background: rgba(4, 19, 43, 0.92);
+    border-top: 2px solid rgba(0, 212, 255, 0.35);
+    padding: 20px 28px;
   }
-  .eq-bar:nth-child(2) { animation-delay: 0.2s; background: #F5B700; }
-  .eq-bar:nth-child(3) { animation-delay: 0.4s; }
-  .eq-bar:nth-child(4) { animation-delay: 0.1s; background: #F5B700; }
-  .eq-bar:nth-child(5) { animation-delay: 0.35s; }
-  @keyframes eq { from { height: 8px; } to { height: 32px; } }
-  .status-title { font-size: 20px; font-weight: 800; color: #FFFFFF; margin-bottom: 8px; }
-  .status-text  { font-size: 16px; color: #CFE4FF; line-height: 1.5; }
-  .hotline {
-    margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.16);
-    font-size: 16px; font-weight: 700; color: #F5B700;
+  .media-caption-title {
+    font-size: 15px; font-weight: 800; color: #7DD3FC;
+    text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 5px;
+  }
+  .media-caption-text {
+    font-size: 19px; font-weight: 700; color: #FFFFFF; line-height: 1.4;
   }
 
   /* BOTTOM NEWS TICKER */
   .ticker-wrap {
     position: relative; z-index: 3;
-    height: 62px; background: #041530;
+    height: 60px; background: #04132B;
     border-top: 2px solid rgba(0,212,255,0.45);
     display: flex; align-items: center; overflow: hidden;
   }
@@ -177,19 +203,17 @@
     padding: 0 28px; height: 100%; display: flex; align-items: center;
     flex-shrink: 0; z-index: 2; text-transform: uppercase;
   }
-  .ticker-track {
-    flex: 1; overflow: hidden; white-space: nowrap;
-  }
+  .ticker-track { flex: 1; overflow: hidden; white-space: nowrap; }
   .ticker-text {
     display: inline-block; padding-left: 100%;
     font-size: 20px; font-weight: 700; color: #F8FAFC;
-    animation: marquee 48s linear infinite;
+    animation: marquee 55s linear infinite;
   }
   @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
 </style>
 </head>
 <body>
-<div class="studio">
+<div class="studio" id="studioRoot">
   <div class="grid-bg"></div>
 
   <header class="topbar">
@@ -202,18 +226,19 @@
     </div>
     <div class="clock-box">
       <div class="clock-time" id="clockTime">00:00:00</div>
-      <div class="clock-date" id="clockDate">Đang cập nhật thời gian...</div>
+      <div class="clock-date" id="clockDate">Đang cập nhật...</div>
     </div>
   </header>
 
   <main class="stage">
+    <!-- CỘT TRÁI: NỘI DUNG BẢN TIN -->
     <section class="slide-panel">
       <div class="slide-header">
         <div>
           <div class="slide-cat" id="slideCat">Chuyên đề</div>
-          <h1 class="slide-title" id="slideTitle">Đang tải nội dung...</h1>
+          <h1 class="slide-title" id="slideTitle">Đang tải...</h1>
         </div>
-        <div class="slide-counter" id="slideCounter">01 / 06</div>
+        <div class="slide-counter" id="slideCounter">01 / 12</div>
       </div>
       <div class="slide-body">
         <div class="points" id="slidePoints"></div>
@@ -222,59 +247,45 @@
       <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
     </section>
 
-    <aside class="sidebar">
-      <div class="qr-card">
-        <h2>Quét mã QR theo dõi</h2>
-        <div class="qr-box"><div id="liveQr"></div></div>
-        <p class="qr-note">Mở Camera hoặc Zalo quét mã để mở thẳng ứng dụng Facebook tới Fanpage <strong>Ứng Thiên Số</strong></p>
-      </div>
-      <div class="status-card">
-        <div>
-          <div class="eq-row">
-            <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
-          </div>
-          <div class="status-title">Hỗ trợ Công dân &amp; Đảng viên Số</div>
-          <div class="status-text">Bà con và các đồng chí có thắc mắc về VNeID, iHanoi, Dịch vụ công trực tuyến hoặc 4 Thủ tục Đảng điện tử vui lòng bình luận ngay dưới buổi phát trực tiếp.</div>
-        </div>
-        <div class="hotline">Fanpage: fb.com/ungthientech · Xã Ứng Thiên, Hà Nội</div>
+    <!-- CỘT PHẢI: HÌNH ẢNH MINH HỌA BẢN TIN -->
+    <aside class="media-panel">
+      <div class="media-tag" id="mediaTag">Minh họa bản tin</div>
+      <div class="media-stage" id="mediaStage"></div>
+      <div class="media-caption">
+        <div class="media-caption-title" id="mediaCapTitle">Điểm nhấn hình ảnh</div>
+        <div class="media-caption-text" id="mediaCapText">Bản tin Chuyển đổi số xã Ứng Thiên</div>
       </div>
     </aside>
   </main>
 
   <footer class="ticker-wrap">
-    <div class="ticker-label">Thông tin số</div>
+    <div class="ticker-label">Bản tin số</div>
     <div class="ticker-track">
       <div class="ticker-text">
-      XÃ ỨNG THIÊN ĐÁNH GIÁ KẾT QUẢ NĂM 2026: KINH TẾ TĂNG 9%, TỶ LỆ GIẢI QUYẾT THỦ TỤC HÀNH CHÍNH ĐẠT 99,09%  •  ★ HÀ NỘI RA MẮT NỀN TẢNG ĐO LƯỜNG CHUYỂN ĐỔI SỐ, PHỔ CẬP KỸ NĂNG SỐ CHO HƠN 834.000 LƯỢT NGƯỜI DÂN  •  ★ BÀ CON LẤY SỐ THỨ TỰ DỊCH VỤ CÔNG ONLINE TRÊN ỨNG DỤNG IHANOI TỪ 20 GIỜ TỐI HÔM TRƯỚC ĐỂ KHỎI CHỜ ĐỢI  •  ★ CẢNH BÁO LỪA ĐẢO CHUYỂN TIỀN CỌC TRỰC TUYẾN, LÀM GIẢ HỒ SƠ NHÀ Ở XÃ HỘI VÀ XỬ PHẠT TIN GIẢ TRÊN MẠNG XÃ HỘI  •  ★ THỜI TIẾT HÀ NỘI VÀ XÃ ỨNG THIÊN HÔM NAY NGÀY NẮNG 25 ĐẾN 27 ĐỘ C, SÁNG VÀ ĐÊM TRỜI RÉT 15 ĐẾN 17 ĐỘ C
+        ★ BẢN TIN CHUYỂN ĐỔI SỐ XÃ ỨNG THIÊN - HÀ NỘI PHÁT SÓNG TRỰC TIẾP &nbsp;&nbsp;•&nbsp;&nbsp;
+        ★ KẾ HOẠCH 457/KH-UBND: ĐÁNH GIÁ NĂNG LỰC SỐ HỆ THỐNG CHÍNH TRỊ HÀ NỘI NĂM 2026 — TRỰC TUYẾN 100%, KHÔNG CÔNG KHAI ĐIỂM CÁ NHÂN &nbsp;&nbsp;•&nbsp;&nbsp;
+        ★ CẢNH BÁO LỪA ĐẢO TRỰC TUYẾN: KHÔNG BẤM LINK LẠ — KHÔNG ĐỌC MÃ OTP — KHÔNG CHUYỂN TIỀN CHO NGƯỜI TỰ XƯNG CÔNG AN, ĐIỆN LỰC, NGÂN HÀNG &nbsp;&nbsp;•&nbsp;&nbsp;
+        ★ LIÊN KẾT TÀI KHOẢN HƯỞNG AN SINH XÃ HỘI NGAY TRÊN ỨNG DỤNG VNEID NHANH CHÓNG, AN TOÀN, MINH BẠCH &nbsp;&nbsp;•&nbsp;&nbsp;
+        ★ NỘP HỒ SƠ KHAI SINH 3 TRONG 1, THƯỜNG TRÚ, TẠM TRÚ, CHỨNG THỰC ĐIỆN TỬ TRÊN CỔNG DỊCH VỤ CÔNG QUỐC GIA!
       </div>
     </div>
   </footer>
 </div>
 
 <script>
-  // Chuyển nhanh nhận diện qua ?mode=hanoi cho Fanpage Ứng Thiên - Hà Nội
   var params = new URLSearchParams(window.location.search);
   if (params.get("mode") === "hanoi") {
     document.getElementById("brandName").textContent = "ỨNG THIÊN - HÀ NỘI · BẢN TIN SỐ";
-    document.getElementById("brandSub").textContent = "Cổng thông tin cộng đồng & Chuyển đổi số xã Ứng Thiên";
+    document.getElementById("brandSub").textContent = "Thông tin thời sự & Chuyển đổi số xã Ứng Thiên";
   }
 
-  // Mã QR Deep Link 1 chạm
-  new QRCode(document.getElementById("liveQr"), {
-    text: "https://nguyentuananh040790-wq.github.io/ung-thien-so-qr/",
-    width: 300, height: 300,
-    colorDark: "#072754", colorLight: "#ffffff",
-    correctLevel: QRCode.CorrectLevel.H
-  });
-
-  // Đồng hồ thực theo giờ Việt Nam
   var days = ["Chủ Nhật","Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy"];
   function updateClock() {
     var now = new Date();
-    var hh = String(now.getHours()).padStart(2,"0");
-    var mm = String(now.getMinutes()).padStart(2,"0");
-    var ss = String(now.getSeconds()).padStart(2,"0");
-    document.getElementById("clockTime").textContent = hh + ":" + mm + ":" + ss;
+    document.getElementById("clockTime").textContent =
+      String(now.getHours()).padStart(2,"0") + ":" +
+      String(now.getMinutes()).padStart(2,"0") + ":" +
+      String(now.getSeconds()).padStart(2,"0");
     document.getElementById("clockDate").textContent =
       days[now.getDay()] + ", " + String(now.getDate()).padStart(2,"0") + "/" +
       String(now.getMonth()+1).padStart(2,"0") + "/" + now.getFullYear();
@@ -282,164 +293,246 @@
   updateClock();
   setInterval(updateClock, 1000);
 
-  // 6 Chuyên đề luân phiên tự động (22 giây / slide)
- var slides = [
-  {
-    cat: "Thời sự xã Ứng Thiên",
-    title: "Xã Ứng Thiên đánh giá kết quả năm 2026, triển khai trọng tâm tháng 12",
-    points: [
-      {
-        h: "Kinh tế tăng trưởng tích cực",
-        p: "Hội nghị giao ban bốn trục ngày 27 tháng 11 ghi nhận kinh tế xã ước tăng 9 phần trăm, thu ngân sách đạt 212 tỷ đồng."
-      },
-      {
-        h: "Chuyển đổi số phủ khắp thôn",
-        p: "Mô hình Thôn số và 1.000 công dân số tiên phong triển khai đủ 19 thôn; tỷ lệ giải quyết thủ tục hành chính đạt 99,09 phần trăm."
-      },
-      {
-        h: "An sinh, xây dựng Đảng vững",
-        p: "Toàn xã đã khám sức khỏe miễn phí cho 26.863 người dân, giải quyết việc làm vượt chỉ tiêu và kết nạp 45 đảng viên mới."
-      },
-      {
-        h: "Quyết liệt nhiệm vụ tháng 12",
-        p: "Bí thư Đảng ủy xã yêu cầu tháo gỡ vướng mắc giải phóng mặt bằng, quản lý đất công, đầu tư hạ tầng, không để việc tồn đọng."
-      }
-    ],
-    callout: "<span>Điểm nhấn / Nguồn:</span> Trang Thông tin điện tử xã Ứng Thiên"
-  },
-  {
-    cat: "Chuyển đổi số Hà Nội",
-    title: "Hà Nội ra mắt Nền tảng đo lường và giám sát chuyển đổi số",
-    points: [
-      {
-        h: "Tổng kết cao điểm 100 ngày",
-        p: "UBND Thành phố tổng kết đợt cao điểm chuyển đổi số với 29 trên 33 nhiệm vụ hoàn thành; khối xã, phường hoàn thành trọn vẹn 8 nhiệm vụ."
-      },
-      {
-        h: "Lan tỏa Bình dân học vụ số",
-        p: "Sau một năm triển khai, hơn 834.000 lượt người dân Thủ đô được phổ cập kỹ năng số qua 5.467 Tổ chuyển đổi số cộng đồng."
-      },
-      {
-        h: "Mở rộng nhóm cộng đồng iHanoi",
-        p: "Toàn bộ 2.770 thôn, tổ dân phố đã lập nhóm cộng đồng số trên iHanoi với gần 500.000 người tham gia và 433 chợ dùng thanh toán số."
-      },
-      {
-        h: "Dữ liệu dùng chung phục vụ dân",
-        p: "Thành phố đã chuẩn hóa hồ sơ sức khỏe điện tử đạt 96,94 phần trăm dân số, giúp giảm giấy tờ khi làm thủ tục hành chính."
-      }
-    ],
-    callout: "<span>Điểm nhấn / Nguồn:</span> Cổng Thông tin điện tử Thành phố Hà Nội và Báo Hà Nội Mới"
-  },
-  {
-    cat: "Hướng dẫn tiện ích số",
-    title: "Các bước lấy số thứ tự dịch vụ công trực tuyến trên ứng dụng iHanoi",
-    points: [
-      {
-        h: "Bước 1: Đăng nhập bằng VNeID",
-        p: "Mở ứng dụng iHanoi, chọn mục Tài khoản, bấm Đăng nhập bằng VNeID, đồng ý chia sẻ thông tin và nhập mã xác thực OTP."
-      },
-      {
-        h: "Bước 2: Chọn mục Đặt lịch",
-        p: "Tại màn hình trang chủ ứng dụng iHanoi, bà con nhấn vào chức năng Dịch vụ công, sau đó chọn tiếp mục Đặt lịch trực tuyến."
-      },
-      {
-        h: "Bước 3: Nhận số thứ tự",
-        p: "Chọn đúng Chi nhánh Trung tâm Phục vụ hành chính công và lĩnh vực thủ tục cần giải quyết để hệ thống tự động cấp số thứ tự."
-      },
-      {
-        h: "Lưu ý khung giờ đăng ký",
-        p: "Mỗi công dân được lấy một số thứ tự trực tuyến mỗi ngày cho một lĩnh vực; hệ thống mở đăng ký từ 20 giờ tối hôm trước."
-      }
-    ],
-    callout: "<span>Điểm nhấn / Nguồn:</span> Trung tâm Phục vụ hành chính công Thành phố Hà Nội"
-  },
-  {
-    cat: "Cảnh báo an toàn mạng",
-    title: "Cảnh giác thủ đoạn lừa đảo giao dịch trực tuyến và tin giả mạng xã hội",
-    points: [
-      {
-        h: "Nhận tiền trước rồi chặn liên lạc",
-        p: "Công an Hà Nội vừa khởi tố vụ dùng tài khoản mạng xã hội đông người theo dõi để chào mời giao dịch, nhận tiền trước rồi chặn liên lạc.",
-        red: true
-      },
-      {
-        h: "Lừa đảo hồ sơ nhà ở xã hội",
-        p: "Cơ quan Công an khởi tố nhóm đối tượng làm giả 28 bộ hồ sơ nhà ở xã hội và lừa đặt cọc 300 triệu đồng, có nạn nhân tại Hà Nội.",
-        red: true
-      },
-      {
-        h: "Xử phạt nặng hành vi tung tin giả",
-        p: "Bộ Công an cảnh báo trường hợp bị phạt 12,5 triệu đồng vì đăng tin chưa kiểm chứng trên mạng xã hội gây hoang mang phụ huynh học sinh.",
-        red: true
-      },
-      {
-        h: "Nguyên tắc tự bảo vệ an toàn",
-        p: "Bà con không chuyển tiền cọc cho tài khoản không rõ danh tính, luôn kiểm chứng nguồn tin chính thống và lưu chứng từ báo cơ quan Công an."
-      }
-    ],
-    callout: "<span>Điểm nhấn / Nguồn:</span> Cổng Thông tin điện tử Bộ Công an và Báo Hà Nội Mới"
-  },
-  {
-    cat: "Kinh tế - An sinh Thủ đô",
-    title: "Hà Nội vận động hơn 10,5 tỷ chăm lo trẻ em và kích cầu tiêu dùng xanh",
-    points: [
-      {
-        h: "Chăm lo trẻ em có hoàn cảnh khó",
-        p: "Quỹ Bảo trợ trẻ em Hà Nội vận động hơn 10,5 tỷ đồng trong năm 2026, trực tiếp trao hỗ trợ cho 300 em nhỏ vào sáng 28 tháng 11."
-      },
-      {
-        h: "Quỹ Thiện Tâm hỗ trợ trẻ Ứng Thiên",
-        p: "Trong chương trình, 84 em nhỏ tại các xã phía Nam, bao gồm xã Ứng Thiên, được nhận kinh phí hỗ trợ thường xuyên và học bổng ý nghĩa."
-      },
-      {
-        h: "Tiếp nối nguồn lực an sinh 2027",
-        p: "Các nhà tài trợ tiếp tục cam kết ủng hộ hơn 7 tỷ đồng cho trẻ em khó khăn Thủ đô năm 2027, riêng Quỹ Thiện Tâm cam kết 6 tỷ đồng."
-      },
-      {
-        h: "Kích cầu tiêu dùng số, tiêu dùng xanh",
-        p: "Hội chợ khuyến mại Hà Nội đêm không ngủ diễn ra đến hết ngày 30 tháng 11 tại hơn 200 điểm bán, ưu đãi sâu khi thanh toán không tiền mặt."
-      }
-    ],
-    callout: "<span>Điểm nhấn / Nguồn:</span> Báo Hà Nội Mới và Cổng Thông tin điện tử Thành phố Hà Nội"
-  },
-  {
-    cat: "Thời tiết xã Ứng Thiên",
-    title: "Dự báo thời tiết Hà Nội và xã Ứng Thiên ngày 29 tháng 11 năm 2026",
-    points: [
-      {
-        h: "Ngày nắng ráo, đêm không mưa",
-        p: "Khu vực Hà Nội hôm nay ít mây, ban ngày trời nắng, đêm không mưa, gió đông bắc đến đông hoạt động ở mức cấp 2 đến cấp 3."
-      },
-      {
-        h: "Sáng và đêm rét, trưa nắng ấm",
-        p: "Nhiệt độ thấp nhất từ 15 đến 17 độ C vào sáng sớm và đêm; cao nhất ban ngày đạt 25 đến 27 độ C, biên độ nhiệt khá rộng."
-      },
-      {
-        h: "Giữ ấm bảo vệ sức khỏe gia đình",
-        p: "Chênh lệch nhiệt độ ngày và đêm khoảng 10 độ C; người cao tuổi và trẻ nhỏ cần mặc ấm vào sáng sớm và khi ra ngoài buổi tối."
-      },
-      {
-        h: "Lưu ý sương mù khi đi lại",
-        p: "Khu vực ngoại thành phía Nam như xã Ứng Thiên sáng sớm có nơi có sương mù; bà con giảm tốc độ và chú ý quan sát khi tham gia giao thông."
-      }
-    ],
-    callout: "<span>Điểm nhấn / Nguồn:</span> Trung tâm Dự báo khí tượng thủy văn Quốc gia qua Báo Nhân Dân"
-  }
-];
+  // Bộ màu chủ đề tự động đổi theo chuyên mục để không nhàm chán trong 2 tiếng
+  var themes = {
+    tech:   { main: "#0B4F9E", dark: "#072754" }, // Xanh Cobalt Chuyển đổi số
+    party:  { main: "#9B1C1C", dark: "#581111" }, // Đỏ Đảng trang trọng
+    civic:  { main: "#0F766E", dark: "#09423E" }, // Xanh Ngọc Dịch vụ công
+    alert:  { main: "#B45309", dark: "#632B05" }  // Cam Đỏ Cảnh báo lừa đảo
+  };
+
+  // Biểu tượng minh họa vector sắc nét khi slide chưa gắn ảnh thật (img: "")
+  var icons = {
+    party: '<svg width="118" height="118" viewBox="0 0 24 24" fill="none" stroke="#F5B700" stroke-width="1.8"><path d="M12 2L15 8.5L22 9.3L17 14L18.5 21L12 17.5L5.5 21L7 14L2 9.3L9 8.5L12 2Z"/></svg>',
+    phone: '<svg width="118" height="118" viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/><path d="M9 9l2 2 4-4" stroke="#F5B700"/></svg>',
+    shield:'<svg width="118" height="118" viewBox="0 0 24 24" fill="none" stroke="#F5B700" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4m0 4h.01" stroke="#FF6B6B" stroke-width="2.2"/></svg>',
+    doc:   '<svg width="118" height="118" viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13" stroke="#F5B700"/><line x1="8" y1="17" x2="13" y2="17" stroke="#F5B700"/></svg>',
+    globe: '<svg width="118" height="118" viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" stroke="#F5B700"/></svg>'
+  };
+
+  // DANH SÁCH 12 SLIDE MẪU (30 giây/slide = 6 phút/vòng; bạn thêm lên 20-24 slide từ Deep Research để đạt 12 phút/vòng)
+  // Muốn gắn ảnh thật cho slide nào, chỉ cần điền link ảnh vào trường img: "https://..." hoặc "images/ten_anh.jpg"
+  var slides = [
+    {
+      theme: "party", icon: "party", img: "",
+      cat: "Cẩm nang Đảng bộ số",
+      title: "4 Thủ tục hành chính Đảng điện tử năm 2026",
+      points: [
+        { h: "1. Thu, nộp đảng phí trực tuyến", p: "Thực hiện theo Quy định 01-QĐ/TW và Quyết định 762-QĐ/VPTW nhanh gọn, minh bạch." },
+        { h: "2. Chuyển sinh hoạt chính thức", p: "Nộp hồ sơ điện tử theo Quyết định 806-QĐ/BTCTW, theo dõi trạng thái trực tuyến." },
+        { h: "3. Chuyển sinh hoạt tạm thời", p: "Đăng ký thuận tiện theo Quy định 208-QĐ/TW khi công tác, học tập xa nơi sinh hoạt." },
+        { h: "4. Giấy giới thiệu nơi cư trú", p: "Xác nhận sinh hoạt nơi cư trú theo Quy định 221-QĐ/TW cho đảng viên đang công tác." }
+      ],
+      callout: "<span>Thực hiện trên:</span> Sổ tay đảng viên điện tử &amp; Cổng Dịch vụ công Đảng",
+      visualTitle: "ĐẢNG BỘ SỐ XÃ ỨNG THIÊN",
+      visualSub: "Chuẩn hóa quy trình điện tử, giảm thời gian đi lại cho 100% đảng viên và các chi bộ trực thuộc.",
+      caption: "4 Thủ tục hành chính Đảng điện tử trọng tâm đang triển khai tại xã Ứng Thiên"
+    },
+    {
+      theme: "tech", icon: "doc", img: "",
+      cat: "Kế hoạch 457/KH-UBND · Hà Nội",
+      title: "Đánh giá năng lực số hệ thống chính trị Hà Nội 2026",
+      points: [
+        { h: "100% Lãnh đạo chủ chốt xã, phường", p: "Bí thư Đảng ủy, Chủ tịch HĐND, UBND, MTTQ các xã, phường hoàn thành trong Tháng 11/2026." },
+        { h: "Tối thiểu 70% Đảng viên, CBCCVC", p: "Đảng viên, cán bộ, công chức, viên chức, người lao động hoàn thành trong Tháng 12/2026." },
+        { h: "Trực tuyến 100% — Không tập trung", p: "Làm bài trên nền tảng Bình dân học vụ số, hệ thống tự chấm và trả hồ sơ cá nhân." },
+        { h: "Nguyên tắc 3 KHÔNG thực chất", p: "Không công khai điểm/thứ hạng · Không thay quy trình cán bộ · Không làm bài hộ.", red: true }
+      ],
+      callout: "<span>Chu trình khép kín:</span> Đánh giá ➔ Bồi dưỡng ➔ Thực hành ➔ Đánh giá lại",
+      visualTitle: "KẾ HOẠCH 457/KH-UBND",
+      visualSub: "Đánh giá thực chất khoảng trống kỹ năng số làm căn cứ tập huấn sát vị trí việc làm năm 2027.",
+      caption: "Triển khai đồng bộ theo Đề án của Ban Chỉ đạo 57 Thành ủy Hà Nội"
+    },
+    {
+      theme: "civic", icon: "phone", img: "",
+      cat: "Tiện ích Công dân số",
+      title: "Liên kết tài khoản hưởng An sinh xã hội trên VNeID",
+      points: [
+        { h: "Bước 1: Mở ứng dụng VNeID", p: "Đăng nhập định danh mức 2, chọn mục An sinh xã hội ngay tại màn hình chính." },
+        { h: "Bước 2: Chọn Tài khoản hưởng", p: "Nhấn mục Tài khoản hưởng An sinh xã hội và nhập mã passcode cá nhân." },
+        { h: "Bước 3: Chọn Ngân hàng liên kết", p: "Chọn ngân hàng (Agribank, BIDV, Vietcombank, VietinBank...) và nhập số tài khoản." },
+        { h: "Bước 4: Gửi yêu cầu phê duyệt", p: "Kiểm tra chính xác thông tin và bấm Gửi để nhận trợ cấp trực tiếp, an toàn." }
+      ],
+      callout: "<span>Nguồn tham khảo:</span> VTV - Đài Truyền hình Việt Nam",
+      visualTitle: "AN SINH XÃ HỘI TRÊN VNeID",
+      visualSub: "Chi trả trợ cấp trực tiếp về tài khoản ngân hàng — nhanh chóng, chính xác và không qua trung gian.",
+      caption: "4 bước liên kết tài khoản an sinh xã hội ngay trên điện thoại"
+    },
+    {
+      theme: "alert", icon: "shield", img: "",
+      cat: "Cảnh báo An toàn mạng",
+      title: "Nhận diện thủ đoạn lừa đảo giả danh Cơ quan Nhà nước",
+      points: [
+        { h: "Giả danh Công an / Viện kiểm sát", p: "Gọi điện đe dọa liên quan án ma túy, rửa tiền rồi yêu cầu chuyển tiền 'xác minh'.", red: true },
+        { h: "Giả mạo cập nhật VNeID / Thuế", p: "Gửi đường link hoặc file cài ứng dụng lạ có đuôi APK nhằm chiếm quyền điện thoại.", red: true },
+        { h: "Giả nhân viên Điện lực / Ngân hàng", p: "Báo dọa cắt điện hoặc khóa thẻ trong 2 giờ để dụ nạn nhân đọc mã OTP.", red: true },
+        { h: "Cách xử lý an toàn ngay lập tức", p: "Cúp máy ngay, không bấm link, không đọc OTP và báo Công an xã Ứng Thiên." }
+      ],
+      callout: "<span>Quy tắc vàng:</span> Cơ quan Nhà nước KHÔNG làm việc qua điện thoại và KHÔNG yêu cầu chuyển tiền!",
+      visualTitle: "LÁ CHẮN SỐ ỨNG THIÊN",
+      visualSub: "Nâng cao cảnh giác — Chủ động nhắc nhở người lớn tuổi trong gia đình phòng tránh lừa đảo mạng.",
+      caption: "Cảnh báo an toàn không gian mạng dành cho bà con 19 thôn xã Ứng Thiên"
+    },
+    {
+      theme: "civic", icon: "doc", img: "",
+      cat: "Dịch vụ công cấp xã",
+      title: "Liên thông 3 trong 1 cho trẻ em dưới 6 tuổi (Mã 2.002621)",
+      points: [
+        { h: "1 hồ sơ — 3 kết quả đồng thời", p: "Đăng ký khai sinh + Đăng ký thường trú + Cấp thẻ Bảo hiểm y tế cho trẻ dưới 6 tuổi." },
+        { h: "Hồ sơ cần chuẩn bị sẵn", p: "Giấy chứng sinh bản chính (chụp rõ nét), VNeID/CCCD của cha mẹ và giấy kết hôn." },
+        { h: "Thời gian giải quyết nhanh", p: "Khai sinh xử lý ngay trong ngày; thường trú và thẻ BHYT liên thông tự động." },
+        { h: "Nộp trực tuyến ngay tại nhà", p: "Thực hiện trên Cổng Dịch vụ công Quốc gia hoặc ứng dụng VNeID." }
+      ],
+      callout: "<span>Tiếp nhận tại xã:</span> UBND xã Ứng Thiên phối hợp Công an xã &amp; Bảo hiểm xã hội",
+      visualTitle: "LIÊN THÔNG 3 TRONG 1",
+      visualSub: "Tiết kiệm tối đa thời gian đi lại cho gia đình mới sinh em bé tại xã Ứng Thiên.",
+      caption: "Thủ tục liên thông Khai sinh – Thường trú – Thẻ BHYT trên Cổng DVCQG"
+    },
+    {
+      theme: "tech", icon: "globe", img: "",
+      cat: "Chuyển đổi số Thủ đô",
+      title: "Phong trào Bình dân học vụ số lan tỏa 100% xã, phường Hà Nội",
+      points: [
+        { h: "Phủ sóng toàn Thành phố", p: "100% xã, phường trên địa bàn Hà Nội đã kích hoạt Tổ Chuyển đổi số cộng đồng." },
+        { h: "Lực lượng nòng cốt cơ sở", p: "Hàng chục nghìn thành viên trực tiếp cầm tay chỉ việc giúp người dân làm quen kỹ năng số." },
+        { h: "Trọng tâm thực hành thiết yếu", p: "Tập trung vào VNeID, iHanoi, Dịch vụ công trực tuyến và thanh toán không dùng tiền mặt." },
+        { h: "Mục tiêu không ai bị bỏ lại", p: "Giúp cả người lớn tuổi, nông dân và tiểu thương tiếp cận công nghệ an toàn, dễ hiểu." }
+      ],
+      callout: "<span>Nguồn tham khảo:</span> Báo Hà Nội Mới &amp; Cổng TTĐT TP Hà Nội",
+      visualTitle: "BÌNH DÂN HỌC VỤ SỐ",
+      visualSub: "Mỗi người dân xã Ứng Thiên là một công dân số chủ động, an toàn và văn minh.",
+      caption: "Tổ Công nghệ số cộng đồng 19 thôn đồng hành cùng nhân dân xã Ứng Thiên"
+    },
+    {
+      theme: "civic", icon: "doc", img: "",
+      cat: "Hộ tịch cấp xã",
+      title: "Thủ tục Đăng ký kết hôn & Xác nhận tình trạng hôn nhân",
+      points: [
+        { h: "Đăng ký kết hôn — Miễn lệ phí", p: "Nộp hồ sơ trực tuyến trước trên Cổng DVCQG; một trong hai bên nộp không cần ủy quyền." },
+        { h: "Trả kết quả ngay trong ngày", p: "Hồ sơ nhận sau 15h trả ngày làm việc tiếp theo (tối đa 5 ngày nếu cần xác minh)." },
+        { h: "Ký nhận trực tiếp tại xã", p: "Khi nhận Giấy chứng nhận kết hôn, hai bên nam nữ có mặt xuất trình CCCD ký sổ." },
+        { h: "Xác nhận tình trạng hôn nhân", p: "Hỗ trợ nộp online bằng tài khoản VNeID, tra cứu tiến độ minh bạch theo mã hồ sơ." }
+      ],
+      callout: "<span>Mã thủ tục Cổng DVCQG:</span> Kết hôn (1.000894) · Xác nhận hôn nhân (1.004873)",
+      visualTitle: "HỘ TỊCH TRỰC TUYẾN",
+      visualSub: "Khai báo trực tuyến trước giúp giảm tối đa thời gian chờ đợi tại Bộ phận Một cửa UBND xã.",
+      caption: "Thủ tục Hộ tịch khối chính quyền cấp xã theo quy định mới nhất"
+    },
+    {
+      theme: "civic", icon: "phone", img: "",
+      cat: "Thủ tục Cư trú · Công an xã",
+      title: "Đăng ký Thường trú, Tạm trú & Xác nhận cư trú Online",
+      points: [
+        { h: "Đăng ký Thường trú (1.004222)", p: "Nộp tờ khai thay đổi thông tin cư trú trực tuyến qua VNeID hoặc Cổng DVCQG." },
+        { h: "Đăng ký Tạm trú (1.004194)", p: "Thực hiện online nhanh gọn, gửi trực tiếp về Công an xã Ứng Thiên xử lý." },
+        { h: "Xác nhận cư trú (1.010041)", p: "Yêu cầu cấp thông tin cư trú trực tuyến, tiết kiệm thời gian đi lại cho công dân." },
+        { h: "Thanh toán lệ phí trực tuyến", p: "Quét mã QR thanh toán phí, lệ phí minh bạch ngay trên Cổng Dịch vụ công Quốc gia." }
+      ],
+      callout: "<span>Cơ quan tiếp nhận:</span> Công an xã Ứng Thiên (Cơ quan thường trực Ban Chỉ đạo 57 xã)",
+      visualTitle: "CƯ TRÚ KHÔNG GIẤY TỜ",
+      visualSub: "Ứng dụng dữ liệu dân cư Quốc gia phục vụ giải quyết thủ tục cư trú nhanh chóng, minh bạch.",
+      caption: "Các dịch vụ công trực tuyến ngành Công an thực hiện tại cấp xã"
+    },
+    {
+      theme: "tech", icon: "phone", img: "",
+      cat: "Công dân số Thủ đô",
+      title: "Ứng dụng iHanoi — Kênh kết nối trực tiếp Chính quyền & Nhân dân",
+      points: [
+        { h: "Đăng nhập 1 chạm bằng VNeID", p: "Không cần nhớ thêm mật khẩu mới, đồng bộ sẵn thông tin định danh công dân." },
+        { h: "Gửi phản ánh hiện trường", p: "Chụp ảnh phản ánh hạ tầng, vệ sinh môi trường, trật tự đô thị gửi đúng cơ quan xử lý." },
+        { h: "Tra cứu tiện ích hằng ngày", p: "Xem bản đồ giao thông, camera, lịch cắt điện, y tế, giáo dục và thông báo mới của TP." },
+        { h: "Theo dõi kết quả minh bạch", p: "Mọi kiến nghị đều có thời hạn trả lời và cho phép người dân đánh giá mức độ hài lòng." }
+      ],
+      callout: "<span>Tải ứng dụng chính thức:</span> Tìm từ khóa 'iHanoi' trên App Store hoặc Google Play",
+      visualTitle: "ỨNG DỤNG iHANOI",
+      visualSub: "Chạm để kết nối — Cầu nối số giữa người dân Thủ đô với các cấp chính quyền.",
+      caption: "Hướng dẫn cài đặt và sử dụng ứng dụng Công dân Thủ đô số iHanoi"
+    },
+    {
+      theme: "alert", icon: "shield", img: "",
+      cat: "An toàn thông tin cơ quan",
+      title: "5 thói quen bảo vệ tài khoản & máy tính làm việc an toàn",
+      points: [
+        { h: "Bật xác thực 2 lớp (2FA)", p: "Bắt buộc bật 2FA cho Facebook, Zalo, Gmail và các tài khoản công vụ quan trọng." },
+        { h: "Cập nhật trình duyệt thường xuyên", p: "Luôn cập nhật Chrome, Edge, Windows và phần mềm diệt virus để vá lỗ hổng bảo mật." },
+        { h: "Không mở tệp đính kèm lạ", p: "Kiểm tra kỹ người gửi trước khi tải file nén .zip, .rar hoặc tệp .exe gửi qua Zalo/Email.", red: true },
+        { h: "Sao lưu dữ liệu định kỳ", p: "Lưu dự phòng văn bản quan trọng trên ổ lưu trữ đám mây an toàn, đặt mật khẩu mạnh." }
+      ],
+      callout: "<span>Khuyến cáo:</span> An toàn thông tin là nền tảng bắt buộc của Chuyển đổi số bền vững",
+      visualTitle: "BẢO MẬT CHỦ ĐỘNG",
+      visualSub: "Phòng ngừa mã độc và lộ lọt dữ liệu ngay từ từng máy trạm, điện thoại cá nhân.",
+      caption: "Kỹ năng bảo mật cơ bản cho cán bộ, đảng viên và người dân"
+    },
+    {
+      theme: "civic", icon: "doc", img: "",
+      cat: "Tiện ích Thanh toán số",
+      title: "Thanh toán không dùng tiền mặt an toàn tại chợ & trường học",
+      points: [
+        { h: "Quét VietQR nhanh trong 3 giây", p: "Không cần tiền lẻ, giảm nhầm lẫn tiền thừa khi mua sắm tại chợ và cửa hàng trong xã." },
+        { h: "Đóng học phí & tiền điện online", p: "Thanh toán định kỳ qua ứng dụng ngân hàng, lưu sẵn biên lai điện tử dễ đối chiếu." },
+        { h: "Kiểm tra kỹ tên người nhận", p: "Luôn đối chiếu đúng tên chủ tài khoản và số tiền trước khi bấm xác nhận chuyển khoản.", red: true },
+        { h: "Cảnh giác mã QR dán đè", p: "Tiểu thương cần kiểm tra bảng mã QR tại quầy mỗi sáng để tránh kẻ gian dán đè mã giả.", red: true }
+      ],
+      callout: "<span>Mục tiêu xã hội số:</span> Tiện lợi – Minh bạch – An toàn cho mọi giao dịch đời sống",
+      visualTitle: "THANH TOÁN KHÔNG TIỀN MẶT",
+      visualSub: "Thói quen tiêu dùng văn minh, hiện đại đang lan tỏa tại các khu dân cư xã Ứng Thiên.",
+      caption: "Lưu ý an toàn khi sử dụng mã QR thanh toán hằng ngày"
+    },
+    {
+      theme: "party", icon: "globe", img: "",
+      cat: "Đồng hành cùng Ứng Thiên Số",
+      title: "Theo dõi Fanpage Ứng Thiên Số & Ứng Thiên - Hà Nội mỗi ngày",
+      points: [
+        { h: "Cập nhật tin chính thống 5 khung giờ", p: "Tổng hợp chọn lọc chủ trương Chuyển đổi số của xã, Thành phố Hà Nội và Trung ương." },
+        { h: "Hướng dẫn thực hành cầm tay chỉ việc", p: "Đầy đủ từng bước, hình ảnh rõ ràng để bà con làm theo ngay trên điện thoại." },
+        { h: "Bản tin video AI Ứng Thiên 50 giây", p: "Gọn nhẹ, dễ hiểu, dễ chia sẻ cho người thân và các nhóm Zalo 19 thôn." },
+        { h: "Tiếp nhận hỏi đáp trực tiếp", p: "Bà con vướng thủ tục hành chính hoặc nghi gặp lừa đảo hãy nhắn tin ngay cho Fanpage." }
+      ],
+      callout: "<span>Đảng ủy &amp; Chính quyền xã Ứng Thiên:</span> Chung tay xây dựng Xã Ứng Thiên số văn minh!",
+      visualTitle: "ỨNG THIÊN SỐ · HÀ NỘI",
+      visualSub: "Kết nối số – Phục vụ nhân dân – Đồng hành cùng 19 thôn trên địa bàn xã Ứng Thiên.",
+      caption: "Cảm ơn bà con và các đồng chí đã theo dõi Bản tin trực tiếp"
+    }
+  ];
+
   var idx = 0;
-  var DURATION = 22000;
+  var DURATION = 30000; // 30 giây / slide (12 slide = 6 phút/vòng; 24 slide = 12 phút/vòng)
   var elapsed = 0;
 
   function renderSlide(i) {
     var s = slides[i];
+    var t = themes[s.theme] || themes.tech;
+    var root = document.documentElement;
+    root.style.setProperty("--theme-main", t.main);
+    root.style.setProperty("--theme-dark", t.dark);
+
     document.getElementById("slideCat").textContent = s.cat;
     document.getElementById("slideTitle").textContent = s.title;
     document.getElementById("slideCounter").textContent =
-      String(i+1).padStart(2,"0") + " / " + String(slides.length).padStart(2,"0");
-    document.getElementById("slidePoints").innerHTML = s.points.map(function(p) {
+      String(i + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
+
+    document.getElementById("slidePoints").innerHTML = s.points.map(function (p) {
       return '<div class="pt' + (p.red ? ' red' : '') + '"><h3>' + p.h + '</h3><p>' + p.p + '</p></div>';
     }).join("");
     document.getElementById("slideCallout").innerHTML = s.callout;
+
+    // Render cột phải: Ảnh thật (có Ken Burns) hoặc Đồ họa minh họa vector theo chủ đề
+    var stage = document.getElementById("mediaStage");
+    document.getElementById("mediaTag").textContent = s.cat;
+    document.getElementById("mediaCapTitle").textContent = "Minh họa bản tin · Mục " + String(i + 1).padStart(2, "0");
+    document.getElementById("mediaCapText").textContent = s.caption || s.title;
+
+    if (s.img && s.img.trim() !== "") {
+      stage.innerHTML = '<img class="media-photo" src="' + s.img + '" alt="' + s.title + '" onerror="this.style.display=\'none\'">';
+    } else {
+      stage.innerHTML =
+        '<div class="vector-art">' +
+          '<div class="vector-badge">' + (icons[s.icon] || icons.globe) + '</div>' +
+          '<div class="vector-headline">' + (s.visualTitle || s.cat) + '</div>' +
+          '<div class="vector-sub">' + (s.visualSub || s.caption) + '</div>' +
+        '</div>';
+    }
+
     elapsed = 0;
     document.getElementById("progressBar").style.width = "0%";
   }
