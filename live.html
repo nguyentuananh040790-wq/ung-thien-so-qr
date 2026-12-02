@@ -311,7 +311,7 @@ var slides = [
   {
     theme: "party",
     icon: "party",
-    img: "https://baocamau.vn/image/ckeditor/2025/20251029/images/A-1%20(9).jpg",
+    img: "",
     cat: "Xây dựng Đảng · Chuyển đổi số",
     title: "Tập huấn 4 nhóm chức năng mới trên Sổ tay đảng viên điện tử",
     points: [
@@ -605,7 +605,7 @@ var slides = [
   {
     theme: "alert",
     icon: "shield",
-    img: "https://i1-vnexpress.vnecdn.net/2026/12/02/2aoborgg3ric05hbfhzgscorjvjmgz-3458-2160-1796199276.jpg?w=1020&h=0&q=100&dpr=1&fit=crop&s=0tVoNwfm3bP4Isp-adcZTg",
+    img: "",
     cat: "Cảnh báo Phụ huynh · Lừa đảo",
     title: "Mất 885 triệu đồng vì sập bẫy nhóm giả mạo lớp học kỳ chiến sĩ",
     points: [
@@ -723,7 +723,7 @@ var slides = [
   {
     theme: "alert",
     icon: "shield",
-    img: "https://i1-vnexpress.vnecdn.net/2026/12/01/wm1-wm1-wm1-dsc00480-jpg-179612498-2845-7338-1796125822.jpg?w=1020&h=0&q=100&dpr=1&fit=crop&s=OYlscR2G70FLZdSjg2Q97Q",
+    img: "",
     cat: "Cảnh báo Công nghệ · An ninh mạng",
     title: "Tấn công mạng có AI hỗ trợ tăng 30–100%, cảnh báo mật khẩu yếu",
     points: [
@@ -846,10 +846,59 @@ var slides = [
     title: "Cảnh giác AI cắt ghép video nhạy cảm tống tiền và mua tài khoản học sinh",
     points: [
       {
-        h: "Dùng AI ghép mặt, giọng nói để
-  var idx = 0;
-  var DURATION = 30000; // 30 giây / slide (12 slide = 6 phút/vòng; 24 slide = 12 phút/vòng)
-  var elapsed = 0;
+        h: "Dùng AI ghép mặt, giọng nói để tống tiền",
+        p: "Tội phạm cắt ghép khuôn mặt, giọng nói nạn nhân vào video nhạy cảm rồi dùng SIM rác, email rác đe dọa cán bộ lãnh đạo, người cao tuổi và phụ nữ.",
+        red: true
+      },
+      {
+        h: "Dụ trẻ từ 14 tuổi mở bán tài khoản ngân hàng",
+        p: "Xuất hiện thủ đoạn lôi kéo trẻ vị thành niên có CCCD mở tài khoản ngân hàng bán cho băng nhóm và phát tán mã độc rút tiền.",
+        red: true
+      },
+      {
+        h: "Triệt phá đường dây xuyên biên giới 250 tỷ",
+        p: "Lực lượng Công an đã đấu tranh bóc gỡ nhiều ổ nhóm công nghệ cao xuyên biên giới, trong đó có đường dây chiếm đoạt hơn 250 tỷ đồng."
+      },
+      {
+        h: "Đề xuất Trung tâm chống lừa đảo 24/7",
+        p: "Kiến nghị sớm vận hành Trung tâm chống lừa đảo 24/7 theo Nghị quyết 22-NQ/TW liên thông trực tiếp giữa Công an và ngân hàng."
+      }
+    ],
+    callout: "<span>Nguồn tham khảo:</span> Báo Nhân Dân · 02/12/2026",
+    visualTitle: "CHỐNG TỘI PHẠM CÔNG NGHỆ CAO",
+    visualSub: "Cảnh giác AI ghép video tống tiền và bảo vệ trẻ vị thành niên.",
+    caption: "Lực lượng Công an làm việc, đấu tranh triệt phá tội phạm công nghệ cao."
+  },
+  {
+    theme: "civic",
+    icon: "doc",
+    img: "",
+    cat: "Dự báo thời tiết · Ngày mai 03/12",
+    title: "Thời tiết Hà Nội & xã Ứng Thiên ngày mai 03/12: Sáng có mưa, đêm se lạnh",
+    points: [
+      {
+        h: "Nền nhiệt 22–28°C, đêm sáng se lạnh",
+        p: "Ngày mai Thứ Năm 03/12/2026, Hà Nội và khu vực phía Nam (xã Ứng Thiên) dao động 22–28°C; đêm và sáng sớm se lạnh 21–23°C kèm sương mù."
+      },
+      {
+        h: "Buổi sáng nhiều mây, có khả năng mưa",
+        p: "Khung giờ sáng (06h–11h) trời nhiều mây, có thể xuất hiện mưa rào nhẹ, xác suất mưa trong ngày khoảng 61%."
+      },
+      {
+        h: "Chiều và tối ít mưa, thời tiết dịu mát",
+        p: "Buổi chiều (11h–17h) nhiều mây, ít mưa (26–28°C); buổi tối trời quang, ít mưa và mát mẻ ở mức 23–27°C."
+      },
+      {
+        h: "Cuối tuần giảm mưa, trời nắng ấm trở lại",
+        p: "Từ thứ Sáu 04/12 mưa giảm rõ rệt; hai ngày cuối tuần 05–06/12 trời nắng xen mây, ấm áp ở mức 30–32°C."
+      }
+    ],
+    callout: "<span>Nguồn tham khảo:</span> Báo VietNamNet · 02/12/2026",
+    visualTitle: "THỜI TIẾT ỨNG THIÊN · 03/12",
+    visualSub: "22–28°C · Sáng có mưa nhẹ (61%) · Đêm se lạnh 21–23°C.",
+    caption: "Minh họa bản tin dự báo thời tiết khu vực Hà Nội và xã Ứng Thiên ngày 03/12."
+  }
+];
 
   function renderSlide(i) {
     var s = slides[i];
