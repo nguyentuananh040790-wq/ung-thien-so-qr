@@ -696,7 +696,10 @@
   var lastTick = Date.now();
   var voiceEnabled = true;
   var voiceUnlocked = true;
-  var currentAudio = null;
+  var audioCtxUnlocked = false;
+  var player = new Audio();
+  player.preservesPitch = true;
+
   var audioBlobCache = {};
   var pendingFetch = {};
   var endPauseTimer = null;
@@ -721,6 +724,26 @@
       voiceBtn.textContent = "🔊 Giọng BTV: ĐANG BẬT (V)";
       voiceBtn.classList.remove("off");
     }
+  }
+
+  function unlockAudioGesture() {
+    voiceUnlocked = true;
+    if (audioCtxUnlocked) return;
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) {
+        var ctx = new Ctx();
+        if (ctx.state === "suspended") ctx.resume();
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        gain.gain.value = 0;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(0);
+        osc.stop(0.01);
+      }
+      audioCtxUnlocked = true;
+    } catch (e) {}
   }
 
   function buildTtsUrl(text) {
@@ -757,8 +780,8 @@
       })
       .catch(function (err) {
         delete pendingFetch[slideIdx];
-        if (retryCount < 3) {
-          var delay = 2000 * (retryCount + 1); // 2s, 4s, 6s
+        if (retryCount < 2) {
+          var delay = 2000 * (retryCount + 1);
           return new Promise(function (resolve) {
             setTimeout(resolve, delay);
           }).then(function () {
@@ -776,7 +799,6 @@
     if (preloadTimer) clearTimeout(preloadTimer);
     if (!voiceEnabled) return;
     preloadTimer = setTimeout(function () {
-      // Chỉ preload khi không có request nào khác đang chạy để tránh lỗi 429
       if (Object.keys(pendingFetch).length === 0) {
         fetchAudioBlob(nextIdx, 0).catch(function () {});
       }
@@ -796,14 +818,15 @@
       clearTimeout(retryVoiceTimer);
       retryVoiceTimer = null;
     }
-    if (currentAudio) {
-      currentAudio.onended = null;
-      currentAudio.onerror = null;
-      currentAudio.onratechange = null;
-      currentAudio.pause();
-      currentAudio.currentTime = 0;
-      currentAudio = null;
-    }
+    player.onended = null;
+    player.onerror = null;
+    player.onplaying = null;
+    player.onloadedmetadata = null;
+    player.onratechange = null;
+    try {
+      player.pause();
+      player.currentTime = 0;
+    } catch (e) {}
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   }
 
@@ -822,29 +845,28 @@
         if (idx !== slideIdx || !voiceEnabled) return;
 
         var speed = (slideIdx === 0) ? TTS_SPEED_SLIDE1 : TTS_SPEED_OTHERS;
-        var audio = new Audio(blobUrl);
-        audio.defaultPlaybackRate = speed;
-        audio.playbackRate = speed;
-        audio.preservesPitch = true;
-
         var enforceSpeed = function () {
-          if (audio.playbackRate !== speed) audio.playbackRate = speed;
+          if (player.playbackRate !== speed) player.playbackRate = speed;
         };
-        audio.onloadedmetadata = enforceSpeed;
-        audio.onloadeddata = enforceSpeed;
-        audio.oncanplay = enforceSpeed;
-        audio.onplaying = function () {
+
+        player.src = blobUrl;
+        player.defaultPlaybackRate = speed;
+        player.playbackRate = speed;
+        player.onloadedmetadata = enforceSpeed;
+        player.onratechange = enforceSpeed;
+        player.onplaying = function () {
+          voiceUnlocked = true;
           enforceSpeed();
           updateVoiceBtn();
+          schedulePreloadNext((slideIdx + 1) % slides.length);
         };
-        audio.onratechange = enforceSpeed;
-        audio.onerror = function () {
+        player.onerror = function () {
+          if (idx !== slideIdx) return;
           delete audioBlobCache[slideIdx];
-          currentAudio = null;
           updateVoiceBtn("⚠️ Lỗi phát âm thanh (tự chuyển)");
         };
-        audio.onended = function () {
-          if (!voiceEnabled || !voiceUnlocked || idx !== slideIdx) return;
+        player.onended = function () {
+          if (!voiceEnabled || idx !== slideIdx) return;
           document.getElementById("progressBar").style.width = "100%";
           endPauseTimer = setTimeout(function () {
             idx = (idx + 1) % slides.length;
@@ -852,18 +874,18 @@
           }, END_PAUSE_MS);
         };
 
-        currentAudio = audio;
-        var playPromise = audio.play();
+        var playPromise = player.play();
         if (playPromise && typeof playPromise.then === "function") {
           playPromise.then(function () {
             voiceUnlocked = true;
             enforceSpeed();
             updateVoiceBtn();
-            schedulePreloadNext((slideIdx + 1) % slides.length);
-          }).catch(function () {
-            voiceUnlocked = false;
-            currentAudio = null;
-            updateVoiceBtn();
+          }).catch(function (err) {
+            if (err && err.name === "AbortError") return; // Bỏ qua lỗi ngắt do chuyển slide nhanh
+            if (err && err.name === "NotAllowedError") {
+              voiceUnlocked = false;
+              updateVoiceBtn();
+            }
           });
         }
       })
@@ -871,7 +893,7 @@
         if (idx === slideIdx && voiceEnabled) {
           if (attempt < 2) {
             updateVoiceBtn("⚠️ BTV tạm bận (đang thử lại...)");
-            elapsed = 0; // Giữ slide chờ thử lại
+            elapsed = 0;
             retryVoiceTimer = setTimeout(function () {
               if (idx === slideIdx && voiceEnabled) {
                 speakSlide(slideIdx, attempt + 1);
@@ -883,28 +905,9 @@
         }
       });
   }
-  var audioCtxUnlocked = false;
-  function unlockAudioGesture() {
-    voiceUnlocked = true;
-    if (audioCtxUnlocked) return;
-    try {
-      var Ctx = window.AudioContext || window.webkitAudioContext;
-      if (Ctx) {
-        var ctx = new Ctx();
-        if (ctx.state === "suspended") ctx.resume();
-        var osc = ctx.createOscillator();
-        var gain = ctx.createGain();
-        gain.gain.value = 0;
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(0);
-        osc.stop(0.01);
-      }
-      audioCtxUnlocked = true;
-    } catch (e) {}
-  }
+
   function unlockAndToggleVoice(forceEnable) {
-    voiceUnlocked = true;
+    unlockAudioGesture();
     voiceEnabled = forceEnable !== undefined ? forceEnable : !voiceEnabled;
     updateVoiceBtn();
     if (voiceEnabled) {
@@ -925,25 +928,10 @@
 
   document.addEventListener("click", function () {
     unlockAudioGesture();
-    if (voiceEnabled && !currentAudio) {
+    if (voiceEnabled && player.paused) {
       speakSlide(idx, 0);
     }
   }, { once: true });
-
-  document.addEventListener("keydown", function (e) {
-    if (e.code === "ArrowRight") {
-      unlockAudioGesture();
-      idx = (idx + 1) % slides.length;
-      renderSlide(idx);
-    } else if (e.code === "ArrowLeft") {
-      unlockAudioGesture();
-      idx = (idx - 1 + slides.length) % slides.length;
-      renderSlide(idx);
-    } else if (e.key === "v" || e.key === "V") {
-      unlockAudioGesture();
-      unlockAndToggleVoice(!voiceEnabled);
-    }
-  });
 
   function renderFallback(s) {
     document.getElementById("mediaStage").innerHTML =
@@ -996,12 +984,15 @@
 
   document.addEventListener("keydown", function (e) {
     if (e.code === "ArrowRight") {
+      unlockAudioGesture();
       idx = (idx + 1) % slides.length;
       renderSlide(idx);
     } else if (e.code === "ArrowLeft") {
+      unlockAudioGesture();
       idx = (idx - 1 + slides.length) % slides.length;
       renderSlide(idx);
     } else if (e.key === "v" || e.key === "V") {
+      unlockAudioGesture();
       unlockAndToggleVoice(!voiceEnabled);
     }
   });
@@ -1012,13 +1003,14 @@
     var now = Date.now();
     elapsed += (now - lastTick);
     lastTick = now;
-    if (voiceEnabled && voiceUnlocked && currentAudio && currentAudio.duration && !isNaN(currentAudio.duration)) {
-      document.getElementById("progressBar").style.width = Math.min(100, (currentAudio.currentTime / currentAudio.duration) * 100) + "%";
+    if (voiceEnabled && !player.paused && player.duration && !isNaN(player.duration)) {
+      document.getElementById("progressBar").style.width = Math.min(100, (player.currentTime / player.duration) * 100) + "%";
     } else {
       document.getElementById("progressBar").style.width = Math.min(100, (elapsed / DURATION) * 100) + "%";
     }
-    var isSpeaking = currentAudio && !currentAudio.paused && !currentAudio.ended;
-    if (elapsed >= DURATION && !isSpeaking && !endPauseTimer && !retryVoiceTimer) {
+    var isSpeaking = !player.paused && !player.ended;
+    var isFetchingCurrent = Boolean(pendingFetch[idx]);
+    if (elapsed >= DURATION && !isSpeaking && !isFetchingCurrent && !endPauseTimer && !retryVoiceTimer) {
       idx = (idx + 1) % slides.length;
       renderSlide(idx);
     }
