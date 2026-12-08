@@ -701,7 +701,8 @@
   var pendingFetch = {};
   var endPauseTimer = null;
   var preloadTimer = null;
-  var END_PAUSE_MS = 1200; // Nghỉ 1,2 giây sau khi BTV đọc xong rồi chuyển slide ngay
+  var retryVoiceTimer = null;
+  var END_PAUSE_MS = 1200;
   var voiceBtn = document.getElementById("voiceToggleBtn");
 
   function updateVoiceBtn(statusText) {
@@ -726,6 +727,15 @@
     return TTS_ENDPOINT + "?voice=" + encodeURIComponent(TTS_VOICE) + "&text=" + encodeURIComponent(text);
   }
 
+  function fetchWithTimeout(url, timeoutMs) {
+    if (typeof AbortController === "undefined") return fetch(url);
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, timeoutMs);
+    return fetch(url, { signal: controller.signal }).finally(function () {
+      clearTimeout(timer);
+    });
+  }
+
   function fetchAudioBlob(slideIdx, retryCount) {
     retryCount = retryCount || 0;
     var target = slides[slideIdx];
@@ -733,7 +743,7 @@
     if (audioBlobCache[slideIdx]) return Promise.resolve(audioBlobCache[slideIdx]);
     if (pendingFetch[slideIdx]) return pendingFetch[slideIdx];
 
-    var p = fetch(buildTtsUrl(target.voice))
+    var p = fetchWithTimeout(buildTtsUrl(target.voice), 25000)
       .then(function (resp) {
         if (!resp.ok) throw new Error("HTTP " + resp.status);
         return resp.blob();
@@ -747,9 +757,10 @@
       })
       .catch(function (err) {
         delete pendingFetch[slideIdx];
-        if (retryCount < 2) {
+        if (retryCount < 3) {
+          var delay = 2000 * (retryCount + 1); // 2s, 4s, 6s
           return new Promise(function (resolve) {
-            setTimeout(resolve, 1500 * (retryCount + 1));
+            setTimeout(resolve, delay);
           }).then(function () {
             return fetchAudioBlob(slideIdx, retryCount + 1);
           });
@@ -765,8 +776,11 @@
     if (preloadTimer) clearTimeout(preloadTimer);
     if (!voiceEnabled) return;
     preloadTimer = setTimeout(function () {
-      fetchAudioBlob(nextIdx, 0).catch(function () {});
-    }, 800);
+      // Chỉ preload khi không có request nào khác đang chạy để tránh lỗi 429
+      if (Object.keys(pendingFetch).length === 0) {
+        fetchAudioBlob(nextIdx, 0).catch(function () {});
+      }
+    }, 2000);
   }
 
   function stopVoice() {
@@ -777,6 +791,10 @@
     if (preloadTimer) {
       clearTimeout(preloadTimer);
       preloadTimer = null;
+    }
+    if (retryVoiceTimer) {
+      clearTimeout(retryVoiceTimer);
+      retryVoiceTimer = null;
     }
     if (currentAudio) {
       currentAudio.onended = null;
@@ -789,13 +807,14 @@
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   }
 
-  function speakSlide(slideIdx) {
+  function speakSlide(slideIdx, attempt) {
+    attempt = attempt || 0;
     stopVoice();
     var s = slides[slideIdx];
     if (!voiceEnabled || !s || !s.voice) return;
 
     if (!audioBlobCache[slideIdx]) {
-      updateVoiceBtn("⏳ Đang tải giọng BTV...");
+      updateVoiceBtn(attempt > 0 ? "⏳ Đang kết nối lại BTV..." : "⏳ Đang tải giọng BTV...");
     }
 
     fetchAudioBlob(slideIdx, 0)
@@ -820,7 +839,6 @@
         };
         audio.onratechange = enforceSpeed;
         audio.onerror = function () {
-          // Nếu lỗi phát blob, xóa cache lỗi và cho bộ đếm 30s chạy tiếp bình thường
           delete audioBlobCache[slideIdx];
           currentAudio = null;
           updateVoiceBtn("⚠️ Lỗi phát âm thanh (tự chuyển)");
@@ -851,7 +869,17 @@
       })
       .catch(function () {
         if (idx === slideIdx && voiceEnabled) {
-          updateVoiceBtn("⚠️ BTV tạm bận (tự thử lại)");
+          if (attempt < 2) {
+            updateVoiceBtn("⚠️ BTV tạm bận (đang thử lại...)");
+            elapsed = 0; // Giữ slide chờ thử lại
+            retryVoiceTimer = setTimeout(function () {
+              if (idx === slideIdx && voiceEnabled) {
+                speakSlide(slideIdx, attempt + 1);
+              }
+            }, 3500);
+          } else {
+            updateVoiceBtn("⚠️ BTV tạm bận (tự chuyển slide)");
+          }
         }
       });
   }
@@ -861,7 +889,7 @@
     voiceEnabled = forceEnable !== undefined ? forceEnable : !voiceEnabled;
     updateVoiceBtn();
     if (voiceEnabled) {
-      speakSlide(idx);
+      speakSlide(idx, 0);
     } else {
       stopVoice();
     }
@@ -928,7 +956,7 @@
     elapsed = 0;
     lastTick = Date.now();
     document.getElementById("progressBar").style.width = "0%";
-    speakSlide(i);
+    speakSlide(i, 0);
   }
 
   document.addEventListener("keydown", function (e) {
@@ -955,7 +983,7 @@
       document.getElementById("progressBar").style.width = Math.min(100, (elapsed / DURATION) * 100) + "%";
     }
     var isSpeaking = currentAudio && !currentAudio.paused && !currentAudio.ended;
-    if (elapsed >= DURATION && !isSpeaking && !endPauseTimer) {
+    if (elapsed >= DURATION && !isSpeaking && !endPauseTimer && !retryVoiceTimer) {
       idx = (idx + 1) % slides.length;
       renderSlide(idx);
     }
