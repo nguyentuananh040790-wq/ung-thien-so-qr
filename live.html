@@ -362,53 +362,618 @@
 
   // DÁN MẢNG `var slides = [...]` TỪ DEEP RESEARCH VÀO ĐÂY
   // Hỗ trợ thêm tùy chọn: audio: "audio/s1.mp3" (nếu có file ghi âm sẵn) hoặc voice: "Lời đọc riêng..."
-  var slides = [
-    {
-      theme: "party", icon: "party", img: "",
-      cat: "Cẩm nang Đảng bộ số",
-      title: "4 Thủ tục hành chính Đảng điện tử năm 2026",
-      points: [
-        { h: "1. Thu, nộp đảng phí trực tuyến", p: "Thực hiện theo Quy định 01 và Quyết định 762 nhanh gọn, minh bạch." },
-        { h: "2. Chuyển sinh hoạt chính thức", p: "Nộp hồ sơ điện tử theo Quyết định 806, theo dõi trạng thái trực tuyến." },
-        { h: "3. Chuyển sinh hoạt tạm thời", p: "Đăng ký thuận tiện theo Quy định 208 khi công tác, học tập dài ngày." },
-        { h: "4. Giấy giới thiệu nơi cư trú", p: "Xác nhận sinh hoạt nơi cư trú theo Quy định 221 cho đảng viên đang công tác." }
-      ],
-      callout: "<span>Thực hiện trên:</span> Sổ tay đảng viên điện tử &amp; Cổng Dịch vụ công Đảng",
-      visualTitle: "ĐẢNG BỘ SỐ XÃ ỨNG THIÊN",
-      visualSub: "Chuẩn hóa quy trình điện tử cho 100% đảng viên và các chi bộ trực thuộc.",
-      caption: "4 Thủ tục hành chính Đảng điện tử trọng tâm đang triển khai tại xã Ứng Thiên"
-    },
-    {
-      theme: "civic", icon: "phone", img: "",
-      cat: "Tiện ích Công dân số",
-      title: "Liên kết tài khoản hưởng An sinh xã hội trên VNeID",
-      points: [
-        { h: "Bước 1: Mở ứng dụng VNeID", p: "Đăng nhập định danh mức 2, chọn mục An sinh xã hội tại màn hình chính." },
-        { h: "Bước 2: Chọn Tài khoản hưởng", p: "Nhấn mục Tài khoản hưởng An sinh xã hội và nhập mã passcode cá nhân." },
-        { h: "Bước 3: Chọn Ngân hàng liên kết", p: "Chọn ngân hàng Agribank, BIDV, Vietcombank hoặc VietinBank và nhập số tài khoản." },
-        { h: "Bước 4: Gửi yêu cầu phê duyệt", p: "Kiểm tra lại thông tin và bấm Gửi để nhận trợ cấp trực tiếp, an toàn." }
-      ],
-      callout: "<span>Nguồn tham khảo:</span> VTV - Đài Truyền hình Việt Nam",
-      visualTitle: "AN SINH XÃ HỘI TRÊN VNeID",
-      visualSub: "Chi trả trợ cấp trực tiếp về tài khoản ngân hàng — nhanh chóng và minh bạch.",
-      caption: "4 bước liên kết tài khoản an sinh xã hội ngay trên điện thoại"
-    },
-    {
-      theme: "alert", icon: "shield", img: "",
-      cat: "Cảnh báo An toàn mạng",
-      title: "Nhận diện thủ đoạn lừa đảo giả danh Cơ quan Nhà nước",
-      points: [
-        { h: "Giả danh Công an, Viện kiểm sát", p: "Gọi điện đe dọa liên quan vụ án rồi yêu cầu chuyển tiền xác minh.", red: true },
-        { h: "Giả mạo cập nhật VNeID, Thuế", p: "Gửi đường link hoặc tệp cài ứng dụng lạ nhằm chiếm quyền điện thoại.", red: true },
-        { h: "Giả nhân viên Điện lực, Ngân hàng", p: "Dọa cắt điện hoặc khóa thẻ để dụ nạn nhân đọc mã OTP.", red: true },
-        { h: "Cách xử lý an toàn ngay lập tức", p: "Cúp máy ngay, không bấm link, không đọc OTP và báo Công an xã Ứng Thiên." }
-      ],
-      callout: "<span>Quy tắc vàng:</span> Cơ quan Nhà nước KHÔNG làm việc qua điện thoại và KHÔNG yêu cầu chuyển tiền!",
-      visualTitle: "LÁ CHẮN SỐ ỨNG THIÊN",
-      visualSub: "Chủ động nhắc nhở người lớn tuổi trong gia đình phòng tránh lừa đảo mạng.",
-      caption: "Cảnh báo an toàn không gian mạng dành cho bà con 19 thôn xã Ứng Thiên"
-    }
-  ];
+ var slides = [
+  {
+    theme: "party",
+    icon: "party",
+    img: "https://hnm.1cdn.vn/2026/12/08/378785f044/hanoimoi.com.vn-uploads-album-20201008-_cc591cc3-7394-468a-89ab-bb6efb47ca08.jpg",
+    cat: "Thành ủy Hà Nội · Kỳ họp thứ 8",
+    title: "Chuyển hóa nhanh lợi thế thể chế thành động lực phát triển Thủ đô",
+    points: [
+      {
+        h: "Bộ ba trụ cột thể chế Thủ đô mới",
+        p: "Bí thư Thành ủy Trần Đức Thắng khẳng định thể chế không còn là điểm nghẽn nhờ Nghị quyết 02, Luật Thủ đô 2026 và Quy hoạch 100 năm."
+      },
+      {
+        h: "Ban hành 78 văn bản cụ thể hóa Luật",
+        p: "Hà Nội đã ban hành 78 văn bản thi hành Luật Thủ đô 2026, trong đó có 61 nghị quyết của HĐND thành phố tạo hành lang đồng bộ."
+      },
+      {
+        h: "Phân cấp khoảng 946 nhiệm vụ về cơ sở",
+        p: "Cấp xã, phường tại Hà Nội được giao thực hiện khoảng 946 nhiệm vụ theo phân cấp, gắn rõ trách nhiệm bí thư và chủ tịch xã."
+      },
+      {
+        h: "Mục tiêu GRDP năm 2027 đạt 11,1%",
+        p: "Thành phố phấn đấu tăng trưởng GRDP đạt 11,1%, thu nhập bình quân 229 triệu đồng và thu ngân sách trên 915.000 tỷ đồng."
+      }
+    ],
+    callout: "<span>Nguồn tham khảo:</span> Báo Hànộimới · 08/12/2026",
+    visualTitle: "ĐỘNG LỰC PHÁT TRIỂN THỦ ĐÔ",
+    visualSub: "Phân cấp khoảng 946 nhiệm vụ về xã, phường và mục tiêu tăng trưởng 11,1% năm 2027.",
+    caption: "Quang cảnh phiên họp Hội đồng nhân dân Thành phố Hà Nội.",
+    voice: "Kính chào quý bà con xã Ứng Thiên đến với Bản tin Sáng Số thứ Ba, ngày 8 tháng 12 năm 2026. Mở đầu bản tin là chỉ đạo của Bí thư Thành ủy Hà Nội Trần Đức Thắng tại Kỳ họp thứ tám Hội đồng nhân dân Thành phố. Nhờ Luật Thủ đô năm 2026 và Quy hoạch một trăm năm, Thành phố đã phân cấp khoảng chín trăm bốn mươi sáu nhiệm vụ về cấp xã, phường, tạo động lực cho mục tiêu tăng trưởng mười một phẩy một phần trăm trong năm 2027."
+  },
+  {
+    theme: "tech",
+    icon: "globe",
+    img: "https://dangcongsan.vn/upload/2006988/20250626/d0283131875c6b5b0827b7dd6d742ef714264deee4.webp_rt%3D202612080658.jpg",
+    cat: "Chuyển đổi số khối Đảng",
+    title: "Tổng rà soát văn bản của Đảng: Cho phép dùng AI hỗ trợ, lập dữ liệu chung",
+    points: [
+      {
+        h: "Rà soát văn bản từ Trung ương đến xã",
+        p: "Theo Thông báo 08-TB/TW ngày 05/12/2026, tiến hành tổng rà soát 13 thể loại văn bản cấp ủy đến hết ngày 31/10/2027."
+      },
+      {
+        h: "Cho phép dùng AI hỗ trợ rà soát văn bản",
+        p: "Các cấp ủy được sử dụng trí tuệ nhân tạo theo quy định đối với văn bản không chứa bí mật nhà nước để nâng cao hiệu quả."
+      },
+      {
+        h: "Xây dựng cơ sở dữ liệu văn bản dùng chung",
+        p: "Văn phòng Trung ương Đảng chủ trì xây dựng cơ sở dữ liệu văn bản Đảng liên thông tập trung từ Trung ương tới cơ sở."
+      },
+      {
+        h: "Hoàn thành rà soát trong tháng 9/2027",
+        p: "Các cấp ủy báo cáo kết quả vào tháng 9/2027 để Ban Chỉ đạo Trung ương trình Bộ Chính trị và tổng kết trước 31/12/2027."
+      }
+    ],
+    callout: "<span>Nguồn tham khảo:</span> Cổng thông tin điện tử Đảng Cộng sản Việt Nam · 08/12/2026",
+    visualTitle: "DỮ LIỆU VĂN KIỆN ĐẢNG SỐ",
+    visualSub: "Ứng dụng AI hỗ trợ tổng rà soát văn bản và kết nối liên thông tới cấp xã.",
+    caption: "Hình ảnh minh họa ứng dụng công nghệ số trong rà soát văn bản Đảng.",
+    voice: "Chuyển sang tin chuyển đổi số khối Đảng sáng ngày 8 tháng 12. Theo Thông báo số 08 của Bộ Chính trị, hệ thống văn bản của Đảng từ Trung ương đến cấp xã sẽ được tổng rà soát toàn diện. Điểm mới nổi bật là các cấp ủy được phép sử dụng trí tuệ nhân tạo hỗ trợ rà soát văn bản không mật, đồng thời xây dựng cơ sở dữ liệu văn bản dùng chung, bảo đảm kết nối liên thông đồng bộ tới từng chi bộ, đảng bộ cơ sở."
+  },
+  {
+    theme: "alert",
+    icon: "shield",
+    img: "https://i2-vnexpress.vnecdn.net/2026/12/07/20261207HoangTo-1796654889-9987-1796655233.png?w=1200&h=675&q=100&dpr=1&fit=crop&s=5cPAp5-37l74IeZp2fm2Lg",
+    cat: "Cảnh báo An ninh mạng · AI",
+    title: "Khi AI học cách phá khóa: Cảnh báo rủi ro với mật mã bảo vệ Internet",
+    points: [
+      {
+        h: "AI thách thức lớp bảo mật RSA và ECC",
+        p: "AI có thể tự tìm thuật toán giải mã mới nhắm vào lớp mật mã bảo vệ giao dịch ngân hàng, chữ ký số và nộp thuế trực tuyến.",
+        red: true
+      },
+      {
+        h: "Nguy cơ thu thập trước, giải mã sau",
+        p: "Tin tặc có thể đánh cắp dữ liệu mã hóa từ hôm nay để chờ công nghệ mới giải mã toàn bộ trong vài năm tới trước khi đổi khóa.",
+        red: true
+      },
+      {
+        h: "8 tập đoàn công nghệ cảnh báo khẩn cấp",
+        p: "Sau cảnh báo từ NSA, Google, Microsoft, Apple, OpenAI và các hãng lớn đồng loạt kêu gọi chuyển sang mật mã hậu lượng tử."
+      },
+      {
+        h: "Chủ động kiểm kê và nâng cấp bảo mật",
+        p: "Các ngân hàng và doanh nghiệp cần rà soát thuật toán cũ, chuẩn bị kịch bản nâng cấp hệ thống theo chuẩn bảo mật hậu lượng tử."
+      }
+    ],
+    callout: "<span>Nguồn tham khảo:</span> Báo điện tử VnExpress · 08/12/2026",
+    visualTitle: "CẢNH BÁO MẬT MÃ THỜI AI",
+    visualSub: "Phòng ngừa nguy cơ thu thập dữ liệu trước, giải mã sau bằng nâng cấp bảo mật sớm.",
+    caption: "Đồ họa minh họa nguy cơ trí tuệ nhân tạo tấn công vào lớp mã hóa dữ liệu.",
+    voice: "Mở đầu chuyên mục cảnh báo an ninh mạng sáng nay là thông tin đáng chú ý về bảo mật dữ liệu. Giới chuyên gia an ninh quốc tế cảnh báo trí tuệ nhân tạo đang rút ngắn khả năng tìm ra điểm yếu trong các lớp mã hóa truyền thống bảo vệ giao dịch ngân hàng và chữ ký số. Trước nguy cơ kẻ xấu thu thập dữ liệu từ hôm nay để giải mã về sau, các cơ quan và doanh nghiệp cần sớm nâng cấp hệ thống bảo mật, còn người dân nên bật xác thực đa lớp cho tài khoản cá nhân."
+  },
+  {
+    theme: "civic",
+    icon: "phone",
+    img: "https://hnm.1cdn.vn/2026/12/07/c421663af8/anh-2-ihanoi-la-kenh-huu-dung-giup-nguoi-dan-gui-phan-anh-mot-cach-nhanh-chong..jpg",
+    cat: "Công dân số · iHanoi",
+    title: "Gần dân, sát cơ sở hơn nhờ Mặt trận số tích hợp trên ứng dụng iHanoi",
+    points: [
+      {
+        h: "Tích hợp Mặt trận số vào ứng dụng iHanoi",
+        p: "Hà Nội đưa Mặt trận số lên iHanoi, giúp người dân gửi phản ánh nhanh chóng và tham gia giám sát, phản biện xã hội trực tuyến."
+      },
+      {
+        h: "Quét mã QR tiếp nhận ý kiến dân sinh",
+        p: "Nhiều phường, xã dùng mã QR và Zalo tiếp nhận kiến nghị về vệ sinh môi trường, trật tự đô thị, thoát nước và cấp sổ hồng."
+      },
+      {
+        h: "Phản ánh được kiểm tra và trả lời rõ ràng",
+        p: "Các phản ánh về nguồn nước, hạ tầng hay lấy ý kiến giải phóng mặt bằng qua mã QR đều được cơ quan chức năng xử lý minh bạch."
+      },
+      {
+        h: "Vẫn duy trì hỗ trợ trực tiếp người cao tuổi",
+        p: "Chủ tịch MTTQ Hà Nội Bùi Huyền Mai lưu ý chuyển đổi số phải đi kèm hồi đáp kịp thời và hỗ trợ trực tiếp người cao tuổi."
+      }
+    ],
+    callout: "<span>Nguồn tham khảo:</span> Báo Hànộimới · 08/12/2026",
+    visualTitle: "MẶT TRẬN SỐ TRÊN iHANOI",
+    visualSub: "Gửi phản ánh dân sinh nhanh qua mã QR, iHanoi với quy trình hồi đáp minh bạch.",
+    caption: "Người dân sử dụng ứng dụng iHanoi để gửi phản ánh kiến nghị tới chính quyền.",
+    voice: "Trên chuyên mục công dân số hôm nay, Thành phố Hà Nội đã tích hợp kênh Mặt trận số vào ứng dụng iHanoi, giúp người dân gửi phản ánh về môi trường, thoát nước hay thủ tục đất đai nhanh chóng hơn. Nhiều địa phương còn đặt mã quy rờ tại khu dân cư để tiếp nhận ý kiến trực tuyến. Bà con lưu ý, bên cạnh việc dùng ứng dụng, cán bộ cơ sở vẫn luôn hỗ trợ trực tiếp cho người cao tuổi chưa quen thao tác trên điện thoại thông minh."
+  },
+  {
+    theme: "party",
+    icon: "doc",
+    img: "",
+    cat: "Xây dựng bộ máy · Chính phủ",
+    title: "Hoàn thiện hệ thống pháp luật về vị trí việc làm ngay trong tháng 12/2026",
+    points: [
+      {
+        h: "Ban hành Quyết định số 2386/QĐ-TTg",
+        p: "Phó Thủ tướng Phạm Thị Thanh Trà ký kế hoạch hoàn thiện pháp luật thực hiện Kết luận 107 về phân cấp và vị trí việc làm."
+      },
+      {
+        h: "Xử lý dứt điểm bất cập phân cấp cơ sở",
+        p: "Kế hoạch yêu cầu rà soát chức năng, nhiệm vụ và vị trí việc làm gắn với quản lý biên chế, hoàn thành trong tháng 12/2026."
+      },
+      {
+        h: "Chốt mốc trình Chính phủ trước 25/12",
+        p: "Các bộ gửi Bộ Nội vụ góp ý trước 10/12, Bộ Tư pháp thẩm định trước 15/12 và trình Chính phủ xem xét trước ngày 25/12/2026."
+      },
+      {
+        h: "Gắn trách nhiệm người đứng đầu bộ, ngành",
+        p: "Bộ trưởng, Thủ trưởng cơ quan ngang bộ chịu trách nhiệm cá nhân về tiến độ và chất lượng hoàn thiện văn bản pháp luật."
+      }
+    ],
+    callout: "<span>Nguồn tham khảo:</span> Thời báo VTV · 08/12/2026",
+    visualTitle: "QUYẾT ĐỊNH 2386/QĐ-TTg",
+    visualSub: "Hoàn thiện hành lang pháp lý về phân cấp, phân quyền và vị trí việc làm trong tháng 12.",
+    caption: "Đồ họa tóm tắt kế hoạch hoàn thiện pháp luật về vị trí việc làm tháng 12/2026.",
+    voice: "Sáng ngày 8 tháng 12, Phó Thủ tướng Phạm Thị Thanh Trà đã ký Quyết định số 2386 ban hành Kế hoạch hoàn thiện hệ thống văn bản pháp luật về vị trí việc làm. Kế hoạch yêu cầu các bộ, ngành khẩn trương rà soát, tháo gỡ dứt điểm vướng mắc về phân cấp, phân quyền và quản lý biên chế trong hệ thống chính trị, hoàn thành toàn bộ trong tháng 12 năm 2026 để các địa phương vận hành thông suốt."
+  },
+  {
+    theme: "tech",
+    icon: "globe",
+    img: "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/7/base64-1796644749866882851749.png",
+    cat: "Công nghệ chiến lược · Quốc gia",
+    title: "Phê duyệt 19 nhiệm vụ công nghệ chiến lược hơn 6.600 tỷ đồng",
+    points: [
+      {
+        h: "Kinh phí 6.629,6 tỷ đồng cho 19 nhiệm vụ",
+        p: "Bộ Khoa học và Công nghệ công bố đã phê duyệt 19 nhiệm vụ công nghệ chiến lược từ 42 đề xuất của các bộ, cơ quan."
+      },
+      {
+        h: "Việt Nam đứng thứ 13 thế giới về ứng dụng AI",
+        p: "Trên bảng xếp hạng năng lực AI toàn cầu WDAIR 2026, Việt Nam xếp thứ 3 Đông Nam Á, thứ 13 thế giới về ứng dụng trí tuệ nhân tạo."
+      },
+      {
+        h: "34/34 địa phương kết nối chia sẻ dữ liệu",
+        p: "Nền tảng tích hợp dữ liệu quốc gia đạt gần 1,1 tỷ giao dịch; 36 trên 79 nền tảng số dùng chung quốc gia đã đi vào hoạt động."
+      },
+      {
+        h: "Phủ sóng 100% thôn, bản lõm sóng",
+        p: "Hoàn thành phủ sóng 483 trên 483 thôn lõm sóng, kích hoạt Internet vệ tinh tại 196 điểm khó khăn và đạt 29,8 triệu thuê bao 5G."
+      }
+    ],
+    callout: "<span>Nguồn tham khảo:</span> Báo Điện tử Chính phủ · 07/12/2026",
+    visualTitle: "6.600 TỶ CHO CÔNG NGHỆ LÕI",
+    visualSub: "Việt Nam xếp thứ 13 toàn cầu về ứng dụng AI và phủ sóng 100% thôn lõm sóng.",
+    caption: "Quang cảnh họp báo thường kỳ tháng 11 của Bộ Khoa học và Công nghệ.",
+    voice: "Theo công bố mới nhất của Bộ Khoa học và Công nghệ, mười chín nhiệm vụ công nghệ chiến lược đã được phê duyệt với tổng kinh phí hơn sáu nghìn sáu trăm tỷ đồng. Đáng tự hào là trên bảng xếp hạng năng lực trí tuệ nhân tạo toàn cầu năm 2026, Việt Nam xếp thứ mười ba thế giới về ứng dụng trí tuệ nhân tạo và đã hoàn thành phủ sóng di động cho toàn bộ bốn trăm tám mươi ba thôn, bản lõm sóng trên cả nước."
+  },
+  {
+    theme: "alert",
+    icon: "shield",
+    img: "https://cdn-images.vtv.vn/66349b6076cb4dee98746cf1/2026/12/07/2aoborhmvaj6byiaujxonq6pxidziwqtyvncxknm-65956177015951318365084.jpg",
+    cat: "Cảnh báo Mã độc · Xuyên quốc gia",
+    title: "Phá đường dây phát tán mã độc 52 quốc gia, đánh cắp hơn 300.000 mật khẩu",
+    points: [
+      {
+        h: "Giả thông báo tuyển dụng, hóa đơn để lây độc",
+        p: "Kẻ gian gửi tệp giả mạo thư mời việc làm, hóa đơn thanh toán chứa mã độc có khả năng vượt tường lửa và né phần mềm diệt virus.",
+        red: true
+      },
+      {
+        h: "Đánh cắp mật khẩu và phiên đăng nhập",
+        p: "Mã độc chiếm quyền điều khiển máy tính để lấy cắp tài khoản Facebook, mật khẩu và toàn bộ cookie đăng nhập lưu trên trình duyệt.",
+        red: true
+      },
+      {
+        h: "Thu thập 7,8 GB dữ liệu trên 52 quốc gia",
+        p: "Công an làm rõ đường dây mua bán mã độc liên quan 52 quốc gia với hơn 300.000 thông tin đăng nhập, có 2.235 tệp tại Việt Nam."
+      },
+      {
+        h: "Không mở tệp lạ và hạn chế lưu mật khẩu",
+        p: "Tuyệt đối không tải tệp đính kèm từ email tuyển dụng, hóa đơn không rõ nguồn và không lưu mật khẩu nhạy cảm trên trình duyệt."
+      }
+    ],
+    callout: "<span>Nguồn tham khảo:</span> Thời báo VTV · 07/12/2026",
+    visualTitle: "CẢNH BÁO MÃ ĐỘC ĐÁNH CẮP",
+    visualSub: "Không mở tệp đính kèm giả danh tuyển dụng, hóa đơn hay vi phạm bản quyền.",
+    caption: "Lực lượng Công an kiểm tra tang vật trong chuyên án đường dây mã độc.",
+    voice: "Cảnh báo khẩn về mã độc máy tính: Lực lượng Công an vừa triệt phá đường dây phát tán mã độc liên quan năm mươi hai quốc gia, đánh cắp hơn ba trăm nghìn mật khẩu. Thủ đoạn của nhóm này là giả mạo thông báo tuyển dụng, hóa đơn thanh toán hoặc cảnh báo bản quyền để dụ nạn nhân mở tệp chứa mã độc. Bà con và cán bộ cơ quan tuyệt đối không tải tệp lạ và không lưu mật khẩu quan trọng trên trình duyệt web."
+  },
+  {
+    theme: "civic",
+    icon: "phone",
+    img: "",
+    cat: "Chuyển đổi số cấp xã · Hà Nội",
+    title: "Chuyển đổi số tại xã Thường Tín: 99,02% hồ sơ đúng hạn, 7/7 chợ thanh toán số",
+    points: [
+      {
+        h: "Phủ Wi-Fi miễn phí 37/37 nhà văn hóa thôn",
+        p: "Xã Thường Tín giải quyết 23.110/23.337 hồ sơ hành chính (99,02%), ký số 100% văn bản đi và phủ Wi-Fi tại 37 nhà văn hóa."
+      },
+      {
+        h: "15 lớp Bình dân học vụ số cho hơn 4.500 dân",
+        p: "21 tổ chuyển đổi số cộng đồng hướng dẫn cài VNeID, nộp hồ sơ trực tuyến và lập 21 nhóm cộng đồng số trên ứng dụng iHanoi."
+      },
+      {
+        h: "Thanh toán số phủ 100% chợ và trường học",
+        p: "Toàn bộ 7/7 chợ dân sinh, 5/5 tuyến phố, 100% trường công lập và chi trả trợ cấp an sinh đều thực hiện không dùng tiền mặt."
+      },
+      {
+        h: "14 phiên livestream bán 300 sản phẩm làng nghề",
+        p: "Hỗ trợ 2.628 hộ kinh doanh và 11 làng nghề bán hàng đa kênh, thu hơn 1,2 tỷ đồng qua kênh số và chuẩn hóa 98,5% hồ sơ sức khỏe."
+      }
+    ],
+    callout: "<span>Nguồn tham khảo:</span> Báo Hànộimới · 08/12/2026",
+    visualTitle: "MÔ HÌNH XÃ SỐ THƯỜNG TÍN",
+    visualSub: "99,02% hồ sơ hành chính đúng hạn · 7/7 chợ dân sinh và 100% trường học thanh toán số.",
+    caption: "Đồ họa thành tựu chuyển đổi số toàn diện tại địa bàn xã Thường Tín, Hà Nội.",
+    voice: "Một điểm sáng chuyển đổi số cấp xã tại ngoại thành Hà Nội sáng nay là xã Thường Tín. Địa phương này đã phủ sóng Wi-Fi miễn phí tại toàn bộ ba mươi bảy nhà văn hóa thôn, giải quyết hơn chín mươi chín phần trăm hồ sơ thủ tục hành chính và triển khai thanh toán không dùng tiền mặt tại bảy trên bảy chợ dân sinh. Nhờ mở mười lăm lớp bình dân học vụ số và các phiên livestream, sản phẩm làng nghề địa phương đã thu về hơn một phẩy hai tỷ đồng qua kênh số."
+  },
+  {
+    theme: "party",
+    icon: "party",
+    img: "https://cdn.nhandan.vn/images/L0Y3uhNwKjSy5vx9_0Rg9G1o7V3aV1tSzJTfyfLvvZ71Q3gBAWfjWOsXzJA6HbZ-wIZN5UO8fqjCpSaazLOyKRZR38HYwJhMZAf38Smbs0k41KOu6_phI1cw_uIns2PE/ndo_br_2aoborhqpzugpacearc9xjf4fri5zfrrght0u5aw.jpg.webp",
+    cat: "Tổ chức bộ máy · Trung ương",
+    title: "Ban Tuyên giáo Trung ương kiện toàn bộ máy, trao quyết định 14 lãnh đạo cấp Vụ",
+    points: [
+      {
+        h: "Triển khai Quyết định 658-QĐ/TW mới",
+        p: "Chiều 07/12 tại Hà Nội, Trưởng Ban Tuyên giáo Trung ương Trịnh Văn Quyết chủ trì hội nghị trao quyết định cho 14 lãnh đạo cấp Vụ."
+      },
+      {
+        h: "Sắp xếp lại bộ máy tinh gọn, thông suốt",
+        p: "Thực hiện quyết định của Bộ Chính trị về chức năng, nhiệm vụ và tổ chức bộ máy mới của Ban Tuyên giáo Trung ương."
+      },
+      {
+        h: "Chú trọng vai trò Vụ Địa phương toàn quốc",
+        p: "Yêu cầu các đơn vị mới thành lập nhanh chóng ổn định, phân công rõ người, rõ việc, bảo đảm hoạt động thông suốt tới địa phương."
+      },
+      {
+        h: "Đổi mới tư duy, chủ động dự báo tình hình",
+        p: "Đội ngũ lãnh đạo cấp vụ được giao nhiệm vụ nâng cao chất lượng tham mưu chiến lược, xứng đáng là cánh tay nối dài của Đảng."
+      }
+    ],
+    callout: "<span>Nguồn tham khảo:</span> Báo Nhân Dân · 07/12/2026",
+    visualTitle: "KIỆN TOÀN BAN TUYÊN GIÁO",
+    visualSub: "Sắp xếp bộ máy tinh gọn, nâng cao chất lượng tham mưu chiến lược tới cơ sở.",
+    caption: "Trưởng Ban Tuyên giáo Trung ương Trịnh Văn Quyết trao quyết định cán bộ.",
+    voice: "Về công tác xây dựng Đảng, tại Hà Nội, đồng chí Trịnh Văn Quyết, Ủy viên Bộ Chính trị, Trưởng Ban Tuyên giáo Trung ương vừa chủ trì hội nghị trao quyết định bổ nhiệm, điều động mười bốn đồng chí lãnh đạo cấp Vụ theo tổ chức bộ máy mới của Bộ Chính trị. Các đơn vị mới được yêu cầu nhanh chóng ổn định, phân công rõ người, rõ việc và chủ động dự báo tình hình từ cơ sở."
+  },
+  {
+    theme: "tech",
+    icon: "globe",
+    img: "https://vcdn1-vnexpress.vnecdn.net/2026/12/07/wm1-wm1-lq-05972-1796645682-9112-1796645938.jpg?w=1020&h=0&q=100&dpr=2&fit=crop&s=9oBArOIIegtAHBPROcveZg",
+    cat: "Khởi nghiệp số · Techfest 2026",
+    title: "Địa phương cần đặt hàng, làm khách hàng đầu tiên cho doanh nghiệp công nghệ",
+    points: [
+      {
+        h: "Đặt hàng startup giải bài toán địa phương",
+        p: "Tại Techfest Hưng Yên ngày 07–08/12, Thứ trưởng Bộ KH&CN Hoàng Minh đề nghị địa phương chủ động đặt hàng công nghệ của startup."
+      },
+      {
+        h: "Trình diễn trợ lý AI tiếng Việt và bảo mật",
+        p: "Sự kiện quy tụ 162 gian hàng, giới thiệu nhiều giải pháp trợ lý AI tiếng Việt, phân tích dữ liệu và an toàn thông tin thực tế."
+      },
+      {
+        h: "Ứng dụng VR/AR số hóa di sản, làng nghề",
+        p: "Nhiều gian hàng trình diễn công nghệ thực tế ảo VR và AR giúp số hóa di sản văn hóa, quảng bá sản phẩm làng nghề địa phương."
+      },
+      {
+        h: "Chuyển hóa thành dự án cụ thể năm 2027",
+        p: "Các địa phương được giao tổng hợp kết quả kết nối để triển khai thành dự án ứng dụng cụ thể, đánh giá tiến độ hàng tháng."
+      }
+    ],
+    callout: "<span>Nguồn tham khảo:</span> Báo điện tử VnExpress · 07/12/2026",
+    visualTitle: "ĐẶT HÀNG CÔNG NGHỆ STARTUP",
+    visualSub: "Ứng dụng trợ lý AI tiếng Việt, thực tế ảo VR/AR vào quảng bá di sản và làng nghề.",
+    caption: "Các đại biểu tham quan gian hàng giải pháp công nghệ số tại Techfest 2026.",
+    voice: "Tại sự kiện Techfest đang diễn ra trong hai ngày 7 và 8 tháng 12, Thứ trưởng Bộ Khoa học và Công nghệ Hoàng Minh nhấn mạnh chính quyền địa phương nên chủ động công bố bài toán thực tế để đặt hàng, trở thành khách hàng đầu tiên của doanh nghiệp khởi nghiệp sáng tạo. Nhiều giải pháp trợ lý trí tuệ nhân tạo tiếng Việt và công nghệ thực tế ảo số hóa làng nghề đã được trình diễn để sẵn sàng ứng dụng trong năm 2027."
+  },
+  {
+    theme: "alert",
+    icon: "shield",
+    img: "",
+    cat: "Cảnh báo Lừa đảo · Hà Nội",
+    title: "Công an Hà Nội khởi tố 32 vụ án lừa đảo kỳ nghỉ, chiếm đoạt 3.215 tỷ đồng",
+    points: [
+      {
+        h: "Dùng SIM rác giả khách mua lại thẻ kỳ nghỉ",
+        p: "Kẻ gian gọi điện hứa mua lại thẻ kỳ nghỉ giá cao gấp nhiều lần để dụ nạn nhân nộp thêm tiền cọc, nâng cấp VIP rồi chiếm đoạt.",
+        red: true
+      },
+      {
+        h: "Dụ người cao tuổi cắm sổ đỏ, sổ lương",
+        p: "Nhiều bị hại lớn tuổi bị thao túng tâm lý bằng lời hứa sinh lời không ghi hợp đồng, thậm chí vay nợ, thế chấp sổ đỏ nộp tiền.",
+        red: true
+      },
+      {
+        h: "Hơn 10.195 bị hại với 31.196 hợp đồng",
+        p: "Công an TP Hà Nội đã khởi tố 32 vụ án, 359 bị can tại 44 công ty và bước đầu phong tỏa, thu hồi gần 1.966 tỷ đồng tài sản."
+      },
+      {
+        h: "Không tin lời hứa miệng ngoài hợp đồng",
+        p: "Tuyệt đối cảnh giác các số lạ mời chuyển nhượng hợp đồng cũ và không đóng thêm bất kỳ khoản phí nào theo lời hứa miệng."
+      }
+    ],
+    callout: "<span>Nguồn tham khảo:</span> Báo Hànộimới · 07/12/2026",
+    visualTitle: "KHỞI TỐ LỪA ĐẢO 3.215 TỶ",
+    visualSub: "Cảnh giác cuộc gọi số lạ mời thanh lý hợp đồng cũ kèm yêu cầu nộp phí cọc.",
+    caption: "Đồ họa cảnh báo thủ đoạn lừa đảo kinh doanh thẻ kỳ nghỉ tại Hà Nội.",
+    voice: "Một cảnh báo lừa đảo tài chính đặc biệt nghiêm trọng tại Thủ đô: Công an Thành phố Hà Nội vừa khởi tố ba mươi hai vụ án với ba trăm năm mươi chín bị can liên quan đường dây lừa đảo kinh doanh kỳ nghỉ, chiếm đoạt hơn ba nghìn hai trăm mười lăm tỷ đồng của hơn mười nghìn bị hại. Kẻ gian dùng sim rác giả làm khách mua lại thẻ giá cao để dụ người cao tuổi nộp thêm tiền cọc, thậm chí thế chấp sổ đỏ. Bà con tuyệt đối cảnh giác trước các cuộc gọi mời thanh lý hợp đồng cũ."
+  },
+  {
+    theme: "civic",
+    icon: "phone",
+    img: "https://hnm.1cdn.vn/2026/12/07/c421663af8/anh-1-dong-chi-nguyen-thi-thanh-loan-chu-tich-ubmttq-xa-quoc-oai-cum-truong-cum-thi-dua-so-8-bao-cao-cong-tac-thi-dua-khen-thuong-nam-2026-va-phuong-huong-nhiem-vu-nam-2027.jpg",
+    cat: "Mặt trận cơ sở · An sinh số",
+    title: "MTTQ Hà Nội đẩy mạnh hướng dẫn VNeID, thanh toán số và làm sạch dữ liệu đất",
+    points: [
+      {
+        h: "Triển khai Hòm thư số tới các xã, phường",
+        p: "Cán bộ Mặt trận các cụm thi đua kết hợp mô hình Hòm thư số với trực tiếp hướng dẫn người dân dùng VNeID và dịch vụ công số."
+      },
+      {
+        h: "Xây dựng dữ liệu đất đai đạt 99,96%",
+        p: "Tại ngoại thành, MTTQ xã Xuân Mai phối hợp giải phóng mặt bằng Quốc lộ 6 và hoàn thành dữ liệu 51.703 trên 51.720 thửa đất."
+      },
+      {
+        h: "Huy động hàng tỷ đồng chăm lo an sinh",
+        p: "Các xã Quốc Oai, Xuân Mai huy động hàng tỷ đồng xây hàng chục nhà Đại đoàn kết, trao hàng nghìn suất ăn và hỗ trợ hộ cận nghèo."
+      },
+      {
+        h: "Đo lường tác động thực chất trong năm 2027",
+        p: "Năm 2027 tiếp tục đồng bộ chuyển đổi số Mặt trận, nâng chất lượng giám sát và đánh giá phong trào theo hiệu quả thực tế."
+      }
+    ],
+    callout: "<span>Nguồn tham khảo:</span> Báo Hànộimới · 08/12/2026",
+    visualTitle: "HÒM THƯ SỐ VÀ AN SINH XÃ",
+    visualSub: "Hướng dẫn VNeID tận cơ sở, làm sạch dữ liệu đất đai và chăm lo hộ nghèo.",
+    caption: "Đại diện Ủy ban MTTQ các xã ngoại thành Hà Nội báo cáo kết quả thi đua.",
+    voice: "Sáng nay, Báo Hànộimới ghi nhận nhiều mô hình hiệu quả của Mặt trận Tổ quốc các xã ngoại thành Hà Nội như Hòm thư số, Mặt trận số gắn với hướng dẫn người dân cài đặt VNeID, nộp hồ sơ trực tuyến và thanh toán không dùng tiền mặt. Bên cạnh công tác chuyển đổi số và làm sạch dữ liệu đất đai đạt gần một trăm phần trăm, các địa phương còn huy động hàng tỷ đồng xây nhà Đại đoàn kết, chăm lo cho hộ cận nghèo dịp cuối năm."
+  },
+  {
+    theme: "party",
+    icon: "doc",
+    img: "",
+    cat: "HĐND TP Hà Nội · Đất đai số",
+    title: "Đề xuất phát hành trái phiếu địa phương, cập nhật dữ liệu đất đai sống 126 xã",
+    points: [
+      {
+        h: "Ưu tiên vốn cho vành đai và đường sắt",
+        p: "Phó Chủ tịch HĐND TP Phạm Thị Thanh Mai đề xuất phát hành trái phiếu địa phương năm 2027 cho đường vành đai và đường sắt đô thị."
+      },
+      {
+        h: "Cập nhật dữ liệu đất đai sống tại 126 xã",
+        p: "Sở Nông nghiệp và Môi trường đang đẩy mạnh cập nhật dữ liệu đất đai sống phục vụ quản lý minh bạch tại 126 xã, phường."
+      },
+      {
+        h: "Khai thác trục kết nối sân bay Gia Bình",
+        p: "Đề xuất phát triển logistics, công nghệ cao dọc trục kết nối sân bay Gia Bình và nghiên cứu lộ trình miễn phí xe buýt."
+      },
+      {
+        h: "Bố trí vốn khắc phục PCCC tại cơ sở",
+        p: "Yêu cầu các xã, phường rà soát bố trí kinh phí thực hiện Nghị quyết 79 xử lý các công trình, trụ sở chưa bảo đảm phòng cháy."
+      }
+    ],
+    callout: "<span>Nguồn tham khảo:</span> Cổng Thông tin điện tử thành phố Hà Nội · 07/12/2026",
+    visualTitle: "DỮ LIỆU ĐẤT ĐAI SỐ 126 XÃ",
+    visualSub: "Ưu tiên vốn hạ tầng trọng điểm và bảo đảm an toàn phòng cháy tại cơ sở.",
+    caption: "Đồ họa các đề xuất trọng tâm tại phiên thảo luận tổ HĐND Thành phố Hà Nội.",
+    voice: "Trong phiên thảo luận tổ tại Kỳ họp thứ tám Hội đồng nhân dân Thành phố Hà Nội, các đại biểu đã đề xuất phát hành trái phiếu chính quyền địa phương năm 2027 để dồn lực cho các tuyến đường vành đai và đường sắt đô thị. Đồng thời, Thành phố đang khẩn trương cập nhật dữ liệu đất đai sống tại một trăm hai mươi sáu xã, phường và yêu cầu cơ sở rà soát, khắc phục ngay các công trình chưa bảo đảm an toàn phòng cháy chữa cháy."
+  },
+  {
+    theme: "tech",
+    icon: "globe",
+    img: "https://hnm.1cdn.vn/2026/12/07/dd31e77187/robot-phuc-vu-tai-diem-phuc-vu-hanh-chinh-cong-phuong-cua-nam-1752198943344497752503.jpg",
+    cat: "Hành chính công · Quản trị AI",
+    title: "Hà Nội ứng dụng AI giảm 30% thời gian xử lý hồ sơ, không để AI tự ký văn bản",
+    points: [
+      {
+        h: "Robot và trợ lý ảo AI hỗ trợ tại một cửa",
+        p: "Hà Nội triển khai robot AI ở Cửa Nam, trợ lý ảo tại Ô Chợ Dừa và trợ lý rà soát căn cứ pháp luật ngay tại cấp xã ở Bình Minh."
+      },
+      {
+        h: "Rút ngắn 30% thời gian xử lý hồ sơ",
+        p: "Tổng đài thông minh 19001009 và trợ lý ảo trên iHanoi hỗ trợ người dân tra cứu ngoài giờ, giảm khoảng 30% thời gian giải quyết."
+      },
+      {
+        h: "AI không được tự động ký ban hành văn bản",
+        p: "Quyết định 102/2026/QĐ-UBND quy định kết quả AI không phải căn cứ pháp lý độc lập và không thay thế trách nhiệm của cán bộ."
+      },
+      {
+        h: "Chuyển cán bộ hỗ trợ sau 2 lần hỏi AI",
+        p: "Nếu hệ thống AI tương tác với người dân chưa giải quyết đúng yêu cầu sau 2 lần, bắt buộc chuyển sang cán bộ chuyên trách."
+      }
+    ],
+    callout: "<span>Nguồn tham khảo:</span> Báo Hànộimới · 07/12/2026",
+    visualTitle: "QUẢN TRỊ RỦI RO AI HÀ NỘI",
+    visualSub: "Giảm 30% thời gian xử lý hồ sơ nhưng luôn có cán bộ kiểm soát và chịu trách nhiệm.",
+    caption: "Robot AI hỗ trợ người dân làm thủ tục tại bộ phận một cửa ở Hà Nội.",
+    voice: "Tại Hà Nội, việc ứng dụng trí tuệ nhân tạo trên tổng đài 19001009, ứng dụng iHanoi và bộ phận một cửa các xã, phường đã giúp giảm khoảng ba mươi phần trăm thời gian xử lý hồ sơ. Tuy nhiên, Ủy ban nhân dân Thành phố quy định rõ kết quả do trí tuệ nhân tạo tạo ra không được tự động ký văn bản, và nếu sau hai lần hướng dẫn người dân chưa đạt yêu cầu thì phải chuyển ngay cho cán bộ chuyên trách hỗ trợ."
+  },
+  {
+    theme: "alert",
+    icon: "shield",
+    img: "https://hnm.1cdn.vn/2026/12/06/837e8f9ea0/lua-dao-bang-bien-lai-chuyen-khoan-gia-tren-mang-ngay-cang-tinh-vi..jpg",
+    cat: "Cảnh báo Tiểu thương · Thanh toán",
+    title: "Lừa đảo bằng biên lai chuyển khoản giả tạo bằng AI chỉ 10.000 đồng/ảnh",
+    points: [
+      {
+        h: "Rao bán ảnh chuyển khoản giả 40 ngân hàng",
+        p: "Nhiều trang mạng nhận làm giả biên lai chuyển khoản của khoảng 40 ngân hàng và ví điện tử chỉ 10.000 đồng trong 10 phút.",
+        red: true
+      },
+      {
+        h: "Gây thiệt hại hàng tỷ đồng tại chợ dân sinh",
+        p: "Từng có vụ làm giả 309 ảnh chuyển khoản chiếm đoạt hơn 13 tỷ đồng tiền hàng tại chợ Ninh Hiệp bằng thủ đoạn chụp ảnh giả.",
+        red: true
+      },
+      {
+        h: "Tiểu thương ngại báo công an khi mất ít tiền",
+        p: "Nhiều hộ bán lẻ bị lừa vài trăm nghìn đến vài triệu đồng nhưng bỏ qua, tạo điều kiện cho kẻ gian tiếp tục tái phạm."
+      },
+      {
+        h: "Kiểm tra tiền vào tài khoản thật trên app",
+        p: "Tuyệt đối không giao hàng chỉ qua ảnh chụp màn hình bên mua gửi; chỉ xác nhận khi thấy tiền nổi thực tế trên app ngân hàng."
+      }
+    ],
+    callout: "<span>Nguồn tham khảo:</span> Báo Hànộimới · 07/12/2026",
+    visualTitle: "CẢNH GIÁC BIÊN LAI GIẢ AI",
+    visualSub: "Kiểm tra biến động số dư thật trên ứng dụng ngân hàng trước khi giao hàng.",
+    caption: "Hình ảnh cảnh báo thủ đoạn làm giả biên lai chuyển khoản ngân hàng.",
+    voice: "Bà con buôn bán tại các chợ dân sinh và cửa hàng cần đặc biệt cảnh giác trước thủ đoạn làm giả biên lai chuyển khoản bằng trí tuệ nhân tạo. Chỉ với mười nghìn đồng trên mạng, kẻ xấu có thể tạo ảnh chuyển tiền giống hệt của bốn mươi ngân hàng và ví điện tử. Khi nhận chuyển khoản, bà con tuyệt đối không chỉ nhìn ảnh chụp màn hình mà phải kiểm tra tiền đã thực sự cộng vào tài khoản trên ứng dụng ngân hàng của mình."
+  },
+  {
+    theme: "civic",
+    icon: "doc",
+    img: "https://ubnd-hanoi.mediacdn.vn/90649499933302784/2026/12/7/1796476703093-7898008106712686235-7898008106712686235-70213fb04a0711346e331fb8aba2976f-17966448722181863385561.jpg",
+    cat: "Kế hoạch 469, 470 · Tiêu dùng số",
+    title: "Hà Nội đưa 60–65% dân số mua sắm số và tổng kiểm tra PCCC dịp Tết 2027",
+    points: [
+      {
+        h: "65% dân số mua sắm, thanh toán số năm 2027",
+        p: "Kế hoạch 469/KH-UBND đặt mục tiêu 60–65% dân số Hà Nội mua sắm trực tuyến, phủ thanh toán số tại ít nhất 85% chợ dân sinh."
+      },
+      {
+        h: "Cấp mã QR cho hộ kinh doanh tại chợ",
+        p: "Kế hoạch 468 kích cầu nội địa gắn tiêu dùng số, hỗ trợ cấp mã QR cho tiểu thương và mở rộng truy xuất nguồn gốc check.hanoi.gov.vn."
+      },
+      {
+        h: "Bình ổn giá hàng hóa thiết yếu Tết 2027",
+        p: "Kế hoạch 470/KH-UBND chỉ đạo cân đối cung – cầu hàng hóa thiết yếu dịp Tết Đinh Mùi 2027, kiểm soát giá cả ổn định."
+      },
+      {
+        h: "Tổng kiểm tra PCCC, khí gas tại 126 xã",
+        p: "Công văn 6814 yêu cầu tổng rà soát an toàn phòng cháy chữa cháy và sử dụng khí gas tại nhà tập thể cũ, cơ sở kinh doanh."
+      }
+    ],
+    callout: "<span>Nguồn tham khảo:</span> Cổng Thông tin điện tử thành phố Hà Nội · 07/12/2026",
+    visualTitle: "TIÊU DÙNG SỐ & AN TOÀN TẾT",
+    visualSub: "Cấp mã QR tiểu thương chợ dân sinh và tổng rà soát an toàn phòng cháy tại 126 xã.",
+    caption: "Thông tin chỉ đạo, điều hành của Ủy ban nhân dân Thành phố Hà Nội.",
+    voice: "Ủy ban nhân dân Thành phố Hà Nội vừa ban hành loạt kế hoạch quan trọng chuẩn bị cho năm 2027 và dịp Tết Đinh Mùi. Thành phố đặt mục tiêu đưa sáu mươi lăm phần trăm dân số tham gia mua sắm và thanh toán không dùng tiền mặt, hỗ trợ cấp mã quy rờ cho tiểu thương các chợ. Đồng thời, một trăm hai mươi sáu xã, phường được chỉ đạo tổng rà soát an toàn phòng cháy chữa cháy và sử dụng khí gas tại khu dân cư, cơ sở kinh doanh."
+  },
+  {
+    theme: "party",
+    icon: "party",
+    img: "https://hnm.1cdn.vn/2026/12/07/a7300f319e/t11.jpg",
+    cat: "Công tác cán bộ · Thành ủy Hà Nội",
+    title: "Ban Bí thư chuẩn y đồng chí Nguyễn Thành Long vào Ban Thường vụ Thành ủy",
+    points: [
+      {
+        h: "Công bố quyết định nhân sự Thành ủy",
+        p: "Chiều 07/12, Bí thư Thành ủy Hà Nội Trần Đức Thắng chủ trì hội nghị công bố quyết định của Ban Bí thư về công tác cán bộ."
+      },
+      {
+        h: "Tham gia Ban Thường vụ nhiệm kỳ 2025–2030",
+        p: "Ban Bí thư chuẩn y đồng chí Nguyễn Thành Long (Trưởng ban Nội chính Thành ủy) tham gia Ban Thường vụ Thành ủy Hà Nội."
+      },
+      {
+        h: "Tăng cường công tác nội chính, chống tiêu cực",
+        p: "Phát huy kinh nghiệm qua nhiều cương vị công tác trong xử lý dứt điểm các vụ án, vụ việc tồn đọng trên địa bàn Thủ đô."
+      },
+      {
+        h: "Chuyển mạnh sang dự báo, không để bị động",
+        p: "Bí thư Thành ủy giao nhiệm vụ chủ động nhận diện nguy cơ và xử lý kịp thời các vấn đề phức tạp ngay từ cơ sở."
+      }
+    ],
+    callout: "<span>Nguồn tham khảo:</span> Báo Hànộimới · 07/12/2026",
+    visualTitle: "NHÂN SỰ BAN THƯỜNG VỤ",
+    visualSub: "Chuẩn y Trưởng ban Nội chính Thành ủy tham gia Ban Thường vụ Thành ủy Hà Nội.",
+    caption: "Bí thư Thành ủy Hà Nội Trần Đức Thắng trao quyết định cho đồng chí Nguyễn Thành Long.",
+    voice: "Liên quan công tác cán bộ của Thủ đô, Ban Bí thư Trung ương Đảng vừa chuẩn y đồng chí Nguyễn Thành Long, Thành ủy viên, Trưởng ban Nội chính Thành ủy tham gia Ban Thường vụ Thành ủy Hà Nội nhiệm kỳ 2025 đến 2030. Bí thư Thành ủy Trần Đức Thắng đề nghị đồng chí Nguyễn Thành Long tiếp tục phát huy kinh nghiệm, chuyển mạnh sang phân tích, dự báo và xử lý dứt điểm các vụ việc phức tạp, không để bị động, bất ngờ."
+  },
+  {
+    theme: "tech",
+    icon: "doc",
+    img: "https://cdn.nhandan.vn/images/IvCZyovHroGqKo00FqhL-CeYuSky59Khp3pgMIKwsQgOkbuvv9SpmWsFldUBvv3CrxjAKA-MoNq0aDlPlaViDZM39thPK6N6GGt6OjnpZtcQLNgnANOKiFoS8WkJjoF6CynIw0hlpc2pDVZtb2ZioBnaQljnqNzYrUgFhCDXzWdQDoZLCwIPx0cj4uuF5x1R_q7MTZ4PvWWvEwDLJUBIaSYwsVlptMQBC_2ir_P3Vg62vqMdpW87vhFWtlKt9OuJ/anh-2-fpt-huong-toi-ho-tro-cac-co-quan-nha-nuoc-hien-dai-hoa-hoat-dong-quan-ly-nang-cao-hieu-qua-xay-dung-va-to-chuc-thi-hanh-phap-luat-anh-fpt.jpg.webp",
+    cat: "Pháp luật số · VNeID",
+    title: "Cổng Pháp luật Quốc gia đạt 13,9 triệu lượt truy cập, tích hợp đăng nhập VNeID",
+    points: [
+      {
+        h: "Hơn 60.600 lượt đăng nhập bằng VNeID",
+        p: "Sau 12 tháng vận hành, Cổng Pháp luật Quốc gia thu hút hơn 13,9 triệu lượt truy cập và tiếp nhận góp ý cho 2.167 dự thảo luật."
+      },
+      {
+        h: "Quản lý hơn 175.000 văn bản có cấu trúc",
+        p: "Cơ sở dữ liệu quốc gia về pháp luật hiện quản lý trên 175.000 văn bản với 10 triệu trường dữ liệu giúp tra cứu nhanh, chính xác."
+      },
+      {
+        h: "Hơn 12.600 tài khoản dùng AI soạn thảo",
+        p: "Phần mềm AI hỗ trợ rà soát, soạn thảo văn bản pháp luật đang phục vụ hơn 12.600 tài khoản tại hàng trăm cơ quan nhà nước."
+      },
+      {
+        h: "Rút ngắn xử lý từ nhiều tuần xuống vài giờ",
+        p: "Công nghệ AI phân tích điều khoản giúp cơ quan quản lý và người dân tra cứu quy định pháp luật thuận tiện hơn bao giờ hết."
+      }
+    ],
+    callout: "<span>Nguồn tham khảo:</span> Báo Nhân Dân · 07/12/2026",
+    visualTitle: "CỔNG PHÁP LUẬT QUỐC GIA",
+    visualSub: "Tra cứu hơn 175.000 văn bản pháp luật trực tuyến và đăng nhập dễ dàng qua VNeID.",
+    caption: "Giới thiệu hệ sinh thái trí tuệ nhân tạo hỗ trợ xây dựng pháp luật.",
+    voice: "Theo thống kê tại Diễn đàn Xây dựng pháp luật, Cổng Pháp luật Quốc gia sau một năm vận hành đã đạt gần mười bốn triệu lượt truy cập với hơn sáu mươi nghìn lượt đăng nhập qua tài khoản định danh điện tử VNeID. Hiện hệ thống quản lý hơn một trăm bảy mươi lăm nghìn văn bản có cấu trúc và tích hợp trí tuệ nhân tạo, giúp người dân và cán bộ tra cứu, góp ý dự thảo văn bản nhanh chóng chỉ trong vài phút."
+  },
+  {
+    theme: "alert",
+    icon: "shield",
+    img: "https://static-images.vnncdn.net/vps_images_publish/000001/000003/2026/12/7/chuyen-gia-chi-cach-bao-ve-hop-tac-xa-vung-dan-toc-thieu-so-thoi-ai-2176.jpg?width=1200&s=2BUxyD4BgpIGKi2D4PB5sw",
+    cat: "Bảo mật kinh doanh · Hợp tác xã",
+    title: "Cảnh báo chiêu dùng công cụ AI giá rẻ và email giả chiếm tài khoản bán hàng",
+    points: [
+      {
+        h: "AI soạn tin giả đối tác chiếm gian hàng",
+        p: "Tội phạm dùng công cụ AI rẻ tiền viết tin nhắn giả mạo đối tác để chiếm tài khoản bán hàng rồi lừa khách chuyển tiền chỗ khác.",
+        red: true
+      },
+      {
+        h: "Cài lệnh độc vào AI tự động đọc email",
+        p: "Cấp quyền quá rộng cho AI tự động đọc email, sổ sách có thể bị tin tặc chèn lệnh giả khiến AI tự gửi tài liệu mật ra ngoài.",
+        red: true
+      },
+      {
+        h: "Không dồn mọi việc vào một tài khoản",
+        p: "Nhiều hợp tác xã, hộ kinh doanh giao toàn bộ giao dịch vào một tài khoản duy nhất nên dễ tê liệt ngay khi bị chiếm quyền."
+      },
+      {
+        h: "Tách tài khoản quản trị và bật xác thực 2 lớp",
+        p: "Cần tách riêng tài khoản quản trị, bật xác thực hai lớp, sao lưu đơn hàng và chỉ cấp quyền chỉ đọc tối thiểu cho công cụ AI."
+      }
+    ],
+    callout: "<span>Nguồn tham khảo:</span> Báo VietNamNet · 07/12/2026",
+    visualTitle: "BẢO MẬT TÀI KHOẢN BÁN HÀNG",
+    visualSub: "Bật xác thực 2 lớp, tách quyền quản trị và hạn chế cấp quyền cho công cụ AI.",
+    caption: "Chuyên gia hướng dẫn kỹ năng bảo mật tài khoản bán hàng trực tuyến thời AI.",
+    voice: "Cảnh báo dành cho các hợp tác xã và hộ kinh doanh bán hàng trực tuyến: Tội phạm mạng đang dùng các công cụ trí tuệ nhân tạo giá rẻ để soạn tin nhắn giả danh đối tác, chiếm đoạt tài khoản bán hàng rồi lừa khách chuyển tiền sang tài khoản lạ. Chuyên gia khuyến cáo bà con cần bật xác thực hai lớp, tách riêng tài khoản quản trị và không cấp quyền đọc email, sổ sách quá rộng cho các tiện ích trí tuệ nhân tạo."
+  },
+  {
+    theme: "civic",
+    icon: "doc",
+    img: "",
+    cat: "Dự báo thời tiết · Hôm nay 08/12",
+    title: "Thời tiết Hà Nội & xã Ứng Thiên hôm nay 08/12: Nắng 31–33°C trước khi đón rét",
+    points: [
+      {
+        h: "Hôm nay 08/12: Sáng sương mù, ngày nắng 31–33°C",
+        p: "Hà Nội và khu vực xã Ứng Thiên sáng sớm có sương mù nhẹ 23–25°C, ban ngày nắng mạnh 31–33°C, đêm không mưa, gió nhẹ."
+      },
+      {
+        h: "Nắng ấm giữa mùa đông sau kỷ lục 65 năm",
+        p: "Trạng thái nắng mạnh giữa tháng 12 tiếp diễn hết hôm nay do ảnh hưởng vùng áp thấp phía Tây, tạo cảm giác oi nhẹ vào trưa chiều."
+      },
+      {
+        h: "Ngày 09–10/12 đón gió mùa Đông Bắc gây mưa",
+        p: "Từ ngày 09/12 nền nhiệt giảm còn 23–29°C và có khả năng mưa rào; từ 10/12 gió Đông Bắc tràn xuống khiến nhiệt độ giảm nhanh."
+      },
+      {
+        h: "Chuyển rét 16–22°C vào cuối tuần này",
+        p: "Từ ngày 10–15/12 Hà Nội chuyển rét kèm mưa nhỏ rải rác, nền nhiệt có lúc xuống 16–22°C nên người dân cần chuẩn bị áo ấm."
+      }
+    ],
+    callout: "<span>Nguồn tham khảo:</span> Báo VietNamNet & Báo Hànộimới · 08/12/2026",
+    visualTitle: "THỜI TIẾT ỨNG THIÊN · 08/12",
+    visualSub: "23–33°C · Hôm nay nắng mạnh giữa mùa đông · Từ 10/12 đón gió mùa Đông Bắc chuyển rét.",
+    caption: "Minh họa Chương trình dự báo thời tiết khu vực Hà Nội và xã Ứng Thiên hôm nay 08/12.",
+    voice: "Khép lại bản tin sáng nay là dự báo thời tiết khu vực Hà Nội và xã Ứng Thiên hôm nay thứ Ba, ngày 8 tháng 12. Sáng sớm trời có sương mù nhẹ từ hai mươi ba đến hai mươi lăm độ, ban ngày nắng mạnh từ ba mươi mốt đến ba mươi ba độ, đêm không mưa. Từ ngày mai 9 tháng 12 trời dịu dần và từ 10 tháng 12 sẽ đón gió mùa Đông Bắc gây mưa, chuyển rét. Kính chúc quý bà con một ngày mới nhiều sức khỏe và làm việc hiệu quả."
+  }
+];
 
   // ===== ENGINE BTV AI LỒNG TIẾNG & ĐỒNG BỘ SLIDE =====
   var voiceEnabled = true;
