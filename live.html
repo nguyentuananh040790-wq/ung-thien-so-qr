@@ -946,7 +946,7 @@
   var elapsed = 0;
   var lastTick = Date.now();
   var voiceEnabled = true;
-  var voiceUnlocked = false;
+  var voiceUnlocked = true;
   var currentAudio = null;
   var preloadedAudio = {};
   var endPauseTimer = null;
@@ -970,13 +970,13 @@
     return TTS_ENDPOINT + "?voice=" + encodeURIComponent(TTS_VOICE) + "&text=" + encodeURIComponent(text);
   }
 
-  function preloadNext(nextIdx) {
-    var nextSlide = slides[nextIdx];
-    if (!nextSlide || !nextSlide.voice || preloadedAudio[nextIdx]) return;
+  function preloadSlideAudio(slideIdx) {
+    var target = slides[slideIdx];
+    if (!target || !target.voice || preloadedAudio[slideIdx]) return;
     var a = new Audio();
     a.preload = "auto";
-    a.src = buildTtsUrl(nextSlide.voice);
-    preloadedAudio[nextIdx] = a;
+    a.src = buildTtsUrl(target.voice);
+    preloadedAudio[slideIdx] = a;
   }
 
   function stopVoice() {
@@ -987,6 +987,7 @@
     if (currentAudio) {
       currentAudio.onended = null;
       currentAudio.onerror = null;
+      currentAudio.onratechange = null;
       currentAudio.pause();
       currentAudio.currentTime = 0;
       currentAudio = null;
@@ -997,16 +998,25 @@
   function speakSlide(slideIdx) {
     stopVoice();
     var s = slides[slideIdx];
-    if (!voiceEnabled || !voiceUnlocked || !s || !s.voice) return;
+    if (!voiceEnabled || !s || !s.voice) return;
+
+    preloadSlideAudio(slideIdx);
+    preloadSlideAudio((slideIdx + 1) % slides.length);
 
     var speed = (slideIdx === 0) ? TTS_SPEED_SLIDE1 : TTS_SPEED_OTHERS;
-    var audio = preloadedAudio[slideIdx] || new Audio(buildTtsUrl(s.voice));
+    var audio = preloadedAudio[slideIdx];
     audio.currentTime = 0;
     audio.defaultPlaybackRate = speed;
     audio.playbackRate = speed;
     audio.preservesPitch = true;
-    audio.onloadedmetadata = function () { audio.playbackRate = speed; };
-    audio.onplaying = function () { audio.playbackRate = speed; };
+    var enforceSpeed = function () {
+      if (audio.playbackRate !== speed) audio.playbackRate = speed;
+    };
+    audio.onloadedmetadata = enforceSpeed;
+    audio.onloadeddata = enforceSpeed;
+    audio.oncanplay = enforceSpeed;
+    audio.onplaying = enforceSpeed;
+    audio.onratechange = enforceSpeed;
     audio.onended = function () {
       if (!voiceEnabled || !voiceUnlocked) return;
       document.getElementById("progressBar").style.width = "100%";
@@ -1016,8 +1026,18 @@
       }, END_PAUSE_MS);
     };
     currentAudio = audio;
-    audio.play().catch(function () {});
-    preloadNext((slideIdx + 1) % slides.length);
+    var playPromise = audio.play();
+    if (playPromise && typeof playPromise.then === "function") {
+      playPromise.then(function () {
+        voiceUnlocked = true;
+        enforceSpeed();
+        updateVoiceBtn();
+      }).catch(function () {
+        // Trình duyệt chặn autoplay: giữ âm thanh đã tải sẵn, bấm 1 lần là phát tức thì đúng tốc độ
+        voiceUnlocked = false;
+        updateVoiceBtn();
+      });
+    }
   }
 
   function unlockAndToggleVoice(forceEnable) {
