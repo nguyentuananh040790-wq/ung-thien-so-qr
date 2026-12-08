@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1920, initial-scale=1.0">
-<title>Bản tin Sáng Số Xã Ứng Thiên — Thứ Năm, 03/12/2026</title>
+<title>Bản tin Số Trực tuyến v3 (BTV AI) — Xã Ứng Thiên, Hà Nội</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
@@ -33,6 +33,23 @@
       linear-gradient(90deg, rgba(0,212,255,0.35) 1px, transparent 1px);
     background-size: 64px 64px;
   }
+
+  /* HIDDEN VOICE CONTROL BAR (hover top-right to adjust) */
+  .voice-dock {
+    position: fixed; top: 14px; right: 240px; z-index: 99;
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(4, 19, 43, 0.94);
+    border: 1px solid rgba(0, 212, 255, 0.5);
+    padding: 8px 14px; border-radius: 12px;
+    opacity: 0; transition: opacity 0.25s ease;
+  }
+  .voice-dock:hover, .voice-dock.pinned { opacity: 1; }
+  .voice-dock button, .voice-dock select {
+    background: #0B4F9E; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 8px; padding: 6px 12px; font-family: inherit; font-size: 13px; font-weight: 700;
+    cursor: pointer;
+  }
+  .voice-dock button.active { background: #F5B700; color: #072754; }
 
   /* TOP BAR */
   .topbar {
@@ -70,7 +87,7 @@
   .stage {
     position: relative; z-index: 2; flex: 1;
     display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 34px;
-    padding: 32px 48px 26px; min-height: 0;
+    padding: 30px 48px 24px; min-height: 0;
   }
 
   /* LEFT: CONTENT PANEL */
@@ -82,7 +99,7 @@
   }
   .slide-header {
     background: linear-gradient(120deg, var(--theme-main) 0%, var(--theme-dark) 100%);
-    padding: 26px 36px; color: #FFFFFF;
+    padding: 24px 36px; color: #FFFFFF;
     display: flex; align-items: flex-start; justify-content: space-between;
   }
   .slide-cat {
@@ -91,20 +108,18 @@
     font-size: 14px; font-weight: 800; padding: 5px 15px; border-radius: 999px;
     text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px;
   }
-  .slide-title { font-size: 33px; font-weight: 900; line-height: 1.26; color: #FFFFFF; }
+  .slide-title { font-size: 32px; font-weight: 900; line-height: 1.26; color: #FFFFFF; }
   .slide-counter {
     font-size: 22px; font-weight: 900; color: #E0F2FE;
     background: rgba(255,255,255,0.14); padding: 10px 18px; border-radius: 12px;
     flex-shrink: 0; margin-left: 18px;
   }
   .slide-body {
-    flex: 1; padding: 28px 36px;
+    flex: 1; padding: 26px 36px;
     display: flex; flex-direction: column; justify-content: space-between;
     background: #F4F7FB;
   }
-  .points {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
-  }
+  .points { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
   .pt {
     background: #FFFFFF; border: 1.5px solid #D6E2F0; border-left: 6px solid var(--theme-main);
     border-radius: 16px; padding: 20px 22px;
@@ -124,7 +139,7 @@
   .progress-track { height: 7px; background: #CBD5E1; width: 100%; }
   .progress-bar { height: 100%; background: linear-gradient(90deg, #C81E1E, #F5B700); width: 0%; transition: width 0.25s linear; }
 
-  /* RIGHT: VISUAL ILLUSTRATION / PHOTO SHOWCASE */
+  /* RIGHT: VISUAL + AI ANCHOR VOICE BAR */
   .media-panel {
     border-radius: 24px; overflow: hidden;
     background: #072146;
@@ -140,7 +155,7 @@
   }
   .media-photo {
     width: 100%; height: 100%; object-fit: cover; display: block;
-    animation: kenburns 30s ease-in-out forwards;
+    animation: kenburns 34s ease-in-out forwards;
   }
   @keyframes kenburns {
     0%   { transform: scale(1.0) translate(0, 0); }
@@ -149,46 +164,63 @@
   .vector-art {
     width: 100%; height: 100%;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 40px; text-align: center;
-    animation: floatIn 0.8s ease;
+    padding: 36px; text-align: center;
   }
-  @keyframes floatIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
   .vector-badge {
-    width: 240px; height: 240px; border-radius: 50%;
+    width: 220px; height: 220px; border-radius: 50%;
     background: rgba(255,255,255,0.08);
     border: 3px solid rgba(245, 183, 0, 0.65);
     display: flex; align-items: center; justify-content: center;
     box-shadow: 0 0 50px rgba(0, 212, 255, 0.25);
-    margin-bottom: 28px;
+    margin-bottom: 24px;
   }
-  .vector-headline {
-    font-size: 30px; font-weight: 900; color: #F5B700;
-    letter-spacing: 0.02em; line-height: 1.3; margin-bottom: 12px;
-  }
-  .vector-sub {
-    font-size: 19px; color: #DCEBFF; line-height: 1.5; max-width: 520px; font-weight: 600;
-  }
+  .vector-headline { font-size: 28px; font-weight: 900; color: #F5B700; line-height: 1.3; margin-bottom: 10px; }
+  .vector-sub { font-size: 18px; color: #DCEBFF; line-height: 1.5; max-width: 500px; font-weight: 600; }
 
   .media-tag {
-    position: absolute; top: 20px; left: 20px; z-index: 3;
-    background: rgba(4, 19, 43, 0.82);
+    position: absolute; top: 18px; left: 18px; z-index: 3;
+    background: rgba(4, 19, 43, 0.84);
     border: 1px solid rgba(245, 183, 0, 0.6);
     color: #F5B700; font-size: 14px; font-weight: 800;
-    padding: 7px 16px; border-radius: 999px; letter-spacing: 0.05em;
-    text-transform: uppercase;
+    padding: 7px 16px; border-radius: 999px; text-transform: uppercase;
   }
+
+  /* AI ANCHOR STATUS STRIP */
+  .btv-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px;
+    background: linear-gradient(90deg, rgba(11,79,158,0.95) 0%, rgba(4,19,43,0.98) 100%);
+    border-top: 2px solid rgba(245, 183, 0, 0.55);
+  }
+  .btv-left { display: flex; align-items: center; gap: 14px; }
+  .btv-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: #F5B700; color: #072754;
+    font-size: 18px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .btv-name { font-size: 15px; font-weight: 900; color: #F5B700; text-transform: uppercase; letter-spacing: 0.04em; }
+  .btv-state { font-size: 14px; color: #E0F2FE; font-weight: 600; margin-top: 2px; }
+
+  .eq-wave { display: flex; align-items: flex-end; gap: 5px; height: 26px; }
+  .eq-wave span {
+    width: 6px; height: 8px; border-radius: 3px; background: #00D4FF;
+    transition: height 0.2s ease;
+  }
+  .eq-wave.speaking span { animation: wave 0.7s ease-in-out infinite alternate; }
+  .eq-wave.speaking span:nth-child(2) { animation-delay: 0.15s; background: #F5B700; }
+  .eq-wave.speaking span:nth-child(3) { animation-delay: 0.3s; }
+  .eq-wave.speaking span:nth-child(4) { animation-delay: 0.1s; background: #F5B700; }
+  .eq-wave.speaking span:nth-child(5) { animation-delay: 0.25s; }
+  @keyframes wave { from { height: 6px; } to { height: 26px; } }
+
   .media-caption {
-    background: rgba(4, 19, 43, 0.92);
-    border-top: 2px solid rgba(0, 212, 255, 0.35);
-    padding: 20px 28px;
+    background: rgba(4, 19, 43, 0.94);
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding: 16px 24px;
   }
-  .media-caption-title {
-    font-size: 15px; font-weight: 800; color: #7DD3FC;
-    text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 5px;
-  }
-  .media-caption-text {
-    font-size: 19px; font-weight: 700; color: #FFFFFF; line-height: 1.4;
-  }
+  .media-caption-text { font-size: 17.5px; font-weight: 700; color: #FFFFFF; line-height: 1.4; }
 
   /* BOTTOM NEWS TICKER */
   .ticker-wrap {
@@ -207,13 +239,24 @@
   .ticker-text {
     display: inline-block; padding-left: 100%;
     font-size: 20px; font-weight: 700; color: #F8FAFC;
-    animation: marquee 95s linear infinite;
+    animation: marquee 55s linear infinite;
   }
   @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
 </style>
 </head>
 <body>
-<div class="studio" id="studioRoot">
+<div class="voice-dock" id="voiceDock">
+  <button id="btnToggleVoice" class="active" onclick="toggleVoice()">🎙️ BTV AI: BẬT</button>
+  <select id="voiceSelect" onchange="pickVoice(this.value)"></select>
+  <select id="rateSelect" onchange="speechRate = parseFloat(this.value)">
+    <option value="0.95">Tốc độ 0.95x</option>
+    <option value="1.05" selected>Tốc độ 1.05x</option>
+    <option value="1.15">Tốc độ 1.15x</option>
+  </select>
+  <button onclick="nextSlideNow()">Chuyển slide ⏭</button>
+</div>
+
+<div class="studio">
   <div class="grid-bg"></div>
 
   <header class="topbar">
@@ -237,7 +280,7 @@
           <div class="slide-cat" id="slideCat">Chuyên đề</div>
           <h1 class="slide-title" id="slideTitle">Đang tải...</h1>
         </div>
-        <div class="slide-counter" id="slideCounter">01 / 20</div>
+        <div class="slide-counter" id="slideCounter">01 / 06</div>
       </div>
       <div class="slide-body">
         <div class="points" id="slidePoints"></div>
@@ -249,8 +292,19 @@
     <aside class="media-panel">
       <div class="media-tag" id="mediaTag">Minh họa bản tin</div>
       <div class="media-stage" id="mediaStage"></div>
+      <div class="btv-bar">
+        <div class="btv-left">
+          <div class="btv-avatar">AI</div>
+          <div>
+            <div class="btv-name">BTV AI Ứng Thiên</div>
+            <div class="btv-state" id="btvState">Đang chuẩn bị lời dẫn...</div>
+          </div>
+        </div>
+        <div class="eq-wave" id="eqWave">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
       <div class="media-caption">
-        <div class="media-caption-title" id="mediaCapTitle">Điểm nhấn hình ảnh</div>
         <div class="media-caption-text" id="mediaCapText">Bản tin Chuyển đổi số xã Ứng Thiên</div>
       </div>
     </aside>
@@ -259,10 +313,16 @@
   <footer class="ticker-wrap">
     <div class="ticker-label">Bản tin số</div>
     <div class="ticker-track">
-     <div class="ticker-text" style="animation-duration: 95s;">★ BẢN TIN TỐI SỐ XÃ ỨNG THIÊN – THỨ HAI, 07/12/2026  •  ★ KHAI MẠC KỲ HỌP THỨ 8 HĐND TP HÀ NỘI: GRDP 2026 ƯỚC TĂNG 10,26%, ĐẶT MỤC TIÊU 11,1% NĂM 2027  •  ★ HÀ NỘI ỨNG DỤNG AI GIẢM 30% THỜI GIAN XỬ LÝ HỒ SƠ VÀ GIẢI QUYẾT 2.075 THỦ TỤC PHI ĐỊA GIỚI  •  ★ TỔ CHỨC 26 PHIÊN VIỆC LÀM LƯU ĐỘNG TẠI CÁC XÃ VÀ PHẠT NGUỘI XE ĐI LÀN KHẨN CẤP VÀNH ĐAI 3 TỪ 4–6 TRIỆU ĐỒNG  •  ★ CẢNH BÁO BIÊN LAI CHUYỂN KHOẢN GIẢ AI CHỈ 10.000 ĐỒNG, GIẢ GIỌNG NÓI DEEPFAKE VÀ KHÔNG CHO THUÊ TÀI KHOẢN NGÂN HÀNG  •  ★ DỰ BÁO THỜI TIẾT XÃ ỨNG THIÊN NGÀY MAI 08/12: 23–31°C, NẮNG MẠNH GIỮA MÙA ĐÔNG, TỪ 10/12 ĐÓN KHÔNG KHÍ LẠNH CHUYỂN RÉT 17–22°C ★</div>
+      <div class="ticker-text">
+        ★ BẢN TIN CHUYỂN ĐỔI SỐ XÃ ỨNG THIÊN - HÀ NỘI PHÁT SÓNG TRỰC TIẾP CÓ LỒNG TIẾNG BTV AI &nbsp;&nbsp;•&nbsp;&nbsp;
+        ★ KẾ HOẠCH 457/KH-UBND: ĐÁNH GIÁ NĂNG LỰC SỐ HỆ THỐNG CHÍNH TRỊ HÀ NỘI NĂM 2026 — TRỰC TUYẾN 100%, KHÔNG CÔNG KHAI ĐIỂM CÁ NHÂN &nbsp;&nbsp;•&nbsp;&nbsp;
+        ★ CẢNH BÁO LỪA ĐẢO TRỰC TUYẾN: KHÔNG BẤM LINK LẠ — KHÔNG ĐỌC MÃ OTP — KHÔNG CHUYỂN TIỀN CHO NGƯỜI TỰ XƯNG CÔNG AN, ĐIỆN LỰC, NGÂN HÀNG
+      </div>
     </div>
   </footer>
 </div>
+
+<audio id="slideAudio"></audio>
 
 <script>
   var params = new URLSearchParams(window.location.search);
@@ -286,632 +346,240 @@
   setInterval(updateClock, 1000);
 
   var themes = {
-    tech:   { main: "#0B4F9E", dark: "#072754" },
-    party:  { main: "#9B1C1C", dark: "#581111" },
-    civic:  { main: "#0F766E", dark: "#09423E" },
-    alert:  { main: "#B45309", dark: "#632B05" }
+    tech:  { main: "#0B4F9E", dark: "#072754" },
+    party: { main: "#9B1C1C", dark: "#581111" },
+    civic: { main: "#0F766E", dark: "#09423E" },
+    alert: { main: "#B45309", dark: "#632B05" }
   };
 
   var icons = {
-    party: '<svg width="118" height="118" viewBox="0 0 24 24" fill="none" stroke="#F5B700" stroke-width="1.8"><path d="M12 2L15 8.5L22 9.3L17 14L18.5 21L12 17.5L5.5 21L7 14L2 9.3L9 8.5L12 2Z"/></svg>',
-    phone: '<svg width="118" height="118" viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/><path d="M9 9l2 2 4-4" stroke="#F5B700"/></svg>',
-    shield:'<svg width="118" height="118" viewBox="0 0 24 24" fill="none" stroke="#F5B700" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4m0 4h.01" stroke="#FF6B6B" stroke-width="2.2"/></svg>',
-    doc:   '<svg width="118" height="118" viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13" stroke="#F5B700"/><line x1="8" y1="17" x2="13" y2="17" stroke="#F5B700"/></svg>',
-    globe: '<svg width="118" height="118" viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" stroke="#F5B700"/></svg>'
+    party: '<svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="#F5B700" stroke-width="1.8"><path d="M12 2L15 8.5L22 9.3L17 14L18.5 21L12 17.5L5.5 21L7 14L2 9.3L9 8.5L12 2Z"/></svg>',
+    phone: '<svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/><path d="M9 9l2 2 4-4" stroke="#F5B700"/></svg>',
+    shield:'<svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="#F5B700" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4m0 4h.01" stroke="#FF6B6B" stroke-width="2.2"/></svg>',
+    doc:   '<svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13" stroke="#F5B700"/><line x1="8" y1="17" x2="13" y2="17" stroke="#F5B700"/></svg>',
+    globe: '<svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" stroke="#F5B700"/></svg>'
   };
 
- var slides = [
-  {
-    theme: "party",
-    icon: "party",
-    img: "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/7/929753b9d71e57400e0f-17966365883121816407708.jpg",
-    cat: "Công tác Đảng · Chuyển đổi số",
-    title: "Thường trực Ban Bí thư yêu cầu đẩy mạnh chuyển đổi số khối Đảng thực chất",
-    points: [
-      {
-        h: "Kiểm điểm năm 2026 theo Quy định 366-QĐ/TW",
-        p: "Sáng 07/12, Thường trực Ban Bí thư Trần Cẩm Tú chủ trì hội nghị đánh giá, xếp loại tập thể, cá nhân Đảng ủy các cơ quan Đảng Trung ương."
-      },
-      {
-        h: "Đột phá chuyển đổi số ngành xây dựng Đảng",
-        p: "Thực hiện Nghị quyết 57 và Chiến dịch 100 ngày chuyển đổi số, các thủ tục hành chính Đảng cốt lõi đã vận hành trên môi trường điện tử."
-      },
-      {
-        h: "Đánh giá cán bộ theo KPI thời gian thực",
-        p: "Kế hoạch 2027 ứng dụng AI vào phần mềm quản lý công việc và đánh giá cán bộ, giảm tối đa nhập liệu thủ công."
-      },
-      {
-        h: "Ban hành quy định sinh hoạt đảng trực tuyến",
-        p: "Kết hợp linh hoạt trực tiếp, trực tuyến và nền tảng số trong quán triệt nghị quyết, yêu cầu văn bản ban hành ngắn gọn, thiết thực."
-      }
-    ],
-    callout: "<span>Nguồn tham khảo:</span> Báo Điện tử Chính phủ · 07/12/2026",
-    visualTitle: "CHUYỂN ĐỔI SỐ KHỐI ĐẢNG",
-    visualSub: "Ứng dụng AI đánh giá cán bộ theo KPI và vận hành thủ tục Đảng điện tử.",
-    caption: "Thường trực Ban Bí thư Trần Cẩm Tú chủ trì hội nghị sáng 07/12 tại Hà Nội."
-  },
-  {
-    theme: "tech",
-    icon: "globe",
-    img: "https://hnm.1cdn.vn/2026/12/07/dd31e77187/robot-phuc-vu-tai-diem-phuc-vu-hanh-chinh-cong-phuong-cua-nam-1752198943344497752503.jpg",
-    cat: "Hành chính công · Ứng dụng AI",
-    title: "Hà Nội ứng dụng AI giảm 30% thời gian xử lý hồ sơ hành chính công",
-    points: [
-      {
-        h: "Triển khai robot AI và trợ lý ảo cơ sở",
-        p: "Hà Nội đưa robot AI phục vụ tại Cửa Nam, trợ lý ảo tại Ô Chợ Dừa cùng 65 tổ chuyển đổi số cộng đồng và trợ lý rà soát pháp luật ở xã Bình Minh."
-      },
-      {
-        h: "Tích hợp AI lên Tổng đài 19001009 và iHanoi",
-        p: "Người dân tra cứu thủ tục ngoài giờ thuận tiện hơn, giúp rút ngắn khoảng 30% thời gian xử lý hồ sơ ở các quy trình trọng điểm."
-      },
-      {
-        h: "AI không được tự ký văn bản hành chính",
-        p: "Theo Quyết định 102/2026/QĐ-UBND, kết quả từ AI không phải căn cứ pháp lý độc lập và không thay thế trách nhiệm cán bộ."
-      },
-      {
-        h: "Chuyển cán bộ hỗ trợ nếu AI chưa giải quyết",
-        p: "Quy trình quy định nếu sau 2 lần trao đổi với AI chưa đạt yêu cầu, hệ thống phải kết nối ngay tới cán bộ chuyên trách."
-      }
-    ],
-    callout: "<span>Nguồn tham khảo:</span> Báo Hànộimới · 07/12/2026",
-    visualTitle: "AI HÀNH CHÍNH CÔNG HÀ NỘI",
-    visualSub: "Giảm 30% thời gian xử lý hồ sơ · Kết nối iHanoi và Tổng đài 19001009.",
-    caption: "Robot AI hỗ trợ hướng dẫn người dân tại điểm phục vụ hành chính công Hà Nội."
-  },
-  {
-    theme: "alert",
-    icon: "shield",
-    img: "https://hnm.1cdn.vn/2026/12/06/837e8f9ea0/lua-dao-bang-bien-lai-chuyen-khoan-gia-tren-mang-ngay-cang-tinh-vi..jpg",
-    cat: "Cảnh báo Lừa đảo · Thanh toán số",
-    title: "Cảnh giác biên lai chuyển khoản giả tạo bằng AI chỉ 10.000 đồng/ảnh",
-    points: [
-      {
-        h: "Website bán ảnh biên lai giả 40 ngân hàng",
-        p: "Nhiều trang mạng rao bán dịch vụ tạo ảnh chuyển khoản giả của khoảng 40 ngân hàng và ví điện tử chỉ với 10.000 đồng trong 10 phút.",
-        red: true
-      },
-      {
-        h: "Chiếm đoạt hơn 13 tỷ đồng tại chợ Ninh Hiệp",
-        p: "VKSND Hà Nội từng truy tố vụ làm giả 309 ảnh chuyển khoản chiếm đoạt hơn 13 tỷ đồng; thủ đoạn nay còn nhắm cả tiểu thương, cửa hàng.",
-        red: true
-      },
-      {
-        h: "Nguy cơ từ cả khách mua lẫn nhân viên",
-        p: "Nhiều chủ cửa hàng mất tiền do chỉ nhìn ảnh chụp màn hình mà không kiểm tra số dư thực tế trên ứng dụng ngân hàng của mình."
-      },
-      {
-        h: "Chỉ giao hàng khi tiền đã vào tài khoản",
-        p: "Người dân tuyệt đối kiểm tra biến động số dư thật trên app ngân hàng và lưu lại ảnh, camera để trình báo công an khi phát hiện giả mạo."
-      }
-    ],
-    callout: "<span>Nguồn tham khảo:</span> Báo Hànộimới · 07/12/2026",
-    visualTitle: "CẢNH GIÁC BIÊN LAI GIẢ",
-    visualSub: "Luôn kiểm tra tiền về tài khoản thật trước khi giao hàng hoặc trả tiền thừa.",
-    caption: "Ảnh minh họa cảnh báo thủ đoạn làm giả biên lai chuyển khoản ngân hàng."
-  },
-  {
-    theme: "civic",
-    icon: "phone",
-    img: "https://hnm.1cdn.vn/2026/12/07/b0a3fad03c/hcc-cn-so-3-1.jpg",
-    cat: "Dịch vụ công phi địa giới",
-    title: "Hà Nội giải quyết 2.075 thủ tục phi địa giới, tiếp nhận hơn 1,1 triệu hồ sơ",
-    points: [
-      {
-        h: "Nộp hồ sơ không phụ thuộc ranh giới xã",
-        p: "Hà Nội triển khai 2.075 thủ tục hành chính phi địa giới theo Quyết định 493, cho phép đặt lịch hẹn trực tuyến và nộp ở điểm thuận tiện nhất."
-      },
-      {
-        h: "Liên thông đất đai cấp thành phố và 126 xã",
-        p: "Chi nhánh số 3 tiếp nhận hồ sơ phi địa giới tại Hoàng Cầu, Ba Đình, Hồng Hà, kết nối thông suốt thủ tục đất đai tới 126 xã, phường."
-      },
-      {
-        h: "Xử lý hơn 1,1 triệu hồ sơ trong 9 tháng",
-        p: "Bộ phận một cửa quy tụ đồng bộ cán bộ hành chính công, thuế, tư vấn pháp lý và bưu chính công ích để giải quyết nhanh tại chỗ."
-      },
-      {
-        h: "Đồng bộ dữ liệu đất đai lên kho dùng chung",
-        p: "Sau cao điểm 100 ngày chuyển đổi số, thành phố tiếp tục chuẩn hóa dữ liệu đất đai và đầu tư công phục vụ tra cứu liên thông."
-      }
-    ],
-    callout: "<span>Nguồn tham khảo:</span> Báo Hànộimới · 07/12/2026",
-    visualTitle: "DỊCH VỤ CÔNG PHI ĐỊA GIỚI",
-    visualSub: "2.075 thủ tục không phụ thuộc địa giới hành chính trên toàn địa bàn Hà Nội.",
-    caption: "Đồ họa chuyên đề dịch vụ công hành chính không phụ thuộc địa giới tại Hà Nội."
-  },
-  {
-    theme: "party",
-    icon: "party",
-    img: "https://hnm.1cdn.vn/2026/12/07/200c46fd34/hdnd2.jpg",
-    cat: "Kỳ họp thứ 8 HĐND TP Hà Nội",
-    title: "Hà Nội ước tăng trưởng GRDP 10,26% năm 2026, đặt mục tiêu 11,1% năm 2027",
-    points: [
-      {
-        h: "Khai mạc Kỳ họp thứ 8 HĐND thành phố",
-        p: "Sáng 07/12, Kỳ họp thứ 8 HĐND TP khóa XVII khai mạc, ghi nhận 32/32 chỉ tiêu kinh tế – xã hội năm 2026 đạt và vượt kế hoạch."
-      },
-      {
-        h: "Thu ngân sách đạt 821,8 nghìn tỷ đồng",
-        p: "GRDP năm 2026 ước tăng 10,26% (201 triệu đồng/người); thu ngân sách đạt 126% dự toán, tạo nguồn lực lớn cho hạ tầng và an sinh."
-      },
-      {
-        h: "Cụ thể hóa Luật Thủ đô bằng 61 nghị quyết",
-        p: "HĐND thành phố đã ban hành 179 nghị quyết, trong đó có 61 nghị quyết thi hành Luật Thủ đô 2026 và Quy hoạch tầm nhìn 100 năm."
-      },
-      {
-        h: "5 nhóm vấn đề đột phá năm 2027",
-        p: "Bí thư Thành ủy Trần Đức Thắng nhấn mạnh mục tiêu GRDP 11,1%, an sinh lấy dân làm trung tâm và gắn biên chế với vị trí việc làm."
-      }
-    ],
-    callout: "<span>Nguồn tham khảo:</span> Báo Hànộimới · 07/12/2026",
-    visualTitle: "HÀ NỘI MỤC TIÊU GRDP 11,1%",
-    visualSub: "Thu ngân sách năm 2026 đạt 821,8 nghìn tỷ đồng, tháo gỡ điểm nghẽn thể chế.",
-    caption: "Phiên khai mạc Kỳ họp thứ 8 HĐND thành phố Hà Nội sáng 07/12/2026."
-  },
-  {
-    theme: "tech",
-    icon: "doc",
-    img: "https://cdn.nhandan.vn/images/IvCZyovHroGqKo00FqhL-CeYuSky59Khp3pgMIKwsQgOkbuvv9SpmWsFldUBvv3CrxjAKA-MoNq0aDlPlaViDZM39thPK6N6GGt6OjnpZtcQLNgnANOKiFoS8WkJjoF6CynIw0hlpc2pDVZtb2ZioBnaQljnqNzYrUgFhCDXzWdQDoZLCwIPx0cj4uuF5x1R_q7MTZ4PvWWvEwDLJUBIaSYwsVlptMQBC_2ir_P3Vg62vqMdpW87vhFWtlKt9OuJ/anh-2-fpt-huong-toi-ho-tro-cac-co-quan-nha-nuoc-hien-dai-hoa-hoat-dong-quan-ly-nang-cao-hieu-qua-xay-dung-va-to-chuc-thi-hanh-phap-luat-anh-fpt.jpg.webp",
-    cat: "Chính phủ số · Pháp luật số",
-    title: "Cổng Pháp luật Quốc gia đạt gần 14 triệu lượt truy cập, tích hợp AI và VNeID",
-    points: [
-      {
-        h: "Hệ sinh thái AI hỗ trợ xây dựng pháp luật",
-        p: "Tại Diễn đàn Xây dựng pháp luật ngày 07/12, hệ sinh thái kết nối dữ liệu và AI giúp rút ngắn thời gian xử lý văn bản từ nhiều tuần xuống vài giờ."
-      },
-      {
-        h: "Hơn 12.600 tài khoản cơ quan pháp chế",
-        p: "Phần mềm soạn thảo văn bản quy phạm pháp luật ứng dụng AI đang phục vụ hơn 12.600 tài khoản tại hàng trăm cơ quan nhà nước."
-      },
-      {
-        h: "Hơn 60.600 lượt đăng nhập qua VNeID",
-        p: "Sau 12 tháng vận hành, Cổng Pháp luật Quốc gia đạt hơn 13,9 triệu lượt truy cập và tiếp nhận góp ý cho 2.167 dự thảo văn bản."
-      },
-      {
-        h: "Quản lý hơn 175.000 văn bản có cấu trúc",
-        p: "Cơ sở dữ liệu quốc gia về pháp luật hiện quản lý hơn 175.000 văn bản cùng 10 triệu trường dữ liệu giúp tra cứu điều khoản chính xác."
-      }
-    ],
-    callout: "<span>Nguồn tham khảo:</span> Báo Nhân Dân · 07/12/2026",
-    visualTitle: "CỔNG PHÁP LUẬT QUỐC GIA",
-    visualSub: "Quản lý 175.000 văn bản pháp luật, tích hợp VNeID và trợ lý AI tra cứu.",
-    caption: "Giới thiệu giải pháp AI hỗ trợ xây dựng pháp luật tại diễn đàn ngày 07/12."
-  },
-  {
-    theme: "alert",
-    icon: "shield",
-    img: "https://cdnphoto.dantri.com.vn/EBWqW0BZlvU8SzQoPExEDYUxzpw=/thumb_w/660//2026/06/08/ekyc-khong-con-la-la-chan-bat-kha-xam-pham-chuyen-gia-canh-bao-dieu-gidocx-1780902733490.png",
-    cat: "Cảnh báo Deepfake · An toàn mạng",
-    title: "Cảnh báo AI giả giọng nói, khuôn mặt dựng cuộc gọi khẩn đánh cắp CCCD",
-    points: [
-      {
-        h: "Chỉ cần vài giây giọng nói để giả mạo",
-        p: "Kẻ xấu lấy ảnh và vài giây âm thanh trên mạng xã hội để dùng AI giả giọng nói, khuôn mặt người thân gọi điện khẩn cấp đòi chuyển tiền.",
-        red: true
-      },
-      {
-        h: "Gửi link giả đánh cắp CCCD, giấy khai sinh",
-        p: "Tội phạm đánh vào tâm lý hoảng loạn để dẫn dụ nạn nhân bấm link lạ, khai báo số CCCD, giấy khai sinh, học bạ và mã xác thực.",
-        red: true
-      },
-      {
-        h: "Nguy cơ lộ bí mật khi nạp lên AI lạ",
-        p: "Nạp thông tin cá nhân hoặc tài liệu công việc lên các công cụ AI chưa kiểm chứng rất dễ dẫn tới rò rỉ dữ liệu nhạy cảm."
-      },
-      {
-        h: "Chậm lại kiểm chứng và bật xác thực 2 lớp",
-        p: "Cần gọi lại qua số điện thoại chính chủ để xác nhận trước khi chuyển tiền, hạn chế đăng clip giọng nói rõ nét ở chế độ công khai."
-      }
-    ],
-    callout: "<span>Nguồn tham khảo:</span> Thời báo VTV · 07/12/2026",
-    visualTitle: "CẢNH GIÁC GIẢ GIỌNG NÓI AI",
-    visualSub: "Luôn gọi xác nhận trực tiếp khi nhận cuộc gọi khẩn cấp yêu cầu chuyển tiền.",
-    caption: "Đồ họa cảnh báo thủ đoạn dùng AI giả giọng nói và khuôn mặt lừa đảo."
-  },
-  {
-    theme: "civic",
-    icon: "phone",
-    img: "https://hnm.1cdn.vn/2026/12/06/837e8f9ea0/nguoi-lao-dong-trao-doi-voi-dai-dien-doanh-nghiep-tuyen-dung-tai-phien-giao-dich-viec-lam-luu-dong-o-xa-tien-thang.-anh-pham-hung.jpg",
-    cat: "Việc làm · Dân sinh ngoại thành",
-    title: "Hà Nội tổ chức 26 phiên giao dịch việc làm lưu động ngay tại các xã",
-    points: [
-      {
-        h: "Đưa doanh nghiệp tuyển dụng về tận cơ sở",
-        p: "Năm 2026, Trung tâm Dịch vụ việc làm Hà Nội phối hợp các xã, phường tổ chức 26 phiên giao dịch việc làm lưu động theo cụm địa bàn."
-      },
-      {
-        h: "Hỗ trợ hộ dân bàn giao đất tìm việc mới",
-        p: "Mô hình giúp lao động nông thôn và các hộ dân bàn giao đất cho dự án hạ tầng tiếp cận trực tiếp doanh nghiệp ngay gần nơi ở."
-      },
-      {
-        h: "Hàng nghìn chỉ tiêu lương 6–16 triệu/tháng",
-        p: "Nhiều phiên thu hút 32–42 doanh nghiệp với 1.686 đến 2.927 vị trí việc làm, thu nhập phổ biến 6–16 triệu đồng kèm đóng bảo hiểm."
-      },
-      {
-        h: "Rà soát dữ liệu chuyển đổi nghề bền vững",
-        p: "Thành phố tiếp tục kết nối dữ liệu lao động tại các xã để đào tạo nghề, giới thiệu việc làm phù hợp và ổn định thu nhập."
-      }
-    ],
-    callout: "<span>Nguồn tham khảo:</span> Báo Hànộimới · 07/12/2026",
-    visualTitle: "PHIÊN VIỆC LÀM LƯU ĐỘNG",
-    visualSub: "26 phiên tuyển dụng tận xã, hỗ trợ chuyển đổi nghề và thu nhập ổn định.",
-    caption: "Người lao động trao đổi với doanh nghiệp tại phiên giao dịch việc làm lưu động."
-  },
-  {
-    theme: "party",
-    icon: "doc",
-    img: "https://hnm.1cdn.vn/2026/12/07/a7300f319e/t11.jpg",
-    cat: "Công tác cán bộ · Thành ủy Hà Nội",
-    title: "Ban Bí thư chuẩn y đồng chí Nguyễn Thành Long vào Ban Thường vụ Thành ủy",
-    points: [
-      {
-        h: "Công bố quyết định của Ban Bí thư chiều 07/12",
-        p: "Ủy viên Bộ Chính trị, Bí thư Thành ủy Hà Nội Trần Đức Thắng chủ trì hội nghị công bố quyết định về công tác cán bộ của Thành ủy."
-      },
-      {
-        h: "Tham gia Ban Thường vụ nhiệm kỳ 2025–2030",
-        p: "Ban Bí thư chuẩn y đồng chí Nguyễn Thành Long (Trưởng ban Nội chính Thành ủy) tham gia Ban Thường vụ Thành ủy Hà Nội."
-      },
-      {
-        h: "Phát huy kinh nghiệm nội chính, chống tiêu cực",
-        p: "Đồng chí từng giữ các trọng trách Phó Giám đốc Công an TP, Chánh Văn phòng Thành ủy, có nhiều kinh nghiệm xử lý vụ việc tồn đọng."
-      },
-      {
-        h: "Chuyển mạnh sang dự báo, xử lý dứt điểm",
-        p: "Bí thư Thành ủy giao nhiệm vụ chủ động phân tích, nhận diện nguy cơ và đôn đốc giải quyết dứt điểm các vụ việc phức tạp trên địa bàn."
-      }
-    ],
-    callout: "<span>Nguồn tham khảo:</span> Báo Hànộimới · 07/12/2026",
-    visualTitle: "KIỆN TOÀN BAN THƯỜNG VỤ",
-    visualSub: "Chuẩn y Trưởng ban Nội chính Thành ủy tham gia Ban Thường vụ Thành ủy Hà Nội.",
-    caption: "Bí thư Thành ủy Trần Đức Thắng trao quyết định và chúc mừng đồng chí Nguyễn Thành Long."
-  },
-  {
-    theme: "tech",
-    icon: "globe",
-    img: "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/7/1-bo-truong-bo-khcn-pgsts-vu-hai-quan-2-17966292893341371839009.jpg",
-    cat: "VinFuture 2026 · Khoa học đời sống",
-    title: "VinFuture 2026 giới thiệu bản sao số AI và cảm biến y tế theo dõi sức khỏe",
-    points: [
-      {
-        h: "Phiên diễn thuyết khoa học sáng 07/12 tại Hà Nội",
-        p: "Trong khuôn khổ Tuần lễ VinFuture 2026, các nhà khoa học quốc tế giới thiệu 5 hướng nghiên cứu ứng dụng trực tiếp vào đời sống."
-      },
-      {
-        h: "Bản sao số AI rút ngắn xét nghiệm y tế",
-        p: "Hệ thống phòng thí nghiệm trên đĩa quay tích hợp bản sao số (digital twin) và AI giúp tự động chẩn đoán nhanh với độ tin cậy cao."
-      },
-      {
-        h: "Vải thông minh và cảm biến theo dõi từ xa",
-        p: "Giới thiệu cảm biến mềm không dây và vật liệu dệt kim loại lỏng biến trang phục thành thiết bị cảnh báo sớm nguy cơ sức khỏe."
-      },
-      {
-        h: "Giải bài toán Việt Nam theo chuẩn quốc tế",
-        p: "Bộ trưởng Bộ KH&CN Vũ Hải Quân cam kết hoàn thiện cơ chế tài trợ, gắn kết viện – trường – doanh nghiệp đưa công nghệ vào thực tiễn."
-      }
-    ],
-    callout: "<span>Nguồn tham khảo:</span> Báo Điện tử Chính phủ · 07/12/2026",
-    visualTitle: "KHOA HỌC VINFUTURE 2026",
-    visualSub: "Ứng dụng bản sao số AI và cảm biến thông minh trong chăm sóc sức khỏe.",
-    caption: "Bộ trưởng Bộ KH&CN Vũ Hải Quân phát biểu tại phiên diễn thuyết VinFuture 2026."
-  },
-  {
-    theme: "alert",
-    icon: "shield",
-    img: "https://static-images.vnncdn.net/vps_images_publish/000001/000003/2026/12/7/chuyen-gia-chi-cach-bao-ve-hop-tac-xa-vung-dan-toc-thieu-so-thoi-ai-2176.jpg?width=1200&s=2BUxyD4BgpIGKi2D4PB5sw",
-    cat: "Bảo mật bán hàng · Hợp tác xã",
-    title: "Cảnh báo chiêu chiếm tài khoản bán hàng bằng công cụ AI và email giả",
-    points: [
-      {
-        h: "AI viết tin giả mạo đối tác chiếm gian hàng",
-        p: "Tội phạm dùng công cụ AI giá rẻ soạn tin nhắn rất tự nhiên để chiếm đoạt tài khoản bán hàng rồi lừa khách chuyển tiền sang tài khoản khác.",
-        red: true
-      },
-      {
-        h: "Cài bẫy lệnh giả qua công cụ AI đọc email",
-        p: "Việc cấp quyền quá rộng cho AI tự động đọc email, quản lý sổ sách có thể bị tin tặc chèn lệnh giả làm rò rỉ tài liệu nhạy cảm.",
-        red: true
-      },
-      {
-        h: "Tránh dồn giao dịch vào một tài khoản duy nhất",
-        p: "Nhiều hợp tác xã, hộ kinh doanh chỉ dùng một tài khoản do một người giữ nên dễ tê liệt hoạt động ngay khi gặp sự cố bảo mật."
-      },
-      {
-        h: "Bật xác thực 2 lớp và giới hạn quyền AI",
-        p: "Chuyên gia khuyên tách riêng tài khoản quản trị, sao lưu đơn hàng định kỳ và chỉ cấp quyền tối thiểu (ưu tiên chỉ đọc) cho công cụ AI."
-      }
-    ],
-    callout: "<span>Nguồn tham khảo:</span> Báo VietNamNet · 07/12/2026",
-    visualTitle: "BẢO MẬT TÀI KHOẢN BÁN HÀNG",
-    visualSub: "Bật xác thực 2 lớp, sao lưu dữ liệu và giới hạn quyền truy cập của AI.",
-    caption: "Ảnh minh họa chuyên gia hướng dẫn bảo mật giao dịch trực tuyến cho hộ kinh doanh."
-  },
-  {
-    theme: "civic",
-    icon: "doc",
-    img: "https://resource.kinhtedothi.vn/resources2025/1/users/45/luc-luong-csgt-ha-noi-to-chuc-ghi-hinh-bi-mat-tu-xe-cong-vu-ve-vi-pham-di-vao-lan-dung-xe-khan-cap-1796604124.jpg",
-    cat: "An toàn giao thông · Hà Nội",
-    title: "Vành đai 3 trên cao: Phạt nguội xe đi vào làn khẩn cấp từ 4–6 triệu đồng",
-    points: [
-      {
-        h: "Ghi hình bí mật từ xe công vụ và camera",
-        p: "CSGT Hà Nội tăng cường tuần tra kết hợp ghi hình phạt nguội đối với ô tô cố tình chạy vào làn dừng khẩn cấp trên Vành đai 3 trên cao."
-      },
-      {
-        h: "Phát hiện 137 trường hợp vi phạm trong 1 tháng",
-        p: "Từ ngày 07/11 đến nay, Đội CSGT số 6 đã xử lý 137 trường hợp, trong đó có 122 xe bị ghi hình gửi thông báo phạt nguội."
-      },
-      {
-        h: "Phạt tiền 4–6 triệu đồng, trừ 2 điểm bằng lái",
-        p: "Theo Nghị định 238/2026/NĐ-CP, hành vi chạy vào làn dừng khẩn cấp trên cao tốc bị phạt 4–6 triệu đồng và trừ 2 điểm giấy phép lái xe."
-      },
-      {
-        h: "Giữ thông thoáng lối cho xe cứu hộ, cấp cứu",
-        p: "Lực lượng chức năng khuyến cáo tài xế chấp hành nghiêm quy định làn đường để xe cứu hộ, cứu nạn tiếp cận kịp thời khi có sự cố."
-      }
-    ],
-    callout: "<span>Nguồn tham khảo:</span> Báo Kinh tế & Đô thị · 07/12/2026",
-    visualTitle: "PHẠT NGUỘI LÀN KHẨN CẤP",
-    visualSub: "Phạt 4–6 triệu đồng, trừ 2 điểm bằng lái nếu đi vào làn dừng khẩn cấp.",
-    caption: "Lực lượng CSGT Hà Nội tổ chức ghi hình xử lý vi phạm trên đường Vành đai 3."
-  },
-  {
-    theme: "party",
-    icon: "doc",
-    img: "https://hanoionline.mediacdn.vn/thumb_w/1130/247013415983136768/2026/12/7/tthc-17966322475681813500624-0-0-563-900-crop-1796632256388269427970.jpg",
-    cat: "Chính quyền hai cấp · Cơ sở",
-    title: "Mô hình chính quyền địa phương hai cấp tại Hà Nội tạo chuyển biến từ cơ sở",
-    points: [
-      {
-        h: "Bộ máy tinh gọn, giải quyết việc sát dân",
-        p: "Mô hình chính quyền hai cấp giúp xã, phường ở Hà Nội chủ động giải quyết các vấn đề dân sinh ngay từ địa bàn, không còn tình trạng đùn đẩy."
-      },
-      {
-        h: "Phân định rõ trách nhiệm từng cán bộ",
-        p: "Thủ tục hành chính tại cơ sở được đơn giản hóa gắn với phân công rõ người, rõ việc, nâng cao kỷ luật phục vụ nhân dân."
-      },
-      {
-        h: "Đẩy mạnh chuyển đổi số trong điều hành xã",
-        p: "Các xã, phường tăng cường tiếp nhận, xử lý hồ sơ trên môi trường điện tử, rút ngắn thời gian chờ đợi của người dân và doanh nghiệp."
-      },
-      {
-        h: "Củng cố niềm tin của nhân dân với chính quyền",
-        p: "Hoạt động hiệu quả của cấp cơ sở trở thành cầu nối trực tiếp, góp phần nâng cao chất lượng quản trị đô thị và nông thôn Thủ đô."
-      }
-    ],
-    callout: "<span>Nguồn tham khảo:</span> Đài Phát thanh và Truyền hình Hà Nội · 07/12/2026",
-    visualTitle: "CHÍNH QUYỀN HAI CẤP GẦN DÂN",
-    visualSub: "Tinh gọn bộ máy, rõ trách nhiệm cán bộ và số hóa giải quyết thủ tục tại xã.",
-    caption: "Cán bộ bộ phận một cửa tiếp nhận và giải quyết thủ tục cho người dân Thủ đô."
-  },
-  {
-    theme: "tech",
-    icon: "globe",
-    img: "https://hnm.1cdn.vn/2026/12/06/837e8f9ea0/sinh-vien-dai-hoc-su-pham-ha-noi-tren-giang-duong.-anh-pham-hung.jpg",
-    cat: "Giáo dục số · Sư phạm AI",
-    title: "Đào tạo giáo viên tích hợp năng lực số và kiểm chứng AI tạo sinh",
-    points: [
-      {
-        h: "Áp dụng Quyết định 3198/QĐ-BGDĐT mới",
-        p: "Bộ GD&ĐT yêu cầu tích hợp ứng dụng AI, gồm cả AI tạo sinh, xuyên suốt chương trình đào tạo giáo viên trình độ đại học và thực hành sư phạm."
-      },
-      {
-        h: "Rèn kỹ năng kiểm chứng kết quả của AI",
-        p: "Sinh viên sư phạm được đào tạo cách sử dụng, đối chiếu và kiểm chứng thông tin từ AI khi soạn học liệu, bảo đảm đạo đức và dữ liệu cá nhân."
-      },
-      {
-        h: "Tăng thời lượng thực hành tại trường phổ thông",
-        p: "Chuẩn chương trình mới quy định đào tạo 4 năm tối thiểu 125 tín chỉ, trong đó có ít nhất 12 tín chỉ thực hành sư phạm."
-      },
-      {
-        h: "Đại học Thủ đô đầu tư phòng học thông minh",
-        p: "Trường Đại học Thủ đô Hà Nội rà soát chương trình theo Thông tư 54/2026, bồi dưỡng năng lực AI cho giảng viên và đầu tư bản quyền công cụ số."
-      }
-    ],
-    callout: "<span>Nguồn tham khảo:</span> Báo Hànộimới · 07/12/2026",
-    visualTitle: "SƯ PHẠM TÍCH HỢP NĂNG LỰC AI",
-    visualSub: "Đào tạo giáo viên làm chủ công cụ số và kiểm chứng nội dung AI tạo sinh.",
-    caption: "Sinh viên sư phạm tại Hà Nội trong giờ học tích hợp công nghệ giảng dạy mới."
-  },
-  {
-    theme: "alert",
-    icon: "shield",
-    img: "https://vcdn1-vnexpress.vnecdn.net/2026/12/07/wm1-dsc00480-jpg-1796637747-17-4984-8110-1796637772.jpg?w=1020&h=0&q=100&dpr=2&fit=crop&s=3ACjlX63w9EU4Tj5HEOUTQ",
-    cat: "Bảo mật công nghệ · Hậu lượng tử",
-    title: "Cảnh báo AI đe dọa lớp mã hóa truyền thống: Nên bật xác thực đa lớp ngay",
-    points: [
-      {
-        h: "Rủi ro AI kết hợp lượng tử phá mã hóa",
-        p: "Cơ quan an ninh mạng Mỹ và 8 tập đoàn lớn cảnh báo AI thúc đẩy nguy cơ rút ngắn thời gian bẻ khóa các chuẩn mã hóa RSA, ECC hiện nay.",
-        red: true
-      },
-      {
-        h: "Thủ đoạn thu thập ngay, giải mã sau",
-        p: "Tin tặc có thể đánh cắp dữ liệu mã hóa ở hiện tại để chờ công nghệ AI và lượng tử hoàn thiện hơn nhằm giải mã hàng loạt trong tương lai.",
-        red: true
-      },
-      {
-        h: "Tài khoản ngân hàng hiện vẫn an toàn",
-        p: "Giới chuyên gia khẳng định phát hiện mới mới ở mức lý thuyết và chưa đủ sức phá vỡ tài khoản ngân hàng của người dân lúc này."
-      },
-      {
-        h: "Tăng cường khóa bảo mật và cập nhật hệ thống",
-        p: "Người dùng nên bật xác thực đa lớp, cập nhật phần mềm thường xuyên; tổ chức tài chính chuẩn bị lộ trình nâng cấp mã hóa hậu lượng tử."
-      }
-    ],
-    callout: "<span>Nguồn tham khảo:</span> Báo điện tử VnExpress · 07/12/2026",
-    visualTitle: "BẢO MẬT MÃ HÓA THỜI AI",
-    visualSub: "Bật xác thực đa lớp, cập nhật bản vá thường xuyên để bảo vệ tài khoản số.",
-    caption: "Ảnh minh họa chuyên gia theo dõi hệ thống giám sát an toàn thông tin mạng."
-  },
-  {
-    theme: "civic",
-    icon: "doc",
-    img: "https://hnm.1cdn.vn/2026/12/07/ce5735f5c0/to1-2.jpg",
-    cat: "Y tế số · Dân sinh Hà Nội",
-    title: "Hà Nội đề xuất liên thông hồ sơ sức khỏe điện tử và khám sức khỏe định kỳ",
-    points: [
-      {
-        h: "Tháo gỡ cơ chế khám sức khỏe định kỳ",
-        p: "Tại phiên thảo luận HĐND ngày 07/12, đại biểu đề nghị liên thông hồ sơ sức khỏe điện tử và cơ chế thanh toán khám định kỳ cho người dân."
-      },
-      {
-        h: "Tỷ lệ khám nhóm từ 18 tuổi mới đạt 60,99%",
-        p: "Số liệu đến cuối tháng 11 cho thấy cần giải pháp đồng bộ hơn để người dân tại các xã, phường tiếp cận khám sức khỏe định kỳ thuận lợi."
-      },
-      {
-        h: "Giám sát xe chở thải xây dựng theo cụm xã",
-        p: "Đại biểu đề xuất ứng dụng công nghệ giám sát phương tiện vận chuyển chất thải xây dựng và hỗ trợ sinh kế cho hộ bị thu hồi đất."
-      },
-      {
-        h: "Đẩy nhanh nguồn lực cho kinh tế số cơ sở",
-        p: "Sở Nội vụ lưu ý giải ngân đúng tiến độ cho kinh tế số, xây trường chuẩn quốc gia và bổ sung biên chế cho địa bàn đông dân."
-      }
-    ],
-    callout: "<span>Nguồn tham khảo:</span> Báo Hànộimới · 07/12/2026",
-    visualTitle: "HỒ SƠ SỨC KHỎE ĐIỆN TỬ",
-    visualSub: "Liên thông dữ liệu khám định kỳ và giám sát môi trường theo cụm xã, phường.",
-    caption: "Các đại biểu HĐND thành phố Hà Nội thảo luận tổ chiều 07/12/2026."
-  },
-  {
-    theme: "party",
-    icon: "party",
-    img: "https://sqhx-hanoi.mediacdn.vn/91579363132710912/2026/12/7/1796609279138646201347996828432764620134799682843278b18a15f903a46c934b76333f2f0c471-17966204738421556310652.jpg",
-    cat: "Địa bàn lân cận · Xã Ứng Hòa",
-    title: "Xã Ứng Hòa (giáp ranh Ứng Thiên) đạt 66,4% hồ sơ trực tuyến toàn trình",
-    points: [
-      {
-        h: "Sinh hoạt dưới cờ tháng 12 sáng 07/12",
-        p: "Đảng ủy, HĐND, UBND, MTTQ xã Ứng Hòa (giáp ranh xã Ứng Thiên) tổ chức Lễ chào cờ đánh giá kết quả công tác tháng 11/2026."
-      },
-      {
-        h: "Tiếp nhận 4.623 hồ sơ, 66,4% trực tuyến",
-        p: "Công tác cải cách hành chính đạt kết quả tích cực với 3.597 hồ sơ đã giải quyết, tỷ lệ hồ sơ trực tuyến toàn trình đạt 66,4%."
-      },
-      {
-        h: "Giải ngân đầu tư công đạt 82,6% kế hoạch",
-        p: "Xã cấp lũy kế 187 sổ đỏ từ đầu năm, giải quyết 1.955 hồ sơ đất đai, chi trả 5,88 tỷ đồng giải phóng mặt bằng và xây 5 nhà Đại đoàn kết."
-      },
-      {
-        h: "Tăng tốc tháng 12, chuẩn bị Tết Đinh Mùi",
-        p: "Lãnh đạo xã chỉ đạo hoàn thành các chỉ tiêu năm 2026, chuẩn bị tốt điều kiện phục vụ Tết và khen thưởng 19 cá nhân, 4 tập thể."
-      }
-    ],
-    callout: "<span>Nguồn tham khảo:</span> Trang thông tin điện tử xã Ứng Hòa · 07/12/2026",
-    visualTitle: "CHUYỂN BIẾN TẠI XÃ ỨNG HÒA",
-    visualSub: "Đẩy mạnh dịch vụ công trực tuyến toàn trình 66,4% và chăm lo an sinh Tết 2027.",
-    caption: "Lãnh đạo và cán bộ xã Ứng Hòa dự Lễ chào cờ sinh hoạt dưới cờ tháng 12."
-  },
-  {
-    theme: "tech",
-    icon: "globe",
-    img: "https://i2-vnexpress.vnecdn.net/2026/12/07/1791887575692d86a3c64c99905c64-5442-4712-1796633340.jpg?w=1200&h=675&q=100&dpr=1&fit=crop&s=yVdO3fpjs7Zgz39L9viOHA",
-    cat: "Học tập suốt đời · Chuyển đổi số",
-    title: "Thành phố học tập ASEAN: Dùng công nghệ số và AI thu hẹp khoảng cách kỹ năng",
-    points: [
-      {
-        h: "Quy tụ hơn 1.000 đại biểu quốc tế và trong nước",
-        p: "UNESCO và UBND TP HCM phối hợp tổ chức Hội nghị Thành phố học tập ASEAN ngày 10–11/12 với chủ đề chuyển đổi số bao trùm."
-      },
-      {
-        h: "Mở rộng học tập suốt đời bằng công nghệ số",
-        p: "Các phiên thảo luận tập trung ứng dụng công nghệ số và AI để người dân ở mọi lứa tuổi tiếp cận tri thức và kỹ năng số thuận lợi."
-      },
-      {
-        h: "Triển lãm gần 100 mô hình công nghệ giáo dục",
-        p: "Sự kiện gồm Diễn đàn Thị trưởng, Diễn đàn Lãnh đạo trẻ và triển lãm giới thiệu 100 sáng kiến giáo dục thông minh khu vực ASEAN."
-      },
-      {
-        h: "Học tập số gắn an toàn dữ liệu và đạo đức",
-        p: "Định hướng xây dựng hệ sinh thái học tập mở, lấy người dân làm trung tâm đồng thời bảo đảm an toàn thông tin cá nhân."
-      }
-    ],
-    callout: "<span>Nguồn tham khảo:</span> Báo điện tử VnExpress · 07/12/2026",
-    visualTitle: "THÀNH PHỐ HỌC TẬP ASEAN",
-    visualSub: "Ứng dụng AI và chuyển đổi số giúp thu hẹp khoảng cách kỹ năng cho mọi người dân.",
-    caption: "Quang cảnh họp báo thông tin về Hội nghị Thành phố học tập ASEAN."
-  },
-  {
-    theme: "alert",
-    icon: "shield",
-    img: "https://cdn.nhandan.vn/images/6Z6pjSmS1rq-IAlyFCZQKVEoRoxPFy77UIfHFKHII1M5lGx-lDTIw3AJiB32UaRc/tai-xuong-6.jpg.webp",
-    cat: "Tội phạm mạng · Tài khoản ngân hàng",
-    title: "Phá đường dây đánh bạc mạng 500 tỷ qua Telegram: Cảnh giác thuê tài khoản",
-    points: [
-      {
-        h: "Núp bóng tiền điện tử trên Telegram",
-        p: "Đối tượng nước ngoài thuê người Việt qua Telegram lập hệ thống đánh bạc trực tuyến quy mô 500 tỷ đồng với hơn 131.000 tài khoản.",
-        red: true
-      },
-      {
-        h: "Dùng 90 tài khoản và quét mặt qua mặt bảo mật",
-        p: "Nhóm tội phạm dùng tới 90 tài khoản tại 9 ngân hàng, phân ca trực 24/24 chuyển tiền và quét sinh trắc học khuôn mặt để rửa tiền.",
-        red: true
-      },
-      {
-        h: "Khởi tố mở rộng thêm bị can tại Hà Nội",
-        p: "Công an vừa khởi tố thêm 3 bị can tại Hà Nội và Hải Phòng (nâng lên 17 bị can) về tội Tổ chức đánh bạc và Đánh bạc trên mạng."
-      },
-      {
-        h: "Không cho thuê tài khoản hoặc chuyển tiền hộ",
-        p: "Tuyệt đối không cho mượn, bán tài khoản ngân hàng hay quét khuôn mặt hộ người khác để tránh tiếp tay tội phạm và vướng lao lý."
-      }
-    ],
-    callout: "<span>Nguồn tham khảo:</span> Báo Nhân Dân · 07/12/2026",
-    visualTitle: "CẤM CHO THUÊ TÀI KHOẢN",
-    visualSub: "Không nhận chuyển tiền hộ qua Telegram và không quét sinh trắc học thuê.",
-    caption: "Lực lượng An ninh điều tra tống đạt quyết định khởi tố bị can trong vụ án."
-  },
-  {
-    theme: "civic",
-    icon: "doc",
-    img: "https://static-images.vnncdn.net/vps_images_publish/000001/000003/2026/12/7/mien-bac-nong-bat-thuong-giua-mua-dong-ha-noi-pha-ky-luc-nhiet-do-thang-12-1208.jpg?width=0&s=hQoWqg7kj0UQkU_cXkkKfQ",
-    cat: "Dự báo thời tiết · Ngày mai 08/12",
-    title: "Thời tiết Hà Nội & xã Ứng Thiên ngày mai 08/12: Nắng mạnh giữa mùa đông 23–31°C",
-    points: [
-      {
-        h: "Sáng (06h–11h): 23–27°C, sương mù nhẹ",
-        p: "Hà Nội và vùng ngoại thành phía Nam (xã Ứng Thiên) sáng sớm có sương mù nhẹ, ít mưa (xác suất 10–27%), trời tạnh ráo dần."
-      },
-      {
-        h: "Trưa chiều (11h–17h): Nắng mạnh 28–31°C",
-        p: "Nắng mạnh giữa mùa đông tiếp diễn đến hết ngày 08/12 với mức nhiệt cao nhất 29–32°C, khô ráo, xác suất mưa chỉ 3–7%."
-      },
-      {
-        h: "Tối và đêm (17h–06h): 24–30°C, đêm có mây",
-        p: "Buổi tối trời quang, ít mưa 25–30°C; về đêm nhiệt độ giảm xuống khoảng 24°C, nhiều mây và có khả năng mưa nhẹ về sáng."
-      },
-      {
-        h: "Từ 10/12 đón gió mùa Đông Bắc chuyển rét",
-        p: "Ngày 09/12 nhiệt giảm nhẹ 23–30°C; từ ngày 10–13/12 có gió mùa Đông Bắc gây mưa rào và chuyển rét nhẹ 17–22°C."
-      }
-    ],
-    callout: "<span>Nguồn tham khảo:</span> Báo VietNamNet · 07/12/2026",
-    visualTitle: "THỜI TIẾT ỨNG THIÊN · 08/12",
-    visualSub: "23–31°C · Nắng mạnh giữa mùa đông · Từ 10/12 gió mùa Đông Bắc gây rét 17–22°C.",
-    caption: "Người dân Thủ đô di chuyển dưới nắng ấm giữa tháng 12 tại Hà Nội."
-  }
-];
-  var DURATION = 30000;
-  var idx = 0;
-  var elapsed = 0;
-  var lastTick = Date.now();
+  // DÁN MẢNG `var slides = [...]` TỪ DEEP RESEARCH VÀO ĐÂY
+  // Hỗ trợ thêm tùy chọn: audio: "audio/s1.mp3" (nếu có file ghi âm sẵn) hoặc voice: "Lời đọc riêng..."
+  var slides = [
+    {
+      theme: "party", icon: "party", img: "",
+      cat: "Cẩm nang Đảng bộ số",
+      title: "4 Thủ tục hành chính Đảng điện tử năm 2026",
+      points: [
+        { h: "1. Thu, nộp đảng phí trực tuyến", p: "Thực hiện theo Quy định 01 và Quyết định 762 nhanh gọn, minh bạch." },
+        { h: "2. Chuyển sinh hoạt chính thức", p: "Nộp hồ sơ điện tử theo Quyết định 806, theo dõi trạng thái trực tuyến." },
+        { h: "3. Chuyển sinh hoạt tạm thời", p: "Đăng ký thuận tiện theo Quy định 208 khi công tác, học tập dài ngày." },
+        { h: "4. Giấy giới thiệu nơi cư trú", p: "Xác nhận sinh hoạt nơi cư trú theo Quy định 221 cho đảng viên đang công tác." }
+      ],
+      callout: "<span>Thực hiện trên:</span> Sổ tay đảng viên điện tử &amp; Cổng Dịch vụ công Đảng",
+      visualTitle: "ĐẢNG BỘ SỐ XÃ ỨNG THIÊN",
+      visualSub: "Chuẩn hóa quy trình điện tử cho 100% đảng viên và các chi bộ trực thuộc.",
+      caption: "4 Thủ tục hành chính Đảng điện tử trọng tâm đang triển khai tại xã Ứng Thiên"
+    },
+    {
+      theme: "civic", icon: "phone", img: "",
+      cat: "Tiện ích Công dân số",
+      title: "Liên kết tài khoản hưởng An sinh xã hội trên VNeID",
+      points: [
+        { h: "Bước 1: Mở ứng dụng VNeID", p: "Đăng nhập định danh mức 2, chọn mục An sinh xã hội tại màn hình chính." },
+        { h: "Bước 2: Chọn Tài khoản hưởng", p: "Nhấn mục Tài khoản hưởng An sinh xã hội và nhập mã passcode cá nhân." },
+        { h: "Bước 3: Chọn Ngân hàng liên kết", p: "Chọn ngân hàng Agribank, BIDV, Vietcombank hoặc VietinBank và nhập số tài khoản." },
+        { h: "Bước 4: Gửi yêu cầu phê duyệt", p: "Kiểm tra lại thông tin và bấm Gửi để nhận trợ cấp trực tiếp, an toàn." }
+      ],
+      callout: "<span>Nguồn tham khảo:</span> VTV - Đài Truyền hình Việt Nam",
+      visualTitle: "AN SINH XÃ HỘI TRÊN VNeID",
+      visualSub: "Chi trả trợ cấp trực tiếp về tài khoản ngân hàng — nhanh chóng và minh bạch.",
+      caption: "4 bước liên kết tài khoản an sinh xã hội ngay trên điện thoại"
+    },
+    {
+      theme: "alert", icon: "shield", img: "",
+      cat: "Cảnh báo An toàn mạng",
+      title: "Nhận diện thủ đoạn lừa đảo giả danh Cơ quan Nhà nước",
+      points: [
+        { h: "Giả danh Công an, Viện kiểm sát", p: "Gọi điện đe dọa liên quan vụ án rồi yêu cầu chuyển tiền xác minh.", red: true },
+        { h: "Giả mạo cập nhật VNeID, Thuế", p: "Gửi đường link hoặc tệp cài ứng dụng lạ nhằm chiếm quyền điện thoại.", red: true },
+        { h: "Giả nhân viên Điện lực, Ngân hàng", p: "Dọa cắt điện hoặc khóa thẻ để dụ nạn nhân đọc mã OTP.", red: true },
+        { h: "Cách xử lý an toàn ngay lập tức", p: "Cúp máy ngay, không bấm link, không đọc OTP và báo Công an xã Ứng Thiên." }
+      ],
+      callout: "<span>Quy tắc vàng:</span> Cơ quan Nhà nước KHÔNG làm việc qua điện thoại và KHÔNG yêu cầu chuyển tiền!",
+      visualTitle: "LÁ CHẮN SỐ ỨNG THIÊN",
+      visualSub: "Chủ động nhắc nhở người lớn tuổi trong gia đình phòng tránh lừa đảo mạng.",
+      caption: "Cảnh báo an toàn không gian mạng dành cho bà con 19 thôn xã Ứng Thiên"
+    }
+  ];
 
-  function renderFallback(s) {
-    document.getElementById("mediaStage").innerHTML =
-      '<div class="vector-art">' +
-        '<div class="vector-badge">' + (icons[s.icon] || icons.globe) + '</div>' +
-        '<div class="vector-headline">' + (s.visualTitle || s.cat) + '</div>' +
-        '<div class="vector-sub">' + (s.visualSub || s.caption) + '</div>' +
-      '</div>';
+  // ===== ENGINE BTV AI LỒNG TIẾNG & ĐỒNG BỘ SLIDE =====
+  var voiceEnabled = true;
+  var selectedVoice = null;
+  var speechRate = 1.05;
+  var idx = 0;
+  var slideTimer = null;
+  var progressTimer = null;
+  var estDuration = 28000;
+  var elapsed = 0;
+  var audioEl = document.getElementById("slideAudio");
+
+  function loadVietnameseVoices() {
+    if (!("speechSynthesis" in window)) return;
+    var all = window.speechSynthesis.getVoices();
+    var viVoices = all.filter(function(v) { return /vi/i.test(v.lang) || /vietnam/i.test(v.name); });
+    var sel = document.getElementById("voiceSelect");
+    sel.innerHTML = "";
+    if (viVoices.length === 0) {
+      sel.innerHTML = '<option value="">Mặc định hệ thống</option>';
+      return;
+    }
+    // Ưu tiên Microsoft HoaiMy Natural -> NamMinh Natural -> Google Tiếng Việt
+    viVoices.sort(function(a, b) {
+      var score = function(v) {
+        if (/HoaiMy.*Natural|HoaiMy/i.test(v.name)) return 100;
+        if (/NamMinh.*Natural|NamMinh/i.test(v.name)) return 90;
+        if (/Google/i.test(v.name)) return 80;
+        return 50;
+      };
+      return score(b) - score(a);
+    });
+    viVoices.forEach(function(v, i) {
+      var opt = document.createElement("option");
+      opt.value = v.name;
+      opt.textContent = v.name;
+      sel.appendChild(opt);
+    });
+    if (!selectedVoice) selectedVoice = viVoices[0];
+    sel.value = selectedVoice.name;
+  }
+
+  if ("speechSynthesis" in window) {
+    loadVietnameseVoices();
+    window.speechSynthesis.onvoiceschanged = loadVietnameseVoices;
+  }
+
+  function pickVoice(name) {
+    var all = window.speechSynthesis.getVoices();
+    selectedVoice = all.find(function(v) { return v.name === name; }) || null;
+  }
+
+  function toggleVoice() {
+    voiceEnabled = !voiceEnabled;
+    var btn = document.getElementById("btnToggleVoice");
+    btn.textContent = voiceEnabled ? "🎙️ BTV AI: BẬT" : "🔇 BTV AI: TẮT";
+    btn.classList.toggle("active", voiceEnabled);
+    if (!voiceEnabled) {
+      stopAllAudio();
+      setSpeakingUI(false, "Đang tắt tiếng BTV AI");
+    } else {
+      speakSlide(slides[idx], function() { scheduleNext(2000); });
+    }
+  }
+
+  function setSpeakingUI(isSpeaking, label) {
+    document.getElementById("btvState").textContent = label;
+    document.getElementById("eqWave").classList.toggle("speaking", isSpeaking);
+  }
+
+  function buildScript(s) {
+    if (s.voice && s.voice.trim()) return s.voice.trim();
+    var parts = [s.cat + ". " + s.title + "."];
+    (s.points || []).forEach(function(p) {
+      parts.push(p.h + ". " + p.p);
+    });
+    return parts.join(" ");
+  }
+
+  function stopAllAudio() {
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    audioEl.pause();
+    audioEl.removeAttribute("src");
+  }
+
+  function speakSlide(s, onDone) {
+    stopAllAudio();
+    if (!voiceEnabled) {
+      setSpeakingUI(false, "Chế độ hiển thị không tiếng");
+      estDuration = 28000;
+      slideTimer = setTimeout(onDone, estDuration);
+      return;
+    }
+
+    // Ưu tiên 1: Nếu slide có file MP3 sẵn từ app Link-to-Video / Vbee
+    if (s.audio && s.audio.trim()) {
+      audioEl.src = s.audio.trim();
+      audioEl.onloadedmetadata = function() {
+        estDuration = Math.max(15000, (audioEl.duration * 1000) + 2500);
+      };
+      audioEl.onended = function() {
+        setSpeakingUI(false, "Chuẩn bị chuyển tin tiếp theo...");
+        slideTimer = setTimeout(onDone, 2200);
+      };
+      audioEl.onerror = function() { speakWithTTS(s, onDone); };
+      audioEl.play().then(function() {
+        setSpeakingUI(true, "BTV AI đang đọc bản tin (Audio HD)...");
+      }).catch(function() { speakWithTTS(s, onDone); });
+      return;
+    }
+
+    // Ưu tiên 2: Tự động lồng tiếng BTV AI trực tiếp trên trình duyệt
+    speakWithTTS(s, onDone);
+  }
+
+  function speakWithTTS(s, onDone) {
+    if (!("speechSynthesis" in window)) {
+      setSpeakingUI(false, "Trình duyệt chưa hỗ trợ giọng đọc");
+      estDuration = 28000;
+      slideTimer = setTimeout(onDone, estDuration);
+      return;
+    }
+    var text = buildScript(s);
+    // Ước lượng độ dài thanh tiến trình theo số từ (~3.2 từ/giây)
+    var words = text.split(/\s+/).length;
+    estDuration = Math.min(55000, Math.max(18000, Math.round((words / 3.1) * 1000) + 2500));
+
+    var utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "vi-VN";
+    utter.rate = speechRate;
+    utter.pitch = 1.0;
+    if (selectedVoice) utter.voice = selectedVoice;
+
+    var finished = false;
+    function finishOnce() {
+      if (finished) return;
+      finished = true;
+      clearTimeout(safetyTimer);
+      setSpeakingUI(false, "Chuyển sang nội dung tiếp theo...");
+      slideTimer = setTimeout(onDone, 2200);
+    }
+
+    utter.onstart = function() {
+      setSpeakingUI(true, "BTV AI đang đọc tin (" + (selectedVoice ? selectedVoice.name.split(" ")[0] : "Tiếng Việt") + ")...");
+    };
+    utter.onend = finishOnce;
+    utter.onerror = finishOnce;
+
+    // Khóa an toàn 55s để không bao giờ kẹt slide nếu TTS bị gián đoạn
+    var safetyTimer = setTimeout(finishOnce, 55000);
+    window.speechSynthesis.speak(utter);
+  }
+
+  function scheduleNext(ms) {
+    clearTimeout(slideTimer);
+    slideTimer = setTimeout(nextSlideNow, ms);
+  }
+
+  function nextSlideNow() {
+    clearTimeout(slideTimer);
+    idx = (idx + 1) % slides.length;
+    renderSlide(idx);
   }
 
   function renderSlide(i) {
+    clearTimeout(slideTimer);
+    clearInterval(progressTimer);
     var s = slides[i];
     var t = themes[s.theme] || themes.tech;
-    var root = document.documentElement;
-    root.style.setProperty("--theme-main", t.main);
-    root.style.setProperty("--theme-dark", t.dark);
+    document.documentElement.style.setProperty("--theme-main", t.main);
+    document.documentElement.style.setProperty("--theme-dark", t.dark);
 
     document.getElementById("slideCat").textContent = s.cat;
     document.getElementById("slideTitle").textContent = s.title;
@@ -925,47 +593,41 @@
 
     var stage = document.getElementById("mediaStage");
     document.getElementById("mediaTag").textContent = s.cat;
-    document.getElementById("mediaCapTitle").textContent = "Minh họa bản tin · Mục " + String(i + 1).padStart(2, "0");
     document.getElementById("mediaCapText").textContent = s.caption || s.title;
 
+    var fallbackHtml =
+      '<div class="vector-art">' +
+        '<div class="vector-badge">' + (icons[s.icon] || icons.globe) + '</div>' +
+        '<div class="vector-headline">' + (s.visualTitle || s.cat) + '</div>' +
+        '<div class="vector-sub">' + (s.visualSub || s.caption) + '</div>' +
+      '</div>';
+
     if (s.img && s.img.trim() !== "") {
-      stage.innerHTML = "";
-      var imgEl = document.createElement("img");
-      imgEl.className = "media-photo";
-      imgEl.src = s.img;
-      imgEl.alt = s.title;
-      imgEl.onerror = function () { renderFallback(s); };
-      stage.appendChild(imgEl);
+      stage.innerHTML = '<img class="media-photo" src="' + s.img + '" alt="">';
+      stage.querySelector("img").onerror = function() { stage.innerHTML = fallbackHtml; };
     } else {
-      renderFallback(s);
+      stage.innerHTML = fallbackHtml;
     }
 
     elapsed = 0;
-    lastTick = Date.now();
     document.getElementById("progressBar").style.width = "0%";
+    speakSlide(s, nextSlideNow);
+
+    progressTimer = setInterval(function () {
+      elapsed += 250;
+      document.getElementById("progressBar").style.width = Math.min(98, (elapsed / estDuration) * 100) + "%";
+    }, 250);
   }
 
-  document.addEventListener("keydown", function (e) {
-    if (e.code === "ArrowRight") {
-      idx = (idx + 1) % slides.length;
-      renderSlide(idx);
-    } else if (e.code === "ArrowLeft") {
-      idx = (idx - 1 + slides.length) % slides.length;
-      renderSlide(idx);
+  // Click bất kỳ trên trang để mở khóa âm thanh trình duyệt (nếu trình duyệt chặn autoplay)
+  document.body.addEventListener("click", function unlock() {
+    if (voiceEnabled && "speechSynthesis" in window && !window.speechSynthesis.speaking) {
+      speakSlide(slides[idx], nextSlideNow);
     }
-  });
+    document.body.removeEventListener("click", unlock);
+  }, { once: true });
 
   renderSlide(0);
-  setInterval(function () {
-    var now = Date.now();
-    elapsed += (now - lastTick);
-    lastTick = now;
-    document.getElementById("progressBar").style.width = Math.min(100, (elapsed / DURATION) * 100) + "%";
-    if (elapsed >= DURATION) {
-      idx = (idx + 1) % slides.length;
-      renderSlide(idx);
-    }
-  }, 250);
 </script>
 </body>
 </html>
