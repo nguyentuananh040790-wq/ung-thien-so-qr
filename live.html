@@ -290,7 +290,8 @@
 <script>
   var TTS_ENDPOINT = "https://news-to-video-mvp.onrender.com/api/tts";
   var TTS_VOICE = "Orus"; // Giọng Nam ấm Gemini: Orus | Charon | Fenrir
-  var TTS_SPEED = 1.18; // Tốc độ đọc BTV (1.0 = mặc định, 1.15 - 1.25 = nhanh chuẩn thời sự)
+  var TTS_SPEED_SLIDE1 = 1.0; // Slide 1 giữ nguyên tốc độ tự nhiên
+  var TTS_SPEED_OTHERS = 1.15; // Từ Slide 2 trở đi tốc độ 1.15
 
   var params = new URLSearchParams(window.location.search);
   if (params.get("mode") === "hanoi") {
@@ -990,13 +991,14 @@
     var s = slides[slideIdx];
     if (!voiceEnabled || !voiceUnlocked || !s || !s.voice) return;
 
+    var speed = (slideIdx === 0) ? TTS_SPEED_SLIDE1 : TTS_SPEED_OTHERS;
     var audio = preloadedAudio[slideIdx] || new Audio(buildTtsUrl(s.voice));
     audio.currentTime = 0;
-    audio.defaultPlaybackRate = TTS_SPEED;
-    audio.playbackRate = TTS_SPEED;
+    audio.defaultPlaybackRate = speed;
+    audio.playbackRate = speed;
     audio.preservesPitch = true;
-    audio.onloadedmetadata = function () { audio.playbackRate = TTS_SPEED; };
-    audio.onplaying = function () { audio.playbackRate = TTS_SPEED; };
+    audio.onloadedmetadata = function () { audio.playbackRate = speed; };
+    audio.onplaying = function () { audio.playbackRate = speed; };
     currentAudio = audio;
     audio.play().catch(function () {});
     preloadNext((slideIdx + 1) % slides.length);
