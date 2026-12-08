@@ -883,7 +883,26 @@
         }
       });
   }
-
+  var audioCtxUnlocked = false;
+  function unlockAudioGesture() {
+    voiceUnlocked = true;
+    if (audioCtxUnlocked) return;
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) {
+        var ctx = new Ctx();
+        if (ctx.state === "suspended") ctx.resume();
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        gain.gain.value = 0;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(0);
+        osc.stop(0.01);
+      }
+      audioCtxUnlocked = true;
+    } catch (e) {}
+  }
   function unlockAndToggleVoice(forceEnable) {
     voiceUnlocked = true;
     voiceEnabled = forceEnable !== undefined ? forceEnable : !voiceEnabled;
@@ -905,10 +924,26 @@
   });
 
   document.addEventListener("click", function () {
-    if (!voiceUnlocked && voiceEnabled) {
-      unlockAndToggleVoice(true);
+    unlockAudioGesture();
+    if (voiceEnabled && !currentAudio) {
+      speakSlide(idx, 0);
     }
   }, { once: true });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.code === "ArrowRight") {
+      unlockAudioGesture();
+      idx = (idx + 1) % slides.length;
+      renderSlide(idx);
+    } else if (e.code === "ArrowLeft") {
+      unlockAudioGesture();
+      idx = (idx - 1 + slides.length) % slides.length;
+      renderSlide(idx);
+    } else if (e.key === "v" || e.key === "V") {
+      unlockAudioGesture();
+      unlockAndToggleVoice(!voiceEnabled);
+    }
+  });
 
   function renderFallback(s) {
     document.getElementById("mediaStage").innerHTML =
