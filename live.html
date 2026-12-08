@@ -290,7 +290,7 @@
 <script>
   var TTS_ENDPOINT = "https://news-to-video-mvp.onrender.com/api/tts";
   var TTS_VOICE = "Orus"; // Giọng Nam ấm Gemini: Orus | Charon | Fenrir
-  var TTS_SPEED_SLIDE1 = 1.0; // Slide 1 giữ nguyên tốc độ tự nhiên
+  var TTS_SPEED_SLIDE1 = 1.25; // Slide 1 đọc nhanh hơn (1.25)
   var TTS_SPEED_OTHERS = 1.15; // Từ Slide 2 trở đi tốc độ 1.15
 
   var params = new URLSearchParams(window.location.search);
@@ -949,6 +949,8 @@
   var voiceUnlocked = false;
   var currentAudio = null;
   var preloadedAudio = {};
+  var endPauseTimer = null;
+  var END_PAUSE_MS = 1200; // Nghỉ 1,2 giây sau khi BTV đọc xong rồi chuyển slide ngay
   var voiceBtn = document.getElementById("voiceToggleBtn");
 
   function updateVoiceBtn() {
@@ -978,7 +980,13 @@
   }
 
   function stopVoice() {
+    if (endPauseTimer) {
+      clearTimeout(endPauseTimer);
+      endPauseTimer = null;
+    }
     if (currentAudio) {
+      currentAudio.onended = null;
+      currentAudio.onerror = null;
       currentAudio.pause();
       currentAudio.currentTime = 0;
       currentAudio = null;
@@ -999,6 +1007,14 @@
     audio.preservesPitch = true;
     audio.onloadedmetadata = function () { audio.playbackRate = speed; };
     audio.onplaying = function () { audio.playbackRate = speed; };
+    audio.onended = function () {
+      if (!voiceEnabled || !voiceUnlocked) return;
+      document.getElementById("progressBar").style.width = "100%";
+      endPauseTimer = setTimeout(function () {
+        idx = (idx + 1) % slides.length;
+        renderSlide(idx);
+      }, END_PAUSE_MS);
+    };
     currentAudio = audio;
     audio.play().catch(function () {});
     preloadNext((slideIdx + 1) % slides.length);
@@ -1097,9 +1113,13 @@
     var now = Date.now();
     elapsed += (now - lastTick);
     lastTick = now;
-    document.getElementById("progressBar").style.width = Math.min(100, (elapsed / DURATION) * 100) + "%";
+    if (voiceEnabled && voiceUnlocked && currentAudio && currentAudio.duration && !isNaN(currentAudio.duration)) {
+      document.getElementById("progressBar").style.width = Math.min(100, (currentAudio.currentTime / currentAudio.duration) * 100) + "%";
+    } else {
+      document.getElementById("progressBar").style.width = Math.min(100, (elapsed / DURATION) * 100) + "%";
+    }
     var isSpeaking = currentAudio && !currentAudio.paused && !currentAudio.ended;
-    if (elapsed >= DURATION && !isSpeaking) {
+    if (elapsed >= DURATION && !isSpeaking && !endPauseTimer) {
       idx = (idx + 1) % slides.length;
       renderSlide(idx);
     }
