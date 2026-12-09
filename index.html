@@ -1,125 +1,605 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Ứng Thiên Số — Chuyển đổi số xã Ứng Thiên - Hà Nội</title>
-<meta property="og:title" content="Ứng Thiên Số — Chuyển đổi số xã Ứng Thiên - Hà Nội">
-<meta property="og:description" content="Mở trực tiếp Fanpage Ứng Thiên Số trên ứng dụng Facebook để nhận hướng dẫn VNeID, iHanoi, Dịch vụ công và cảnh báo lừa đảo.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@500;700;800&display=swap" rel="stylesheet">
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    min-height: 100vh;
-    font-family: 'Noto Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: linear-gradient(160deg, #0B4F9E 0%, #072754 100%);
-    color: #FFFFFF;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px 20px;
-  }
-  .card {
-    width: 100%;
-    max-width: 420px;
-    background: #FFFFFF;
-    color: #111827;
-    border-radius: 22px;
-    overflow: hidden;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-    text-align: center;
-  }
-  .top-banner {
-    background: linear-gradient(135deg, #0B4F9E 0%, #072754 100%);
-    padding: 28px 24px 22px;
-  }
-  .badge {
-    display: inline-block;
-    background: rgba(0, 212, 255, 0.16);
-    border: 1px solid rgba(0, 212, 255, 0.45);
-    color: #E0F7FF;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 5px 14px;
-    border-radius: 999px;
-    letter-spacing: 0.04em;
-    margin-bottom: 12px;
-    text-transform: uppercase;
-  }
-  .top-banner h1 { font-size: 30px; font-weight: 800; color: #F5B700; letter-spacing: 0.03em; }
-  .top-banner p { font-size: 14px; color: #D9E8FF; margin-top: 6px; font-weight: 500; }
-  .stripe { height: 8px; display: flex; }
-  .stripe-red { flex: 65; background: #C81E1E; }
-  .stripe-gold { flex: 35; background: #F5B700; }
-  .body { padding: 26px 24px 28px; }
-  .status { font-size: 15px; color: #334155; line-height: 1.55; margin-bottom: 22px; }
-  .status strong { color: #0B4F9E; }
-  .btn-primary {
-    display: block; width: 100%;
-    background: linear-gradient(90deg, #0B4F9E 0%, #1463BD 100%);
-    color: #FFFFFF; text-decoration: none;
-    font-size: 17px; font-weight: 800;
-    padding: 16px 20px; border-radius: 14px;
-    box-shadow: 0 8px 20px rgba(11, 79, 158, 0.3);
-    margin-bottom: 12px;
-  }
-  .btn-secondary {
-    display: block; width: 100%;
-    background: #F1F5F9; color: #1E293B; text-decoration: none;
-    font-size: 15px; font-weight: 700; padding: 13px 18px; border-radius: 12px;
-  }
-  .hint { margin-top: 18px; font-size: 13px; color: #475569; line-height: 1.5; }
-  .footer {
-    background: #F8FAFC; border-top: 1px solid #E2E8F0;
-    padding: 14px 20px; font-size: 12.5px; font-weight: 700; color: #072754;
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bản Tin Số Ứng Thiên — Livestream Studio v3.1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-1: #072754;
+      --bg-2: #0B4F9E;
+      --accent: #F5B700;
+      --badge: #C81E1E;
+      --card-bg: rgba(7, 25, 58, 0.72);
+      --border: rgba(255, 255, 255, 0.16);
+      --text: #FFFFFF;
+      --muted: #CFE2FF;
+    }
+
+    body.theme-cobalt  { --bg-1: #061E42; --bg-2: #0B4F9E; --accent: #F5B700; --badge: #C81E1E; }
+    body.theme-red     { --bg-1: #4A0A0A; --bg-2: #9E1B1B; --accent: #FFD166; --badge: #0B4F9E; }
+    body.theme-emerald { --bg-1: #063329; --bg-2: #0E6B56; --accent: #F5B700; --badge: #C81E1E; }
+    body.theme-amber   { --bg-1: #3E2204; --bg-2: #8C4A08; --accent: #FFE082; --badge: #0B4F9E; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      font-family: 'Noto Sans', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 100%);
+      transition: background 0.8s ease;
+    }
+
+    .stage {
+      display: grid;
+      grid-template-rows: 88px 1fr 64px;
+      width: 100vw; height: 100vh;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(245, 183, 0, 0.14), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(255, 255, 255, 0.08), transparent 45%);
+    }
+
+    /* HEADER */
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 36px;
+      background: rgba(0, 0, 0, 0.28);
+      border-bottom: 2px solid rgba(245, 183, 0, 0.55);
+      backdrop-filter: blur(8px);
+    }
+    .brand { display: flex; align-items: center; gap: 16px; }
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #D90429; color: #fff; font-weight: 800; font-size: 15px;
+      padding: 6px 14px; border-radius: 999px; letter-spacing: 0.6px;
+      box-shadow: 0 0 18px rgba(217, 4, 41, 0.6);
+    }
+    .live-dot {
+      width: 10px; height: 10px; border-radius: 50%; background: #fff;
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.75); } }
+
+    .brand-title { font-size: 26px; font-weight: 900; letter-spacing: 0.4px; }
+    .brand-sub { font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    .header-right { display: flex; align-items: center; gap: 22px; }
+    .btv-badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--border);
+      padding: 8px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; color: var(--accent);
+    }
+    .eq { display: inline-flex; align-items: flex-end; gap: 3px; height: 16px; }
+    .eq span {
+      width: 3px; height: 4px; background: var(--accent); border-radius: 2px;
+      transition: height 0.2s ease;
+    }
+    .btv-badge.speaking .eq span { animation: eqBar 0.7s infinite ease-in-out alternate; }
+    .btv-badge.speaking .eq span:nth-child(2) { animation-delay: 0.15s; }
+    .btv-badge.speaking .eq span:nth-child(3) { animation-delay: 0.3s; }
+    .btv-badge.speaking .eq span:nth-child(4) { animation-delay: 0.45s; }
+    @keyframes eqBar { from { height: 4px; } to { height: 16px; } }
+
+    .clock { text-align: right; }
+    .clock-time { font-size: 26px; font-weight: 800; line-height: 1.05; color: var(--accent); }
+    .clock-date { font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    /* MAIN CONTENT */
+    main {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 32px;
+      padding: 28px 36px;
+      min-height: 0;
+      align-items: stretch;
+    }
+
+    .news-panel {
+      display: flex; flex-direction: column; justify-content: space-between;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 36px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.32);
+      position: relative;
+      overflow: hidden;
+    }
+    .progress-bar {
+      position: absolute; top: 0; left: 0; height: 5px; width: 0%;
+      background: linear-gradient(90deg, var(--accent), #FFFFFF);
+      transition: width 0.3s linear;
+    }
+
+    .meta-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .tag {
+      display: inline-block;
+      background: var(--badge); color: #fff;
+      font-size: 15px; font-weight: 800; text-transform: uppercase;
+      padding: 7px 18px; border-radius: 10px; letter-spacing: 0.7px;
+    }
+    .slide-counter { font-size: 16px; font-weight: 700; color: var(--muted); }
+
+    .headline {
+      font-size: clamp(28px, 2.5vw, 40px);
+      font-weight: 900; line-height: 1.28;
+      color: #FFFFFF;
+      margin-bottom: 24px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .bullets { list-style: none; display: flex; flex-direction: column; gap: 16px; flex: 1; }
+    .bullets li {
+      position: relative; padding-left: 28px;
+      font-size: clamp(19px, 1.45vw, 24px);
+      line-height: 1.48; font-weight: 600; color: #F1F6FF;
+    }
+    .bullets li::before {
+      content: "";
+      position: absolute; left: 0; top: 11px;
+      width: 12px; height: 12px; border-radius: 3px;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(245, 183, 0, 0.65);
+    }
+
+    .source-row {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 22px; padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 16px; color: var(--muted); font-weight: 600;
+    }
+    .source-name { color: var(--accent); font-weight: 800; }
+
+    /* PHOTO PANEL */
+    .media-panel {
+      position: relative; border-radius: 24px; overflow: hidden;
+      background: rgba(0, 0, 0, 0.35);
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .media-panel img {
+      width: 100%; height: 100%; object-fit: cover;
+      animation: kenBurns 28s ease-in-out infinite alternate;
+    }
+    @keyframes kenBurns {
+      0%   { transform: scale(1.0) translate(0, 0); }
+      100% { transform: scale(1.1) translate(-1.5%, -1.5%); }
+    }
+    .media-fallback {
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 36px; gap: 14px;
+    }
+    .media-fallback.show { display: flex; }
+    .media-fallback-title { font-size: 32px; font-weight: 900; color: var(--accent); }
+    .media-fallback-sub { font-size: 18px; color: var(--muted); font-weight: 600; }
+    .media-caption {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 18px 24px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.82));
+      font-size: 15px; font-weight: 700; color: #fff;
+    }
+
+    /* TICKER */
+    footer {
+      display: grid; grid-template-columns: 220px 1fr;
+      background: rgba(0, 0, 0, 0.55);
+      border-top: 2px solid var(--accent);
+      overflow: hidden;
+    }
+    .ticker-label {
+      display: flex; align-items: center; justify-content: center;
+      background: #C81E1E; color: #fff;
+      font-size: 17px; font-weight: 900; letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+    .ticker-wrap { overflow: hidden; display: flex; align-items: center; white-space: nowrap; }
+    .ticker-track {
+      display: inline-flex; align-items: center; gap: 48px;
+      padding-left: 100%;
+      animation: tickerMove 95s linear infinite;
+      font-size: 20px; font-weight: 700; color: #FFFFFF;
+    }
+    .ticker-sep { color: var(--accent); margin-right: 12px; }
+    @keyframes tickerMove {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* HOVER DOCK */
+    .dock {
+      position: fixed; right: 24px; bottom: 78px;
+      display: flex; gap: 8px; padding: 8px 12px;
+      background: rgba(5, 15, 35, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      opacity: 0.12; transition: opacity 0.25s ease;
+      z-index: 50;
+    }
+    .dock:hover { opacity: 1; }
+    .dock button {
+      background: rgba(255, 255, 255, 0.12); color: #fff; border: none;
+      padding: 8px 12px; border-radius: 8px; cursor: pointer;
+      font-family: inherit; font-size: 13px; font-weight: 700;
+    }
+    .dock button:hover { background: var(--accent); color: #061E42; }
+
+    .unmute-banner {
+      position: fixed; top: 102px; left: 50%; transform: translateX(-50%);
+      background: #F5B700; color: #061E42; font-weight: 900; font-size: 16px;
+      padding: 12px 24px; border-radius: 999px; border: none; cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      display: none; z-index: 60;
+    }
+    .unmute-banner.show { display: inline-flex; align-items: center; gap: 10px; }
+  </style>
 </head>
-<body>
-  <div class="card">
-    <div class="top-banner">
-      <div class="badge">Chuyển đổi số xã Ứng Thiên</div>
-      <h1>ỨNG THIÊN SỐ</h1>
-      <p>Chuyển đổi số xã Ứng Thiên - Hà Nội</p>
-    </div>
-    <div class="stripe"><div class="stripe-red"></div><div class="stripe-gold"></div></div>
-    <div class="body">
-      <p class="status" id="statusText">Đang mở trực tiếp ứng dụng <strong>Facebook</strong> tới Fanpage <strong>Ứng Thiên Số</strong>...</p>
-      <a id="openAppBtn" class="btn-primary" href="https://www.facebook.com/ungthientech">Mở ứng dụng Facebook &amp; Theo dõi</a>
-      <a class="btn-secondary" href="https://www.facebook.com/ungthientech">Mở bằng trình duyệt web</a>
-      <p class="hint">Khi ứng dụng Facebook mở ra, bà con chỉ cần chạm nút <strong>Theo dõi</strong> để nhận hướng dẫn VNeID, iHanoi, Dịch vụ công và cảnh báo lừa đảo miễn phí.</p>
-    </div>
-    <div class="footer">ĐẢNG ỦY XÃ ỨNG THIÊN &nbsp;|&nbsp; fb.com/ungthientech</div>
+<body class="theme-cobalt">
+  <div class="stage">
+    <header>
+      <div class="brand">
+        <span class="live-pill"><span class="live-dot"></span>TRỰC TIẾP</span>
+        <div>
+          <div class="brand-title" id="brandTitle">ỨNG THIÊN SỐ — BẢN TIN TRỰC TUYẾN</div>
+          <div class="brand-sub" id="brandSub">Đảng ủy &amp; Chính quyền xã Ứng Thiên, Thành phố Hà Nội</div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="btv-badge" id="btvBadge">
+          <div class="eq"><span></span><span></span><span></span><span></span></div>
+          <span id="btvStatus">BTV NAM MIỀN BẮC • SẴN SÀNG</span>
+        </div>
+        <div class="clock">
+          <div class="clock-time" id="clockTime">06:30:00</div>
+          <div class="clock-date" id="clockDate">Thứ Năm, 10/12/2026</div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="news-panel">
+        <div class="progress-bar" id="progressBar"></div>
+        <div>
+          <div class="meta-row">
+            <span class="tag" id="slideTag">TIN TỨC</span>
+            <span class="slide-counter" id="slideCounter">01 / 20</span>
+          </div>
+          <h1 class="headline" id="slideTitle">Đang tải bản tin...</h1>
+          <ul class="bullets" id="slideBullets"></ul>
+        </div>
+        <div class="source-row">
+          <span>Nguồn: <span class="source-name" id="slideSource">Ứng Thiên Số</span></span>
+          <span id="slideDate"></span>
+        </div>
+      </section>
+
+      <aside class="media-panel">
+        <img id="slideImg" alt="Ảnh minh họa bản tin" />
+        <div class="media-fallback" id="mediaFallback">
+          <div class="media-fallback-title">ỨNG THIÊN SỐ</div>
+          <div class="media-fallback-sub">Chuyển đổi số đồng hành cùng nhân dân xã Ứng Thiên</div>
+        </div>
+        <div class="media-caption" id="mediaCaption">Bản tin trực tuyến xã Ứng Thiên, Thành phố Hà Nội</div>
+      </aside>
+    </main>
+
+    <footer>
+      <div class="ticker-label">TIN VẮN 24H</div>
+      <div class="ticker-wrap">
+        <div class="ticker-track" id="tickerTrack"></div>
+      </div>
+    </footer>
   </div>
-<script>
-(function () {
-  var PAGE_ID = "2319281481645559";
-  var WEB_URL = "https://www.facebook.com/ungthientech";
-  var ua = navigator.userAgent || navigator.vendor || window.opera || "";
-  var isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
-  var isAndroid = /Android/i.test(ua);
-  var deepLink = WEB_URL;
-  if (isIOS) {
-    deepLink = "fb://profile/" + PAGE_ID;
-  } else if (isAndroid) {
-    deepLink = "intent://page/" + PAGE_ID + "?referrer=app_link#Intent;package=com.facebook.katana;scheme=fb;S.browser_fallback_url=" + encodeURIComponent(WEB_URL) + ";end";
-  }
-  var btn = document.getElementById("openAppBtn");
-  if (btn) btn.href = deepLink;
-  if (isIOS || isAndroid) {
-    var start = Date.now();
-    window.location.href = deepLink;
-    setTimeout(function () {
-      if (!document.hidden && (Date.now() - start) < 2200) {
-        document.getElementById("statusText").innerHTML = "Bấm nút màu xanh bên dưới để mở thẳng <strong>Fanpage Ứng Thiên Số</strong> trên ứng dụng Facebook:";
+
+  <button class="unmute-banner" id="unmuteBtn">🔊 Bấm 1 lần để bật giọng BTV Nam miền Bắc</button>
+
+  <div class="dock">
+    <button id="prevBtn">◀ Trước</button>
+    <button id="pauseBtn">⏸ Tạm dừng</button>
+    <button id="nextBtn">Sau ▶</button>
+    <button id="muteBtn">🔊 Tắt tiếng BTV</button>
+  </div>
+
+  <!-- Dữ liệu bản tin tách riêng trong slides.js -->
+  <script src="./slides.js"></script>
+
+  <script>
+    // 1. Chế độ hiển thị Fanpage (?mode=hanoi)
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("mode") === "hanoi") {
+      document.getElementById("brandTitle").textContent = "ỨNG THIÊN - HÀ NỘI — BẢN TIN TRỰC TUYẾN";
+      document.getElementById("brandSub").textContent = "Thông tin chính thống • Cộng đồng xã Ứng Thiên, Thành phố Hà Nội";
+    }
+
+    // Dữ liệu dự phòng nếu chưa có slides.js
+    const ACTIVE_SLIDES = (typeof SLIDES !== "undefined" && Array.isArray(SLIDES) && SLIDES.length)
+      ? SLIDES
+      : [{
+          tag: "THÔNG BÁO",
+          theme: "cobalt",
+          title: "Chưa có dữ liệu bản tin trong slides.js",
+          bullets: ["Hãy dán mảng SLIDES và TICKER_ITEMS vào file slides.js trên GitHub."],
+          source: "Ứng Thiên Số",
+          publishedAt: "",
+          img: "",
+          audio: "",
+          voice: "Xin chào quý vị, hệ thống đang chờ cập nhật dữ liệu bản tin mới trong tệp slides chấm j s.",
+          duration: 20
+        }];
+
+    const ACTIVE_TICKER = (typeof TICKER_ITEMS !== "undefined" && Array.isArray(TICKER_ITEMS) && TICKER_ITEMS.length)
+      ? TICKER_ITEMS
+      : ["Bản tin trực tuyến xã Ứng Thiên, Thành phố Hà Nội — Đồng hành cùng nhân dân chuyển đổi số."];
+
+    // 2. Đồng hồ thời gian thực
+    const DAYS = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+    function updateClock() {
+      const now = new Date();
+      const pad = n => String(n).padStart(2, "0");
+      document.getElementById("clockTime").textContent =
+        `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      document.getElementById("clockDate").textContent =
+        `${DAYS[now.getDay()]}, ${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()}`;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // 3. Chữ chạy chân trang
+    function renderTicker() {
+      const track = document.getElementById("tickerTrack");
+      const html = ACTIVE_TICKER.map(t => `<span><span class="ticker-sep">●</span>${t}</span>`).join("");
+      track.innerHTML = html + html;
+    }
+    renderTicker();
+
+    // 4. Nạp file MP3 thu sẵn (1 lần gọi API lúc biên tập từ GitHub Actions)
+    async function loadPreRecordedAudio() {
+      try {
+        const res = await fetch(`./audio/manifest.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.files) {
+          ACTIVE_SLIDES.forEach((slide, idx) => {
+            if (!slide.audio && data.files[String(idx)]) {
+              slide.audio = data.files[String(idx)];
+            }
+          });
+        }
+      } catch (e) {
+        console.warn("Chưa có audio/manifest.json, dùng giọng BTV Nam trình duyệt dự phòng.");
       }
-    }, 1200);
-  } else {
-    window.location.replace(WEB_URL);
-  }
-})();
-</script>
+    }
+
+    // 5. Bộ phát giọng BTV Nam miền Bắc, giọng ấm
+    let currentIndex = 0;
+    let isPaused = false;
+    let isMuted = false;
+    let safetyTimer = null;
+    let progressTimer = null;
+    const btvAudio = new Audio();
+    btvAudio.preload = "auto";
+
+    const btvBadge = document.getElementById("btvBadge");
+    const btvStatus = document.getElementById("btvStatus");
+    const unmuteBtn = document.getElementById("unmuteBtn");
+
+    function setSpeakingUI(active, label) {
+      btvBadge.classList.toggle("speaking", active);
+      btvStatus.textContent = label || (active ? "BTV NAM MIỀN BẮC • ĐANG ĐỌC" : "BTV NAM MIỀN BẮC • TẠM DỪNG");
+    }
+
+    // Ưu tiên tuyệt đối giọng Nam miền Bắc trầm ấm (Microsoft NamMinh Online Natural)
+    function pickWarmNorthMaleVoice() {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const viVoices = voices.filter(v => (v.lang || "").toLowerCase().startsWith("vi"));
+      if (!viVoices.length) return null;
+
+      return (
+        viVoices.find(v => /namminh.*online|namminh.*natural/i.test(v.name)) ||
+        viVoices.find(v => /namminh/i.test(v.name)) ||
+        viVoices.find(v => /\b(nam|minh|male|an)\b/i.test(v.name) && !/hoaimy|linh|nu|female/i.test(v.name)) ||
+        viVoices[0]
+      );
+    }
+
+    function stopAllAudio() {
+      clearTimeout(safetyTimer);
+      clearInterval(progressTimer);
+      btvAudio.pause();
+      btvAudio.onended = null;
+      btvAudio.onerror = null;
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      setSpeakingUI(false, isMuted ? "BTV NAM MIỀN BẮC • TẮT TIẾNG" : "BTV NAM MIỀN BẮC • CHỜ PHÁT");
+    }
+
+    function scheduleNext(delayMs = 1400) {
+      clearTimeout(safetyTimer);
+      if (isPaused) return;
+      safetyTimer = setTimeout(() => {
+        if (!isPaused) renderSlide((currentIndex + 1) % ACTIVE_SLIDES.length);
+      }, delayMs);
+    }
+
+    function startProgressBar(seconds) {
+      clearInterval(progressTimer);
+      const bar = document.getElementById("progressBar");
+      const start = Date.now();
+      const totalMs = Math.max(seconds, 12) * 1000;
+      bar.style.width = "0%";
+      progressTimer = setInterval(() => {
+        if (isPaused) return;
+        const pct = Math.min(100, ((Date.now() - start) / totalMs) * 100);
+        bar.style.width = pct + "%";
+      }, 250);
+    }
+
+    function speakWithBrowserTTS(slide) {
+      const text = (slide.voice || `${slide.title}. ${(slide.bullets || []).join(". ")}`).trim();
+      const fallbackMs = Math.max(slide.duration || 24, 18) * 1000;
+
+      if (isMuted || !("speechSynthesis" in window) || !text) {
+        setSpeakingUI(false, isMuted ? "BTV NAM MIỀN BẮC • TẮT TIẾNG" : "CHẾ ĐỘ HIỂN THỊ");
+        scheduleNext(fallbackMs);
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "vi-VN";
+      utter.rate = 0.94;   // Khoan thai, rõ chữ
+      utter.pitch = 0.90;  // Trầm ấm kiểu BTV Nam miền Bắc
+      utter.volume = 1.0;
+
+      const voice = pickWarmNorthMaleVoice();
+      if (voice) utter.voice = voice;
+
+      utter.onstart = () => setSpeakingUI(true, "BTV NAM MIỀN BẮC • ĐANG ĐỌC");
+      utter.onend = () => {
+        setSpeakingUI(false, "BTV NAM MIỀN BẮC • CHUYỂN TIN");
+        scheduleNext(1400);
+      };
+      utter.onerror = () => {
+        setSpeakingUI(false, "BTV NAM MIỀN BẮC • CHUYỂN TIN");
+        scheduleNext(fallbackMs);
+      };
+
+      // Dự phòng an toàn chống treo slide khi phát 2 tiếng
+      safetyTimer = setTimeout(() => {
+        if (!isPaused) renderSlide((currentIndex + 1) % ACTIVE_SLIDES.length);
+      }, Math.max(fallbackMs + 15000, 42000));
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    function playSlideVoice(slide) {
+      const fallbackMs = Math.max(slide.duration || 24, 18) * 1000;
+      startProgressBar(slide.duration || 25);
+
+      if (isMuted) {
+        setSpeakingUI(false, "BTV NAM MIỀN BẮC • TẮT TIẾNG");
+        scheduleNext(fallbackMs);
+        return;
+      }
+
+      if (slide.audio) {
+        btvAudio.src = slide.audio;
+        btvAudio.currentTime = 0;
+        btvAudio.volume = 1.0;
+
+        btvAudio.onended = () => {
+          setSpeakingUI(false, "BTV NAM MIỀN BẮC • CHUYỂN TIN");
+          scheduleNext(1400);
+        };
+        btvAudio.onerror = () => {
+          speakWithBrowserTTS(slide);
+        };
+
+        safetyTimer = setTimeout(() => {
+          if (!isPaused) renderSlide((currentIndex + 1) % ACTIVE_SLIDES.length);
+        }, Math.max(fallbackMs + 15000, 45000));
+
+        const playPromise = btvAudio.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              unmuteBtn.classList.remove("show");
+              setSpeakingUI(true, "BTV NAM MIỀN BẮC • ĐANG ĐỌC (MP3)");
+            })
+            .catch(err => {
+              if (err && err.name === "NotAllowedError") {
+                unmuteBtn.classList.add("show");
+              }
+              speakWithBrowserTTS(slide);
+            });
+        }
+      } else {
+        speakWithBrowserTTS(slide);
+      }
+    }
+
+    // 6. Hiển thị Slide
+    function renderSlide(idx) {
+      stopAllAudio();
+      currentIndex = idx;
+      const slide = ACTIVE_SLIDES[idx];
+      const pad = n => String(n).padStart(2, "0");
+
+      const themes = ["cobalt", "red", "emerald", "amber"];
+      const theme = themes.includes(slide.theme) ? slide.theme : themes[idx % themes.length];
+      document.body.className = `theme-${theme}`;
+
+      document.getElementById("slideTag").textContent = slide.tag || "TIN TỨC";
+      document.getElementById("slideCounter").textContent = `${pad(idx + 1)} / ${pad(ACTIVE_SLIDES.length)}`;
+      document.getElementById("slideTitle").textContent = slide.title || "";
+      document.getElementById("slideSource").textContent = slide.source || "Ứng Thiên Số";
+      document.getElementById("slideDate").textContent = slide.publishedAt ? `Cập nhật: ${slide.publishedAt}` : "";
+
+      const ul = document.getElementById("slideBullets");
+      ul.innerHTML = (slide.bullets || []).map(b => `<li>${b}</li>`).join("");
+
+      const img = document.getElementById("slideImg");
+      const fallback = document.getElementById("mediaFallback");
+      document.getElementById("mediaCaption").textContent = slide.tag ? `${slide.tag} • ${slide.source || "Ứng Thiên Số"}` : "Ứng Thiên Số";
+
+      if (slide.img) {
+        img.style.display = "block";
+        fallback.classList.remove("show");
+        img.onerror = () => {
+          img.style.display = "none";
+          fallback.classList.add("show");
+        };
+        img.src = slide.img;
+      } else {
+        img.style.display = "none";
+        fallback.classList.add("show");
+      }
+
+      if (!isPaused) playSlideVoice(slide);
+    }
+
+    // 7. Điều khiển nhanh
+    document.getElementById("prevBtn").onclick = () =>
+      renderSlide((currentIndex - 1 + ACTIVE_SLIDES.length) % ACTIVE_SLIDES.length);
+
+    document.getElementById("nextBtn").onclick = () =>
+      renderSlide((currentIndex + 1) % ACTIVE_SLIDES.length);
+
+    document.getElementById("pauseBtn").onclick = (e) => {
+      isPaused = !isPaused;
+      e.target.textContent = isPaused ? "▶ Tiếp tục" : "⏸ Tạm dừng";
+      if (isPaused) stopAllAudio();
+      else playSlideVoice(ACTIVE_SLIDES[currentIndex]);
+    };
+
+    document.getElementById("muteBtn").onclick = (e) => {
+      isMuted = !isMuted;
+      e.target.textContent = isMuted ? "🔇 Đang tắt tiếng" : "🔊 Tắt tiếng BTV";
+      renderSlide(currentIndex);
+    };
+
+    unmuteBtn.onclick = () => {
+      unmuteBtn.classList.remove("show");
+      isMuted = false;
+      renderSlide(currentIndex);
+    };
+
+    // Khởi chạy sau khi nạp giọng trình duyệt & manifest MP3
+    (async function init() {
+      await loadPreRecordedAudio();
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.getVoices();
+        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+      }
+      renderSlide(0);
+    })();
+  </script>
 </body>
 </html>
