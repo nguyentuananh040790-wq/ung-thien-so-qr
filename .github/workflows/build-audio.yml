@@ -1,0 +1,41 @@
+name: Thu am BTV Nam mien Bac
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'slides.js'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-audio:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Cai Python va edge-tts
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Cai thu vien edge-tts
+        run: pip install --no-cache-dir edge-tts
+
+      - name: Tao 20 file MP3 giong NamMinh
+        run: python generate_audio.py
+
+      - name: Luu file am thanh vao repo
+        run: |
+          git config user.name "UngThienSo Bot"
+          git config user.email "bot@ungthienso.local"
+          git add audio/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(audio): cap nhat giong doc BTV Nam mien Bac"
+            git push
+          else
+            echo "Khong co thay doi am thanh."
+          fi
