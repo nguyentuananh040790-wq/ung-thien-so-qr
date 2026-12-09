@@ -20,7 +20,7 @@ const SLIDES = [
       "Đề phòng mưa rào rải rác kèm dông, gió giật mạnh ảnh hưởng giao thông và sản xuất.",
       "Đêm nay và ngày 11 tháng 12 nền nhiệt tiếp tục giảm xuống 17 đến 19 độ C, cần giữ ấm cơ thể."
     ],
-    img: "",
+    img: "https://thoi-tiet.com/wp-content/uploads/2025/05/thoi-tiet-logo.png",
     voice: "Kính chào quý vị và bà con nhân dân xã Ứng Thiên buổi sáng thứ Năm, ngày 10 tháng 12 năm 2026. Mở đầu bản tin hôm nay là dự báo thời tiết Thành phố Hà Nội và khu vực xã Ứng Thiên. Đêm qua không khí lạnh đã tràn về khiến trời nhiều mây, có mưa rải rác và gió Đông Bắc cấp hai, cấp ba. Nhiệt độ hôm nay phổ biến từ mười tám đến hai mươi ba độ C, trời chuyển rét rõ rệt nên bà con lưu ý mặc ấm khi ra ngoài."
   },
   {
@@ -34,7 +34,7 @@ const SLIDES = [
       "Đưa khoa học công nghệ và chuyển đổi số thành động lực tăng trưởng, xử lý 5 điểm nghẽn dân sinh.",
       "Tiếp tục tinh gọn mô hình chính quyền địa phương hai cấp, lấy sự hài lòng của người dân làm thước đo."
     ],
-    img: "",
+    img: "https://tl.cdnchinhphu.vn/344445545208135680/2026/12/9/98-1796817624517813670526.jpg",
     voice: "Chuyển sang tin chỉ đạo điều hành của Thành phố Hà Nội. Chiều ngày mùng 9 tháng 12, kỳ họp thứ tám Hội đồng nhân dân Thành phố Hà Nội đã bế mạc tốt đẹp, thông qua bốn mươi mốt nghị quyết quan trọng cho năm 2027. Kỳ họp được kết nối trực tuyến đồng bộ tới các xã, phường, nhấn mạnh nhiệm vụ cụ thể hóa Luật Thủ đô, đẩy mạnh chuyển đổi số và nâng cao hiệu quả mô hình chính quyền địa phương hai cấp."
   },
   {
