@@ -17,15 +17,17 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v4
 
-      - name: Cai Python va edge-tts
+      - name: Cai Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Cai thu vien edge-tts
-        run: pip install --no-cache-dir edge-tts
+      - name: Cai thu vien Gemini TTS va edge-tts
+        run: pip install --no-cache-dir google-genai edge-tts
 
-      - name: Tao 20 file MP3 giong NamMinh
+      - name: Tao 20 file MP3 giong Nam mien Bac (Gemini TTS)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python generate_audio.py
 
       - name: Luu file am thanh vao repo
@@ -34,7 +36,7 @@ jobs:
           git config user.email "bot@ungthienso.local"
           git add audio/
           if ! git diff --cached --quiet; then
-            git commit -m "chore(audio): cap nhat giong doc BTV Nam mien Bac"
+            git commit -m "chore(audio): thu am giong BTV Nam mien Bac (Gemini TTS)"
             git push
           else
             echo "Khong co thay doi am thanh."
