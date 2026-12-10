@@ -22,6 +22,9 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Cai requests
+        run: pip install --no-cache-dir requests
+
       - name: Tao 20 file MP3 bang Vbee API
         env:
           VBEE_APP_ID: ${{ secrets.VBEE_APP_ID }}
@@ -30,9 +33,12 @@ jobs:
         run: python generate_audio.py
 
       - name: Luu file am thanh vao repo
+        env:
+          GIT_AUTHOR_NAME: "UngThienSo Bot"
+          GIT_AUTHOR_EMAIL: "bot@localhost"
+          GIT_COMMITTER_NAME: "UngThienSo Bot"
+          GIT_COMMITTER_EMAIL: "bot@localhost"
         run: |
-          git config [invalid URL] "UngThienSo Bot"
-          git config [invalid URL] "bot@ungthienso.local"
           git add audio/
           if ! git diff --cached --quiet; then
             git commit -m "chore(audio): thu am giong BTV Nam mien Bac bang Vbee"
