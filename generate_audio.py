@@ -1,19 +1,19 @@
-import asyncio
 import glob
 import json
 import os
 import subprocess
 import time
-import edge_tts
-
-# Dự phòng nếu không có GEMINI_API_KEY
-VOICE = "vi-VN-NamMinhNeural"
-RATE = "-3%"
-PITCH = "-10Hz"
-VOLUME = "+0%"
+import urllib.request
+import urllib.error
 
 OUT_DIR = "audio"
-GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+
+VBEE_APP_ID = os.environ.get("VBEE_APP_ID", "").strip()
+VBEE_ACCESS_TOKEN = os.environ.get("VBEE_ACCESS_TOKEN", "").strip()
+VBEE_VOICE_CODE = os.environ.get("VBEE_VOICE_CODE", "").strip() or "n_hanoi_male_protrainer_education_vc"
+VBEE_SPEED = float(os.environ.get("VBEE_SPEED", "1.0"))
+
+VBEE_TTS_URL = "https://vbee.vn/api/v1/tts"
 
 def load_slides_from_js(js_path="slides.js"):
     node_code = (
@@ -28,85 +28,70 @@ def load_slides_from_js(js_path="slides.js"):
     raw = subprocess.check_output(["node", "-e", node_code], text=True)
     return json.loads(raw)
 
-def synthesize_with_gemini(text, filepath):
-    """Dùng Gemini TTS tạo giọng BTV Nam miền Bắc chuẩn Hà Nội, trầm ấm."""
-    from google import genai
-    from google.genai import types
+def vbee_request(url, method="GET", payload=None):
+    headers = {
+        "Authorization": f"Bearer {VBEE_ACCESS_TOKEN}",
+        "Content-Type": "application/json",
+    }
+    data = json.dumps(payload).encode("utf-8") if payload is not None else None
+    req = urllib.request.Request(url, data=data, headers=headers, method=method)
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return json.loads([invalid URL]().decode("utf-8"))
 
-    client = genai.Client(api_key=GEMINI_API_KEY)
-    prompt = (
-        "Đọc chính xác nguyên văn bản tin sau bằng giọng nam biên tập viên thời sự "
-        "miền Bắc chuẩn Hà Nội, giọng trầm ấm, điềm đạm, truyền cảm, rõ chữ, "
-        "phát âm chuẩn thanh điệu miền Bắc, không thêm bớt lời:\n\n" + text
-    )
-    resp = client.models.generate_content(
-        model="gemini-2.5-flash-preview-tts",
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            response_modalities=["AUDIO"],
-            speech_config=types.SpeechConfig(
-                voice_config=types.VoiceConfig(
-                    prebuilt_voice_config=types.PrebuiltVoiceConfig(
-                        voice_name="Charon"  # Giọng nam trầm ấm chuẩn tin tức (hoặc Algenib / Orus)
-                    )
-                )
-            ),
-        ),
-    )
-    pcm_bytes = resp.candidates[0].content.parts[0].inline_data.data
-    subprocess.run(
-        [
-            "ffmpeg", "-y", "-f", "s16le", "-ar", "24000", "-ac", "1",
-            "-i", "pipe:0", "-b:a", "128k", filepath,
-        ],
-        input=pcm_bytes,
-        check=True,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-    )
-
-async def synthesize_slide(index, slide, version, retries=3):
+def synthesize_with_vbee(index, slide, version):
     text = (slide.get("voice") or "").strip()
     if not text:
         title = (slide.get("title") or "").strip()
         bullets = ". ".join((slide.get("bullets") or []))
         text = f"{title}. {bullets}".strip()
 
+    # 1. Gửi yêu cầu chuyển văn bản sang giọng nói (POST)
+    create_payload = {
+        "app_id": VBEE_APP_ID,
+        "response_type": "indirect",
+        "callback_url": "https://example.com/vbee-callback",
+        "input_text": text,
+        "voice_code": VBEE_VOICE_CODE,
+        "audio_type": "mp3",
+        "bitrate": 128,
+        "speed_rate": VBEE_SPEED,
+    }
+    res = vbee_request(VBEE_TTS_URL, method="POST", payload=create_payload)
+    if res.get("status") != 1:
+        raise RuntimeError(f"Vbee tạo audio thất bại (Slide {index + 1:02d}): {res}")
+
+    request_id = res["result"]["request_id"]
+
+    # 2. Chờ Vbee xử lý xong và lấy audio_link (GET polling)
+    audio_link = None
+    for _ in range(40):
+        time.sleep(1.5)
+        poll = vbee_request(f"{VBEE_TTS_URL}/{request_id}", method="GET")
+        result = poll.get("result") or {}
+        status = result.get("status")
+        if status == "SUCCESS" and result.get("audio_link"):
+            audio_link = result["audio_link"]
+            break
+        if status in ("FAILURE", "FAILED", "ERROR"):
+            raise RuntimeError(f"Vbee xử lý lỗi (Slide {index + 1:02d}): {poll}")
+
+    if not audio_link:
+        raise TimeoutError(f"Vbee quá thời gian chờ ở Slide {index + 1:02d} (request_id={request_id})")
+
+    # 3. Tải ngay file MP3 về thư mục audio/ (link Vbee chỉ sống 3 phút)
     filename = f"s{index + 1:02d}.mp3"
     filepath = os.path.join(OUT_DIR, filename)
+    urllib.request.urlretrieve(audio_link, filepath)
 
-    # Ưu tiên tuyệt đối Gemini TTS giọng Nam miền Bắc chuẩn Hà Nội
-    if GEMINI_API_KEY:
-        for g_attempt in range(1, 3):
-            try:
-                synthesize_with_gemini(text, filepath)
-                print(f"[OK - Gemini TTS] Slide {index + 1:02d} -> {filepath}")
-                return str(index), f"./{OUT_DIR}/{filename}?v={version}"
-            except Exception as exc:
-                print(f"[Cảnh báo Gemini] Slide {index + 1:02d} lần {g_attempt}/2: {exc}")
-                if g_attempt < 2:
-                    await asyncio.sleep(10)
+    print(f"[OK - Vbee] Slide {index + 1:02d} -> {filepath} (voice={VBEE_VOICE_CODE}, {len(text.split())} từ)")
+    return str(index), f"./{OUT_DIR}/{filename}?v={version}"
 
-    # Dự phòng Edge TTS nếu Gemini lỗi hoặc chưa cấu hình GEMINI_API_KEY
-    for attempt in range(1, retries + 1):
-        try:
-            communicate = edge_tts.Communicate(
-                text=text,
-                voice=VOICE,
-                rate=RATE,
-                pitch=PITCH,
-                volume=VOLUME,
-            )
-            await communicate.save(filepath)
-            print(f"[OK - Edge Fallback] Slide {index + 1:02d} -> {filepath}")
-            return str(index), f"./{OUT_DIR}/{filename}?v={version}"
-        except Exception as exc:
-            print(f"[Cảnh báo Edge] Slide {index + 1:02d} lần {attempt}/{retries}: {exc}")
-            if attempt == retries:
-                raise
-            await asyncio.sleep(1.5 * attempt)
+def main():
+    if not VBEE_APP_ID or not VBEE_ACCESS_TOKEN:
+        raise EnvironmentError(
+            "Thiếu VBEE_APP_ID hoặc VBEE_ACCESS_TOKEN trong GitHub Secrets!"
+        )
 
-async def main():
     slides = load_slides_from_js("slides.js")
     if not slides:
         print("Không tìm thấy SLIDES trong slides.js")
@@ -120,21 +105,21 @@ async def main():
     manifest_files = {}
 
     for idx, slide in enumerate(slides):
-        key, url = await synthesize_slide(idx, slide, version)
+        key, url = synthesize_with_vbee(idx, slide, version)
         manifest_files[key] = url
-        await asyncio.sleep(4.5 if GEMINI_API_KEY else 0.4)
+        time.sleep(0.5)
 
     manifest = {
         "version": version,
-        "engine": "gemini-tts" if GEMINI_API_KEY else "edge-tts",
-        "voice": "Charon (Nam miền Bắc)" if GEMINI_API_KEY else VOICE,
+        "engine": "vbee",
+        "voice": VBEE_VOICE_CODE,
         "count": len(manifest_files),
         "files": manifest_files,
     }
     with open(os.path.join(OUT_DIR, "manifest.json"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
 
-    print(f"Hoàn tất thu âm {len(manifest_files)} slide giọng BTV Nam miền Bắc.")
+    print(f"Hoàn tất thu âm {len(manifest_files)} slide bằng Vbee ({VBEE_VOICE_CODE}).")
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    main()
