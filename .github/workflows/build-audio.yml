@@ -1,4 +1,4 @@
-name: Thu am BTV Nam mien Bac
+name: Thu am BTV Nam mien Bac (Vbee)
 
 on:
   push:
@@ -22,21 +22,20 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Cai thu vien Gemini TTS va edge-tts
-        run: pip install --no-cache-dir google-genai edge-tts
-
-      - name: Tao 20 file MP3 giong Nam mien Bac (Gemini TTS)
+      - name: Tao 20 file MP3 bang Vbee API
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          VBEE_APP_ID: ${{ secrets.VBEE_APP_ID }}
+          VBEE_ACCESS_TOKEN: ${{ secrets.VBEE_ACCESS_TOKEN }}
+          VBEE_VOICE_CODE: ${{ secrets.VBEE_VOICE_CODE }}
         run: python generate_audio.py
 
       - name: Luu file am thanh vao repo
         run: |
-          git config user.name "UngThienSo Bot"
-          git config user.email "bot@ungthienso.local"
+          git config [invalid URL] "UngThienSo Bot"
+          git config [invalid URL] "bot@ungthienso.local"
           git add audio/
           if ! git diff --cached --quiet; then
-            git commit -m "chore(audio): thu am giong BTV Nam mien Bac (Gemini TTS)"
+            git commit -m "chore(audio): thu am giong BTV Nam mien Bac bang Vbee"
             git push
           else
             echo "Khong co thay doi am thanh."
