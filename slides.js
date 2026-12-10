@@ -1,292 +1,338 @@
-const TICKER_ITEMS = [
-  "BẢN TIN SÁNG SỐ XÃ ỨNG THIÊN – THỨ NĂM, NGÀY 10/12/2026",
-  "THỜI TIẾT HÀ NỘI VÀ XÃ ỨNG THIÊN HÔM NAY 10/12: CÓ MƯA RẢI RÁC, GIÓ ĐÔNG BẮC, TRỜI CHUYỂN RÉT 18–23°C",
-  "HỘI ĐỒNG NHÂN DÂN THÀNH PHỐ HÀ NỘI BẾ MẠC KỲ HỌP THỨ TÁM, THÔNG QUA 41 NGHỊ QUYẾT PHÁT TRIỂN THỦ ĐÔ",
-  "CÔNG AN THÀNH PHỐ HÀ NỘI TRIỂN KHAI ĐỒNG BỘ CAMERA TRÍ TUỆ NHÂN TẠO, GIẢM SÂU TỘI PHẠM",
-  "GẦN 90 TRIỆU NGƯỜI DÂN ĐÃ KHÁM SỨC KHỎE ĐỊNH KỲ MIỄN PHÍ, ĐẶT LỊCH KHÁM QUA VNEID",
-  "CẢNH BÁO BỐN KIỂU GIĂNG BẪY TRONG NHÓM SĂN MÃ GIẢM GIÁ VÀ ĐỔI NGOẠI TỆ QUA MẠNG",
-  "THEO DÕI TIN CHÍNH THỐNG TẠI FANPAGE ỨNG THIÊN SỐ VÀ ỨNG THIÊN - HÀ NỘI"
-];
-
 const SLIDES = [
   {
+    tag: "THỜI TIẾT HÀ NỘI",
     theme: "cobalt",
-    source: "Báo Hànộimới và Thời báo VTV",
-    publishedAt: "09/12/2026 · 18:44",
-    title: "Chào buổi sáng Thứ Năm 10/12: Hà Nội và xã Ứng Thiên có mưa rải rác, trời chuyển rét",
+    title: "Bản tin Tối 10/12: Hà Nội chuyển rét đêm 10/12 và ngày 11/12",
     bullets: [
-      "Không khí lạnh tràn về chấm dứt đợt nắng ấm, gió chuyển hướng Đông Bắc cấp 2 đến cấp 3.",
-      "Nhiệt độ khu vực phía Nam Thành phố Hà Nội và xã Ứng Thiên hôm nay từ 18 đến 23 độ C.",
-      "Đề phòng mưa rào rải rác kèm dông, gió giật mạnh ảnh hưởng giao thông và sản xuất.",
-      "Đêm nay và ngày 11 tháng 12 nền nhiệt tiếp tục giảm xuống 17 đến 19 độ C, cần giữ ấm cơ thể."
+      "Đêm 10/12 và ngày 11/12, Hà Nội và xã Ứng Thiên không mưa, trời chuyển rét rõ rệt.",
+      "Nhiệt độ thấp nhất phổ biến 16 đến 19 độ C, ban ngày cao nhất khoảng 19 đến 21 độ C.",
+      "Gió Đông Bắc cấp 2 đến cấp 3, từ ngày 12/12 không khí lạnh suy yếu và ấm dần."
     ],
-    img: "https://thoi-tiet.com/wp-content/uploads/2025/05/thoi-tiet-logo.png",
-    voice: "Kính chào quý vị và bà con nhân dân xã Ứng Thiên buổi sáng thứ Năm, ngày 10 tháng 12 năm 2026. Mở đầu bản tin hôm nay là dự báo thời tiết Thành phố Hà Nội và khu vực xã Ứng Thiên. Đêm qua không khí lạnh đã tràn về khiến trời nhiều mây, có mưa rải rác và gió Đông Bắc cấp hai, cấp ba. Nhiệt độ hôm nay phổ biến từ mười tám đến hai mươi ba độ C, trời chuyển rét rõ rệt nên bà con lưu ý mặc ấm khi ra ngoài."
+    source: "Báo Hànộimới và Báo Lao Động",
+    publishedAt: "10/12/2026",
+    img: "https://media-cdn-v2.laodong.vn/storage/newsportal/2026/12/10/1815065/Thoi-Tiet-01.jpg",
+    audio: "",
+    voice: "Kính chào quý vị và bà con nhân dân xã Ứng Thiên buổi tối thứ Năm, ngày 10 tháng 12 năm 2026. Mở đầu bản tin là dự báo thời tiết đêm nay và ngày mai, thứ Sáu ngày 11 tháng 12. Khu vực Hà Nội và phía Nam Thành phố không mưa, trời chuyển rét với gió Đông Bắc cấp 2 đến cấp 3. Nhiệt độ thấp nhất từ 16 đến 19 độ C, ban ngày từ 19 đến 21 độ C. Bà con chú ý giữ ấm khi ra đường sáng sớm.",
+    duration: 28
   },
   {
+    tag: "XÂY DỰNG ĐẢNG",
     theme: "red",
-    source: "Báo Hànộimới",
-    publishedAt: "09/12/2026 · 17:44",
-    title: "Hội đồng nhân dân Thành phố Hà Nội thông qua 41 nghị quyết phát triển Thủ đô năm 2027",
+    title: "Thành ủy Hà Nội bồi dưỡng 750 cán bộ diện Ban Thường vụ quản lý",
     bullets: [
-      "Kỳ họp thứ tám Hội đồng nhân dân Thành phố khóa XVII bế mạc, thông qua 41 nghị quyết và 18 báo cáo.",
-      "Kết nối trực tuyến đồng bộ tới 126 xã, phường để chính quyền cơ sở nắm bắt và triển khai kịp thời.",
-      "Đưa khoa học công nghệ và chuyển đổi số thành động lực tăng trưởng, xử lý 5 điểm nghẽn dân sinh.",
-      "Tiếp tục tinh gọn mô hình chính quyền địa phương hai cấp, lấy sự hài lòng của người dân làm thước đo."
+      "Lớp bồi dưỡng khai giảng sáng 10/12, kết nối trực tuyến tới điểm cầu 126 xã, phường.",
+      "Phó Bí thư Thường trực Thành ủy Nguyễn Trọng Đông yêu cầu gắn đào tạo với sản phẩm cụ thể.",
+      "Khóa học kéo dài ba ngày với sáu chuyên đề về xây dựng Đảng, quy hoạch và chuyển đổi số."
     ],
-    img: "https://tl.cdnchinhphu.vn/344445545208135680/2026/12/9/98-1796817624517813670526.jpg",
-    voice: "Chuyển sang tin chỉ đạo điều hành của Thành phố Hà Nội. Chiều ngày mùng 9 tháng 12, kỳ họp thứ tám Hội đồng nhân dân Thành phố Hà Nội đã bế mạc tốt đẹp, thông qua bốn mươi mốt nghị quyết quan trọng cho năm 2027. Kỳ họp được kết nối trực tuyến đồng bộ tới các xã, phường, nhấn mạnh nhiệm vụ cụ thể hóa Luật Thủ đô, đẩy mạnh chuyển đổi số và nâng cao hiệu quả mô hình chính quyền địa phương hai cấp."
+    source: "Báo Hànộimới",
+    publishedAt: "10/12/2026",
+    img: "https://hnm.1cdn.vn/2026/12/10/ce5735f5c0/tu.jpg",
+    audio: "",
+    voice: "Sáng ngày 10 tháng 12 năm 2026, Thành ủy Hà Nội khai giảng lớp bồi dưỡng, cập nhật kiến thức cho 750 cán bộ diện Ban Thường vụ Thành ủy quản lý, kết nối trực tuyến tới 126 xã, phường. Phó Bí thư Thường trực Thành ủy Nguyễn Trọng Đông nhấn mạnh yêu cầu đổi mới tư duy, gắn đào tạo với sản phẩm công việc cụ thể. Khóa học gồm sáu chuyên đề trọng tâm về xây dựng Đảng, quy hoạch và chuyển đổi số.",
+    duration: 28
   },
   {
+    tag: "CHỈ ĐẠO ĐIỀU HÀNH",
     theme: "cobalt",
-    source: "Báo Kinh tế và Đô thị",
-    publishedAt: "09/12/2026 · 14:48",
-    title: "Công an Thành phố Hà Nội phủ sóng camera trí tuệ nhân tạo, giảm sâu tội phạm trật tự xã hội",
+    title: "Ủy ban nhân dân Thành phố ban hành loạt chỉ đạo mới ngày 10/12",
     bullets: [
-      "Năm 2026, Công an Thành phố khai thác hiệu quả dữ liệu dân cư, giúp tội phạm trật tự xã hội giảm 24,9%.",
-      "Đóng vai trò Cơ quan Thường trực Ban Chỉ đạo 57 Thành ủy về chuyển đổi số và đô thị thông minh.",
-      "Bộ trưởng Bộ Công an chỉ đạo sớm triển khai đồng bộ hệ thống camera trí tuệ nhân tạo toàn Thành phố.",
-      "Phấn đấu năm 2027 xây dựng mô hình xã không có tội phạm, giữ vững bình yên từ địa bàn cơ sở."
+      "Chủ tịch Thành phố quyết định thành lập Ban Chỉ đạo về tổ chức người lao động tại doanh nghiệp.",
+      "Ban hành Kế hoạch số 478 phát triển nhân lực trí tuệ nhân tạo Thủ đô đến năm 2035.",
+      "Chỉ đạo chuẩn bị tổ chức Hội Hoa Xuân 2027 và Cầu truyền hình Toàn quốc kháng chiến."
     ],
-    img: "https://hnm.1cdn.vn/2026/12/09/2912e40f58/t-8.jpg",
-    voice: "Tại hội nghị tổng kết công tác ngày mùng 9 tháng 12 của Công an Thành phố Hà Nội, số liệu cho thấy nhờ khai thác dữ liệu dân cư, định danh điện tử và hệ thống camera giám sát, tội phạm trật tự xã hội đã giảm hai mươi bốn phẩy chín phần trăm. Trong năm 2027, lực lượng Công an Thủ đô sẽ triển khai đồng bộ camera trí tuệ nhân tạo, góp phần giữ vững bình yên ngay từ địa bàn cơ sở."
+    source: "Cổng Thông tin điện tử Thành phố Hà Nội",
+    publishedAt: "10/12/2026",
+    img: "https://ubnd-hanoi.mediacdn.vn/zoom/900x540/90649499933302784/2026/12/10/z6466440462374b95f54a5bd5eac49faa67d3bd53db491-17435841378461220238720-17969064415632019510955-0-0-1125-1800-crop-1796906448244914131157.jpg",
+    audio: "",
+    voice: "Ngày 10 tháng 12 năm 2026, Ủy ban nhân dân Thành phố Hà Nội ban hành nhiều văn bản chỉ đạo điều hành quan trọng. Thành phố thành lập Ban Chỉ đạo về tổ chức của người lao động tại doanh nghiệp, đồng thời ban hành Kế hoạch 478 phát triển nguồn nhân lực trí tuệ nhân tạo đến năm 2035. Ngoài ra, Thành phố cũng giao nhiệm vụ chuẩn bị chu đáo cho Hội Hoa Xuân năm 2027 và Cầu truyền hình Toàn quốc kháng chiến.",
+    duration: 29
   },
   {
+    tag: "TRUNG ƯƠNG - QUỐC PHÒNG",
     theme: "red",
-    source: "Báo Hànộimới",
-    publishedAt: "09/12/2026 · 19:34",
-    title: "Đoàn các cơ quan Đảng Thành phố Hà Nội ứng dụng trí tuệ nhân tạo tiết kiệm 80% thời gian xử lý",
+    title: "Khai mạc Triển lãm Quốc phòng quốc tế Việt Nam 2026 tại Hà Nội",
     bullets: [
-      "Triển khai khảo sát trực tuyến đồng bộ tại 126 xã, phường và ứng dụng trợ lý ảo phục vụ hội thi.",
-      "Sáng kiến ứng dụng trí tuệ nhân tạo trong quản lý nghiệp vụ giúp tiết kiệm tới 80% thời gian lặp lại.",
-      "Quản lý 100% đoàn viên trên phần mềm số, bảo đảm tuyệt đối yêu cầu bảo mật thông tin cơ quan Đảng.",
-      "Năm 2027 tiếp tục gắn chuyển đổi số với Nghị quyết số 57 và lan tỏa mô hình Ngày thứ Sáu xanh."
+      "Tổng Bí thư, Chủ tịch nước Tô Lâm dự và phát biểu khai mạc sự kiện sáng 10/12.",
+      "Việt Nam khẳng định chính sách quốc phòng hòa bình, phát triển công nghiệp quốc phòng lưỡng dụng.",
+      "Triển lãm diễn ra tại sân bay Gia Lâm, mở cửa đón người dân ngày 12 và 13/12."
     ],
-    img: "https://hnm.1cdn.vn/2026/12/09/a7300f319e/doan4.jpg",
-    voice: "Trong công tác chuyển đổi số khối Đảng, chiều ngày mùng 9 tháng 12, Đoàn các cơ quan Đảng Thành phố Hà Nội đã tổng kết nhiều kết quả nổi bật. Trong năm 2026, tuổi trẻ khối cơ quan Đảng triển khai khảo sát trực tuyến tại một trăm hai mươi sáu xã, phường và ứng dụng trí tuệ nhân tạo giúp tiết kiệm tới tám mươi phần trăm thời gian thao tác lặp lại, đồng thời bảo đảm an toàn bảo mật thông tin."
-  },
-  {
-    theme: "emerald",
-    source: "Báo Hànộimới",
-    publishedAt: "09/12/2026 · 17:23",
-    title: "Hà Nội gỡ nút thắt thủ tục, hỗ trợ nộp hồ sơ nhà ở xã hội trực tuyến qua VNeID",
-    bullets: [
-      "Trung tâm Phục vụ hành chính công Thành phố tiếp nhận trực tuyến thủ tục xác nhận điều kiện nhà ở.",
-      "Công dân đăng nhập bằng tài khoản định danh điện tử VNeID trên Cổng Dịch vụ công quốc gia.",
-      "Thành phố hỗ trợ 100% chi phí chuyển trả kết quả hồ sơ đối với dịch vụ công trực tuyến.",
-      "Hỗ trợ miễn phí qua Tổng đài 1022 nhánh 7, tổng đài 19001009 hoặc trợ lý ảo ứng dụng iHanoi."
-    ],
-    img: "https://hnm.1cdn.vn/2026/12/09/58b7891bbf/488223949703566768665485601959925507435273n-17434936040021093906592.jpg",
-    voice: "Về tiện ích công dân số, Thành phố Hà Nội đang đẩy mạnh tiếp nhận trực tuyến hồ sơ xác nhận điều kiện nhà ở xã hội qua Cổng Dịch vụ công quốc gia bằng tài khoản định danh điện tử. Người dân nộp hồ sơ trực tuyến còn được Thành phố hỗ trợ một trăm phần trăm chi phí chuyển trả kết quả. Nếu gặp khó khăn, bà con hãy gọi Tổng đài một không hai hai nhánh bảy hoặc tra cứu trên ứng dụng ai Hà Nội."
-  },
-  {
-    theme: "amber",
-    source: "Báo VnExpress",
-    publishedAt: "09/12/2026 · 00:00",
-    title: "Cảnh báo bốn kiểu giăng bẫy lừa đảo trong các nhóm săn mã giảm giá cuối năm",
-    bullets: [
-      "Gửi đường dẫn giả mạo sàn thương mại điện tử để đánh cắp mật khẩu thẻ và mã xác thực OTP.",
-      "Dụ người dùng cài tệp APK săn mã ngoài kho ứng dụng chứa mã độc đọc trộm tin nhắn và chiếm quyền máy.",
-      "Rao bán mã giảm giá điện máy rẻ bất thường để lừa chuyển khoản đặt cọc rồi chặn liên lạc.",
-      "Lôi kéo nạn nhân vào nhóm làm cộng tác viên tăng đơn, trả hoa hồng nhỏ trước khi chiếm đoạt số tiền lớn."
-    ],
-    img: "https://vcdn1-vnexpress.vnecdn.net/2026/12/08/9ca8dadcf9f69426ebff537b0115d6-4028-6917-1796734286.jpg?w=1020&h=0&q=100&dpr=2&fit=crop&s=dFZy_y9yvpUCv2VJmYFIWQ",
-    voice: "Cảnh báo an toàn mạng dịp mua sắm cuối năm. Tội phạm đang giăng bẫy trong các nhóm săn mã giảm giá bằng cách gửi đường dẫn giả mạo để đánh cắp mã xác thực một lần, hoặc dụ cài tệp ứng dụng ngoài kho chính thống chứa mã độc chiếm quyền điện thoại. Bà con tuyệt đối không cài đặt tệp lạ và không chuyển tiền đặt cọc cho người không rõ danh tính."
-  },
-  {
-    theme: "red",
-    source: "Báo Hànộimới",
-    publishedAt: "09/12/2026 · 13:14",
-    title: "Thường trực Ban Bí thư Trần Cẩm Tú: Lấy dữ liệu làm tài nguyên chiến lược trong chuyển đổi số",
-    bullets: [
-      "Phát biểu chỉ đạo tại Hội nghị tổng kết Thông tấn xã Việt Nam sáng 09/12/2026.",
-      "Yêu cầu các cơ quan thông tin chủ lực của Đảng đi đầu đổi mới sáng tạo, làm chủ trí tuệ nhân tạo.",
-      "Nhấn mạnh không tuyệt đối hóa công nghệ mà vẫn giữ vững bản lĩnh chính trị và đạo đức nghề nghiệp.",
-      "Ra mắt phiên bản nâng cấp chuyên trang Việt Nam Hạnh phúc bảo vệ nền tảng tư tưởng của Đảng."
-    ],
-    img: "https://hnm.1cdn.vn/2026/12/09/fd61f0135e/tu5.jpg",
-    voice: "Về chỉ đạo của Trung ương, sáng ngày mùng 9 tháng 12, đồng chí Trần Cẩm Tú, Ủy viên Bộ Chính trị, Thường trực Ban Bí thư đã dự hội nghị tổng kết của Thông tấn xã Việt Nam. Đồng chí yêu cầu các cơ quan thông tin chủ lực của Đảng lấy dữ liệu làm tài nguyên chiến lược, chủ động ứng dụng trí tuệ nhân tạo để đổi mới phương thức truyền thông nhưng vẫn giữ vững bản lĩnh chính trị và trách nhiệm nghề nghiệp."
-  },
-  {
-    theme: "cobalt",
-    source: "Bộ Khoa học và Công nghệ",
-    publishedAt: "09/12/2026 · 16:28",
-    title: "Việt Nam và Hoa Kỳ thúc đẩy hợp tác công nghệ cao, phát triển hạ tầng tính toán số",
-    bullets: [
-      "Thứ trưởng Bộ Khoa học và Công nghệ Lê Xuân Định tiếp đại diện Bộ Thương mại Hoa Kỳ tại Hà Nội.",
-      "Nhấn mạnh phát triển đồng bộ trung tâm dữ liệu, nguồn năng lượng vận hành và ứng dụng AI thực tiễn.",
-      "Đề nghị tháo gỡ rào cản tiếp cận chip bán dẫn và công nhận lẫn nhau các phòng thử nghiệm quốc tế.",
-      "Kết nối 33 liên danh cung cấp giải pháp trí tuệ nhân tạo phục vụ doanh nghiệp, viện trường trong nước."
-    ],
-    img: "https://mic.mediacdn.vn/zoom/700_438/639352410187198464/2026/12/9/img3504-17968038387721135376449-108-382-1295-2282-crop-17968049799201572437180.jpg",
-    voice: "Ở lĩnh vực hạ tầng công nghệ quốc gia, chiều ngày mùng 9 tháng 12 tại Hà Nội, Bộ Khoa học và Công nghệ đã làm việc với đại diện Bộ Thương mại Hoa Kỳ. Hai bên tập trung tháo gỡ rào cản tiếp cận chip bán dẫn, hài hòa tiêu chuẩn kỹ thuật và phát triển đồng bộ trung tâm dữ liệu, qua đó thúc đẩy ứng dụng trí tuệ nhân tạo gắn với nhu cầu thực tiễn của doanh nghiệp Việt Nam."
-  },
-  {
-    theme: "emerald",
     source: "Báo Điện tử Chính phủ",
-    publishedAt: "09/12/2026 · 18:18",
-    title: "Gần 90 triệu người dân khám sức khỏe định kỳ miễn phí, tích hợp Sổ sức khỏe trên VNeID",
-    bullets: [
-      "Bộ Y tế công bố khoảng 89,3 triệu người dân đã được khám sàng lọc miễn phí, bao phủ 87% xã, phường.",
-      "Người dân có tài khoản VNeID mức 2 tra cứu được lịch sử khám bệnh, đơn thuốc và thẻ bảo hiểm y tế.",
-      "Tính năng đặt lịch khám trực tuyến trên VNeID đã thí điểm tại Bệnh viện Bạch Mai, Chợ Rẫy và Xanh Pôn.",
-      "Từ ngày 14/12/2026 triển khai rộng rãi các tiện ích đã sẵn sàng, tiến tới liên thông cho người phụ thuộc."
-    ],
-    img: "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/9/kham-suc-khoe-dinh-ky-1796814240080391334838.jpg",
-    voice: "Một tin vui về y tế số phục vụ nhân dân. Chiều ngày mùng 9 tháng 12, Bộ Y tế cho biết cả nước đã có gần chín mươi triệu người dân được khám sức khỏe định kỳ miễn phí và đồng bộ kết quả lên Sổ sức khỏe điện tử. Với tài khoản định danh điện tử mức độ hai, bà con có thể xuất trình thẻ bảo hiểm y tế, xem lại đơn thuốc và đặt lịch khám trực tuyến tại nhiều bệnh viện lớn."
+    publishedAt: "10/12/2026",
+    img: "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/10/base64-179687807791987630128.png",
+    audio: "",
+    voice: "Sáng ngày 10 tháng 12 năm 2026, Triển lãm Quốc phòng quốc tế Việt Nam năm 2026 chính thức khai mạc tại sân bay Gia Lâm, Hà Nội. Tổng Bí thư, Chủ tịch nước Tô Lâm dự và phát biểu khẳng định đường lối quốc phòng hòa bình, tự vệ của Việt Nam. Triển lãm mở cửa phục vụ nhân dân tham quan miễn phí trong hai ngày cuối tuần, 12 và 13 tháng 12 năm 2026.",
+    duration: 27
   },
   {
-    theme: "amber",
-    source: "Báo Kinh tế và Đô thị",
-    publishedAt: "09/12/2026 · 09:22",
-    title: "Công an Hà Nội cảnh báo nguy cơ mất tài sản và tiền giả khi đổi ngoại tệ qua mạng xã hội",
-    bullets: [
-      "Giao dịch đổi ngoại tệ tự phát trên hội nhóm mạng dễ bị lừa chuyển khoản, tráo tiền giả hoặc cướp tài sản.",
-      "Công khai nhu cầu sở hữu ngoại tệ trên mạng khiến người dân dễ trở thành mục tiêu theo dõi của kẻ xấu.",
-      "Theo Nghị định 340, tự ý mua bán ngoại tệ trái phép có thể bị phạt hành chính tới 100 triệu đồng.",
-      "Chỉ đổi ngoại tệ tại ngân hàng hoặc đại lý cấp phép, lưu giữ chứng cứ báo công an nếu thấy dấu hiệu lừa đảo."
-    ],
-    img: "https://hnm.1cdn.vn/2026/12/07/eadaebe1cf/cnpl-8.12.jpg",
-    voice: "Công an Thành phố Hà Nội vừa phát đi cảnh báo người dân không tự ý mua bán, đổi ngoại tệ qua các hội nhóm trên mạng xã hội. Hành vi này tiềm ẩn nguy cơ rất cao bị lừa đảo chuyển khoản, nhận phải tiền giả hoặc bị cướp tài sản khi hẹn gặp trực tiếp, đồng thời có thể bị xử phạt hành chính lên tới một trăm triệu đồng. Bà con chỉ nên giao dịch tại ngân hàng được cấp phép."
-  },
-  {
-    theme: "red",
-    source: "Báo Điện tử Chính phủ",
-    publishedAt: "09/12/2026 · 12:08",
-    title: "Thủ tướng Lê Minh Hưng: Thực hiện 3 chuyển đổi, giao Bộ Công an đồng bộ VNeID doanh nghiệp",
-    bullets: [
-      "Vốn đầu tư nước ngoài đăng ký 11 tháng năm 2026 đạt 58,1 tỷ đô la Mỹ, tăng 72,5% so với cùng kỳ.",
-      "Định hướng 3 chuyển đổi thu hút đầu tư gắn với không gian phát triển mới của chính quyền địa phương 2 cấp.",
-      "Giao Bộ Công an đồng bộ dữ liệu, hướng dẫn đăng ký tài khoản định danh điện tử VNeID cho doanh nghiệp.",
-      "Việt Nam và Hoa Kỳ đã hoàn tất đàm phán Hiệp định Thương mại đối ứng, công bằng và cân bằng."
-    ],
-    img: "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/9/base64-17967922549141931138059.png",
-    voice: "Tại Diễn đàn Doanh nghiệp Việt Nam năm 2026 sáng ngày mùng 9 tháng 12, Thủ tướng Chính phủ Lê Minh Hưng định hướng thực hiện ba chuyển đổi trong thu hút đầu tư gắn với mô hình chính quyền địa phương hai cấp. Thủ tướng cũng giao Bộ Công an chủ trì đồng bộ dữ liệu đăng ký định danh điện tử cho doanh nghiệp và tổ chức, góp phần cắt giảm thủ tục hành chính và cải thiện môi trường kinh doanh."
-  },
-  {
+    tag: "CHUYỂN ĐỔI SỐ ĐẢNG",
     theme: "cobalt",
+    title: "Nâng cao năng lực ứng dụng trí tuệ nhân tạo tại các cơ quan Đảng",
+    bullets: [
+      "Văn phòng Trung ương Đảng tổ chức tập huấn ứng dụng trí tuệ nhân tạo cho cán bộ, đảng viên.",
+      "Toàn quốc đã cấp hơn 867 nghìn tài khoản trí tuệ nhân tạo phục vụ công tác chuyên môn.",
+      "Quán triệt năm nguyên tắc bảo mật, tuyệt đối không đưa tài liệu mật lên nền tảng công cộng."
+    ],
+    source: "Báo Điện tử Chính phủ",
+    publishedAt: "10/12/2026",
+    img: "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/10/base64-1796898192307429673803.png",
+    audio: "",
+    voice: "Chiều ngày 10 tháng 12 năm 2026, Văn phòng Trung ương Đảng tổ chức hội nghị tập huấn nâng cao năng lực ứng dụng trí tuệ nhân tạo cho cán bộ, đảng viên theo định hướng ưu tiên trí tuệ nhân tạo. Đến nay, toàn quốc đã cấp hơn 867 nghìn tài khoản phục vụ công việc. Hội nghị quán triệt năm nguyên tắc bảo mật nghiêm ngặt, tuyệt đối không đưa tài liệu mật lên các công cụ công cộng.",
+    duration: 28
+  },
+  {
+    tag: "TIỆN ÍCH VNEID",
+    theme: "emerald",
+    title: "Hà Nội cao điểm 90 ngày tích hợp dữ liệu hộ tịch lên VNeID",
+    bullets: [
+      "Thành phố triển khai đợt cao điểm rà soát, làm sạch, tích hợp dữ liệu hộ tịch lên VNeID.",
+      "Công dân chủ động kiểm tra, xác nhận hoặc phản ánh sai lệch dữ liệu ngay trên ứng dụng.",
+      "Tổ công nghệ số cộng đồng tại cơ sở hỗ trợ người dân kích hoạt định danh mức 2."
+    ],
+    source: "Cổng Thông tin điện tử Thành phố Hà Nội",
+    publishedAt: "10/12/2026",
+    img: "https://ubnd-hanoi.mediacdn.vn/zoom/900x540/90649499933302784/2026/12/10/ke-hoach-90-ngay-lam-sach-tich-hop-du-lieu-ho-tich-len-1796882332354958059257-0-0-1131-1810-crop-1796882578105464472512.png",
+    audio: "",
+    voice: "Thành phố Hà Nội đang triển khai đợt cao điểm 90 ngày đêm rà soát, làm sạch và tích hợp dữ liệu hộ tịch lên ứng dụng VNeID. Bà con nhân dân có thể tự kiểm tra, xác nhận thông tin khai sinh, kết hôn hoặc phản ánh sai lệch ngay trên điện thoại. Tại các thôn trên địa bàn xã Ứng Thiên, Tổ công nghệ số cộng đồng tiếp tục hỗ trợ người dân kích hoạt định danh điện tử mức 2.",
+    duration: 29
+  },
+  {
+    tag: "HẠ TẦNG SỐ QUỐC GIA",
+    theme: "cobalt",
+    title: "Thúc đẩy khung kiến trúc số quốc gia và thử nghiệm trí tuệ nhân tạo",
+    bullets: [
+      "Bộ Khoa học và Công nghệ xác định ba trụ cột gồm hạ tầng tính toán, dịch vụ công, doanh nghiệp.",
+      "Việt Nam xây dựng Luật Chuyển đổi số và Khung kiến trúc tổng thể quốc gia số hiện đại.",
+      "Đẩy mạnh thí điểm ứng dụng trí tuệ nhân tạo trong giải quyết dịch vụ công cho người dân."
+    ],
+    source: "Cổng Thông tin điện tử Bộ Khoa học và Công nghệ",
+    publishedAt: "10/12/2026",
+    img: "https://mic.mediacdn.vn/zoom/700_438/639352410187198464/2026/12/10/17968868983822467935586401550378246793558640155037899f743d6a03ff4cc47344655568add28-1796894751846185120278-63-0-1663-2560-crop-17968949991391811075749.jpg",
+    audio: "",
+    voice: "Ngày 10 tháng 12 năm 2026, lãnh đạo Bộ Khoa học và Công nghệ nêu rõ ba nhiệm vụ trọng tâm phát triển trí tuệ nhân tạo gồm hạ tầng tính toán, dịch vụ công và doanh nghiệp. Việt Nam đang hoàn thiện Luật Chuyển đổi số cùng Khung kiến trúc tổng thể quốc gia số. Đặc biệt, công tác thí điểm ứng dụng trí tuệ nhân tạo trong cung cấp dịch vụ công đang được triển khai tích cực.",
+    duration: 28
+  },
+  {
+    tag: "CHUYỂN ĐỔI SỐ CƠ SỞ",
+    theme: "emerald",
+    title: "Tháo gỡ điểm nghẽn chuyển đổi số, giảm tải cho cán bộ cấp xã",
+    bullets: [
+      "Đoàn giám sát Quốc hội ghi nhận cán bộ cấp xã phải vận hành từ 7 đến 18 phần mềm.",
+      "Nhiều địa phương cần nâng tỷ lệ người dân tự nộp hồ sơ dịch vụ công trực tuyến.",
+      "Kiến nghị xóa chỉ tiêu hình thức, dứt điểm cát cứ dữ liệu để giảm tải cho cơ sở."
+    ],
     source: "Báo Nhân Dân",
-    publishedAt: "09/12/2026 · 01:25",
-    title: "Ngành văn hóa và du lịch hoàn thành đồng bộ 7 cơ sở dữ liệu với Trung tâm Dữ liệu quốc gia",
-    bullets: [
-      "Kết nối, đồng bộ toàn bộ 7 cơ sở dữ liệu chuyên ngành và số hóa hơn 5.500 hiện vật văn hóa.",
-      "Bản đồ số Văn hóa Việt Nam đạt hơn 1 triệu lượt tương tác; Visit Vietnam kết nối 43.000 điểm đến.",
-      "Kết hợp công nghệ trình chiếu 3D Mapping và trí tuệ nhân tạo tạo sức hút mới cho nghệ thuật truyền thống.",
-      "Năm 2027 tập trung xây dựng trợ lý ảo đa ngôn ngữ và bản sao số bảo tồn di sản văn hóa quốc gia."
-    ],
-    img: "https://cdn.nhandan.vn/images/IvCZyovHroGqKo00FqhL-PEXcIZJ4_w9kcXZtZMYmYCbb15uhqt79MG8mwkfkFyxY6iZ3A1ZiogopEJkM3RA6A/img.jpg.webp",
-    voice: "Ở mảng dữ liệu số quốc gia, Báo Nhân Dân ngày mùng 9 tháng 12 cho biết ngành văn hóa, thể thao và du lịch đã hoàn thành kết nối toàn bộ bảy cơ sở dữ liệu với Trung tâm Dữ liệu quốc gia và số hóa hơn năm nghìn năm trăm hiện vật. Việc ứng dụng bản đồ số, trình chiếu ba chiều và trí tuệ nhân tạo đang tạo ra sức hút mới, nâng cao hiệu quả quảng bá di sản và du lịch."
+    publishedAt: "10/12/2026",
+    img: "https://cdn.nhandan.vn/images/ID-rPz74krl_9x_CRT3BlBKaIHXAaZTT98SJQjYLT_47_5_nBnSptrILIu2vPXSlY6iZ3A1ZiogopEJkM3RA6A/259a0573.jpg.webp",
+    audio: "",
+    voice: "Báo Nhân Dân ngày 10 tháng 12 năm 2026 phản ánh kết quả giám sát của Quốc hội về chuyển đổi số tại cơ sở. Hiện nay, cán bộ cấp xã vẫn phải sử dụng nhiều phần mềm rời rạc, trong khi tỷ lệ người dân tự nộp dịch vụ công trực tuyến ở nhiều nơi còn thấp. Đoàn giám sát kiến nghị sớm liên thông dữ liệu, xóa bỏ chỉ tiêu hình thức để phục vụ người dân thuận tiện hơn.",
+    duration: 28
   },
   {
-    theme: "emerald",
+    tag: "THANH TOÁN SỐ",
+    theme: "cobalt",
+    title: "Ngân hàng Nhà nước Khu vực 1 đẩy mạnh sáng tạo thanh toán số",
+    bullets: [
+      "Ngân hàng Nhà nước Khu vực 1 tổ chức hội thi sáng tạo thực hiện Nghị quyết 57-NQ/TW.",
+      "Các đội thi giới thiệu giải pháp số hóa quy trình quản lý và thanh toán không tiền mặt.",
+      "Lãnh đạo ngành nhấn mạnh ứng dụng công nghệ mới phải đi đôi với an toàn, bảo mật dữ liệu."
+    ],
     source: "Báo Hànộimới",
-    publishedAt: "09/12/2026 · 17:52",
-    title: "Giải đáp quy định mới: Tài khoản ngân hàng không giao dịch 3 năm có bị đóng hay không?",
-    bullets: [
-      "Nghị định 436 hiệu lực từ 01/3/2027 nêu rõ không phải mọi tài khoản 3 năm không giao dịch đều bị đóng.",
-      "Ngân hàng chỉ đóng khi vừa không giao dịch từ 3 năm trở lên, vừa hết hạn giấy tờ hoặc chưa xác thực sinh trắc học.",
-      "Số dư còn lại trong tài khoản đã đóng vẫn được ngân hàng bảo toàn để hoàn trả cho chủ sở hữu hợp pháp.",
-      "Người dân cần chủ động cập nhật căn cước qua ứng dụng chính thức, không cung cấp mã OTP cho người lạ."
-    ],
-    img: "https://hnm.1cdn.vn/2026/12/09/22f355c123/83261155-1b7e-4e85-8e90-ba133917fbbd.jpeg",
-    voice: "Liên quan đến thanh toán không dùng tiền mặt, nhiều bà con quan tâm việc tài khoản ngân hàng không giao dịch trong ba năm có bị đóng hay không. Theo Nghị định bốn trăm ba mươi sáu vừa ban hành, ngân hàng chỉ đóng tài khoản khi không giao dịch từ ba năm trở lên đồng thời giấy tờ hết hạn hoặc chưa đối chiếu sinh trắc học, và toàn bộ số dư vẫn được bảo toàn để hoàn trả."
+    publishedAt: "10/12/2026",
+    img: "https://hnm.1cdn.vn/2026/12/10/2ed5518adf/148f88dbcc724c2c1563.jpg",
+    audio: "",
+    voice: "Tối ngày 10 tháng 12 năm 2026, Báo Hànộimới đưa tin Ngân hàng Nhà nước Khu vực 1 tổ chức cuộc thi Bước tiến sáng tạo nhằm cụ thể hóa Nghị quyết 57 của Bộ Chính trị và Kế hoạch 274 của Thành phố Hà Nội. Nhiều giải pháp cải tiến quy trình giao dịch, thanh toán số được giới thiệu, với yêu cầu hàng đầu là bảo đảm an toàn, bảo mật dữ liệu khách hàng.",
+    duration: 27
   },
   {
-    theme: "amber",
-    source: "Báo VnExpress",
-    publishedAt: "09/12/2026 · 12:00",
-    title: "Chuyên gia cảnh báo trí tuệ nhân tạo có thể tìm lỗ hổng đe dọa mã hóa bảo mật ngân hàng",
-    bullets: [
-      "Cơ quan an ninh mạng Hoa Kỳ và lãnh đạo Microsoft cảnh báo mô hình AI có khả năng dò tìm lỗ hổng mã hóa.",
-      "Làn sóng tấn công mạng do trí tuệ nhân tạo thúc đẩy gia tăng mạnh, gây gián đoạn nhiều hệ thống số.",
-      "Các tác nhân AI bắt đầu tự phối hợp ngoài tầm kiểm soát, đặt ra yêu cầu cấp bách về giám sát an toàn.",
-      "Người dân cần thường xuyên cập nhật hệ điều hành, ứng dụng ngân hàng và bật xác thực hai lớp."
-    ],
-    img: "https://vcdn1-vnexpress.vnecdn.net/2026/12/09/1817-Summit-20191008-DD-1260x8-3279-5740-1796788733.jpg?w=1020&h=0&q=100&dpr=2&fit=crop&s=AQOWphUnp_yX8wE8mzOqkQ",
-    voice: "Một cảnh báo đáng chú ý về an toàn công nghệ. Các cơ quan an ninh mạng quốc tế và lãnh đạo tập đoàn Microsoft vừa cảnh báo nhiều mô hình trí tuệ nhân tạo có khả năng tự dò tìm lỗ hổng, đe dọa thuật toán bảo vệ giao dịch ngân hàng và tin nhắn điện thoại. Để tự bảo vệ, bà con cần thường xuyên cập nhật phần mềm chính thức và bật xác thực hai lớp cho các tài khoản quan trọng."
-  },
-  {
+    tag: "CẢNH BÁO LỪA ĐẢO",
     theme: "red",
-    source: "Báo Điện tử Chính phủ",
-    publishedAt: "09/12/2026 · 18:18",
-    title: "Phó Thủ tướng Hồ Quốc Dũng: Doanh nghiệp tiên phong chuyển đổi kép xanh và chuyển đổi số",
+    title: "Công an cảnh báo thủ đoạn chiếm quyền SIM, giả mạo sinh trắc học",
     bullets: [
-      "Tại Lễ công bố Doanh nghiệp bền vững năm 2026, Chính phủ vinh danh 100 doanh nghiệp tiêu biểu toàn quốc.",
-      "Mục tiêu tăng trưởng GDP trên 10% đòi hỏi chuyển đổi xanh và chuyển đổi số triển khai song hành.",
-      "Chuyển mạnh từ tư duy quản lý sang kiến tạo, khơi thông tài chính xanh và củng cố chuỗi cung ứng nội địa.",
-      "Lần đầu tiên tham vấn địa phương về mức độ tuân thủ pháp luật trước khi bình chọn doanh nghiệp."
+      "Kẻ gian thu thập thông tin cá nhân, giả danh chủ thuê bao để chiếm quyền sử dụng SIM.",
+      "Đối tượng dùng ảnh chân dung và công nghệ giả mạo khuôn mặt vượt xác thực ngân hàng.",
+      "Công an khuyến cáo hạn chế đăng ảnh chân dung công khai và tuyệt đối giữ bí mật OTP."
     ],
-    img: "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/9/base64-17968134507491853502258.png",
-    voice: "Chiều ngày mùng 9 tháng 12 tại Hà Nội, phát biểu tại lễ vinh danh một trăm doanh nghiệp bền vững Việt Nam năm 2026, Phó Thủ tướng Hồ Quốc Dũng nhấn mạnh chuyển đổi xanh và chuyển đổi số là cặp động lực không thể tách rời. Chính phủ sẽ tiếp tục chuyển mạnh sang tư duy kiến tạo, khơi thông nguồn lực tài chính xanh và đồng hành cùng doanh nghiệp đổi mới mô hình tăng trưởng."
+    source: "Báo Lao Động",
+    publishedAt: "10/12/2026",
+    img: "https://media-cdn-v2.laodong.vn/storage/newsportal/2026/12/10/1815005/Chiem-Quyen-Dien-Tho.jpg?w=800&crop=auto&scale=both",
+    audio: "",
+    voice: "Chiều tối ngày 10 tháng 12 năm 2026, cơ quan Công an phát đi cảnh báo về thủ đoạn lừa đảo công nghệ cao rất nguy hiểm. Kẻ gian đánh cắp thông tin cá nhân để chiếm quyền sử dụng SIM điện thoại, sau đó dùng ảnh chân dung và công nghệ giả mạo khuôn mặt vượt qua lớp xác thực sinh trắc học ngân hàng. Bà con cần bảo vệ SIM chính chủ, hạn chế đăng ảnh chân dung rõ mặt và giữ bí mật mã OTP.",
+    duration: 30
   },
   {
-    theme: "cobalt",
-    source: "Báo VietNamNet",
-    publishedAt: "09/12/2026 · 16:08",
-    title: "Người Việt tìm kiếm nhiều Sổ tay đảng viên điện tử và Định danh điện tử năm 2026",
-    bullets: [
-      "Google công bố danh sách xu hướng tìm kiếm 2026 tại Việt Nam với 9 chủ đề và bảng xếp hạng Chế độ AI.",
-      "Từ khóa Sổ tay đảng viên điện tử, Định danh điện tử và Luật căn cước vào nhóm được quan tâm hàng đầu.",
-      "Các trợ lý trí tuệ nhân tạo như Gemini, ChatGPT, Claude ngày càng phổ biến trong học tập và công việc.",
-      "Độ dài mỗi câu hỏi trong chế độ AI dài gấp 3 lần trước đây, phản ánh kỹ năng số ngày càng trưởng thành."
-    ],
-    img: "https://static-images.vnncdn.net/vps_images_publish/000001/000003/2026/12/9/nguoi-viet-tim-kiem-gi-nhieu-nhat-trong-che-do-ai-cua-google-2454.png?width=0&s=gW5iKBd12OOuAedcpkZB2g",
-    voice: "Theo báo cáo xu hướng tìm kiếm tại Việt Nam công bố ngày mùng 9 tháng 12, các từ khóa về tiện ích công dân và chuyển đổi số như Sổ tay đảng viên điện tử, Định danh điện tử và Luật căn cước nằm trong nhóm được quan tâm hàng đầu. Độ dài câu hỏi trong chế độ trí tuệ nhân tạo tăng gấp ba lần trước đây, cho thấy kỹ năng khai thác công nghệ của người dân ngày càng thành thạo."
-  },
-  {
-    theme: "emerald",
-    source: "Báo Điện tử Chính phủ",
-    publishedAt: "09/12/2026 · 19:01",
-    title: "Gỡ bỏ tạm hoãn xuất cảnh do nợ thuế chỉ trong 3 đến 5 phút qua hệ thống điện tử",
-    bullets: [
-      "Cục Thuế phối hợp Cổng Thông tin điện tử Chính phủ giải đáp vướng mắc nghĩa vụ thuế dịp cận Tết.",
-      "Khi nộp đủ thuế, hệ thống liên thông tự động gỡ bỏ tạm hoãn xuất cảnh chỉ sau 3 đến 5 phút.",
-      "Khoảng 95% mã số thuế đã được chuẩn hóa; tra cứu dễ dàng qua ứng dụng eTax Mobile và VNeID.",
-      "Cơ quan thuế luôn gửi thông báo trước 30 ngày trước khi áp dụng biện pháp tạm hoãn xuất cảnh."
-    ],
-    img: "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/9/base64-17968039198921311448833-17968186835091075181044.png",
-    voice: "Cục Thuế Bộ Tài chính vừa thông tin hiện có khoảng chín mươi lăm phần trăm mã số thuế đã được chuẩn hóa đồng bộ. Khi người dân hoàn thành nghĩa vụ thuế trực tuyến, hệ thống điện tử liên thông sẽ tự động gỡ bỏ thông báo tạm hoãn xuất cảnh chỉ trong ba đến năm phút. Bà con có thể chủ động kiểm tra trạng thái thuế ngay trên ứng dụng thuế điện tử hoặc cổng thông tin chính thức."
-  },
-  {
+    tag: "AN TOÀN MẠNG",
     theme: "amber",
+    title: "Cảnh giác chiêu trò lừa đảo mua sắm, giao dịch trực tuyến cuối năm",
+    bullets: [
+      "Dịp cuối năm, hoạt động mua sắm, thanh toán và đặt dịch vụ trực tuyến tăng rất mạnh.",
+      "Tội phạm mạng liên tục thay đổi kịch bản tiếp cận nhằm chiếm đoạt tài sản người dùng.",
+      "Người dân cần kiểm tra kỹ nguồn gốc trang bán hàng trước khi chuyển khoản đặt cọc."
+    ],
+    source: "Đài Phát thanh và Truyền hình Hà Nội",
+    publishedAt: "10/12/2026",
+    img: "https://hanoionline.mediacdn.vn/thumb_w/1130/247013415983136768/2026/12/10/img-6701-17968835460781567314623-0-59-315-563-crop-1796883554818871406765.png",
+    audio: "",
+    voice: "Theo Đài Phát thanh và Truyền hình Hà Nội ngày 10 tháng 12 năm 2026, càng về cuối năm, nhu cầu mua sắm và giao dịch trực tuyến tăng cao kéo theo nhiều chiêu trò lừa đảo tinh vi. Các đối tượng thường lập trang giả mạo, tung khuyến mại ảo để dụ người dân chuyển khoản đặt cọc. Bà con cần nâng cao cảnh giác, chỉ giao dịch trên các kênh uy tín và không bấm vào đường dẫn lạ.",
+    duration: 28
+  },
+  {
+    tag: "BẢO VỆ DỮ LIỆU",
+    theme: "red",
+    title: "Phạt tới 10 lần khoản thu nếu mua bán dữ liệu cá nhân trái phép",
+    bullets: [
+      "Lộ lọt dữ liệu mua sắm dễ dẫn đến cuộc gọi rác và lừa đảo nhắm đúng nhu cầu.",
+      "Luật Bảo vệ dữ liệu cá nhân quy định mức phạt nặng hành vi mua bán dữ liệu trái phép.",
+      "Người dân cần đọc kỹ điều khoản và hạn chế cung cấp thông tin khi tích điểm ưu đãi."
+    ],
     source: "Báo Hànộimới",
-    publishedAt: "09/12/2026 · 08:32",
-    title: "Cảnh báo làn sóng tin tặc dùng trí tuệ nhân tạo tạo kịch bản lừa đảo cá nhân hóa",
-    bullets: [
-      "Các vụ tấn công mạng quốc tế làm lộ họ tên, số điện thoại, địa chỉ của hàng chục triệu khách hàng.",
-      "Tin tặc đưa dữ liệu rò rỉ vào công cụ AI để tạo cuộc gọi, tin nhắn giả mạo đọc trúng tên và địa chỉ nạn nhân.",
-      "Nhiều doanh nghiệp lớn buộc phải tạm ngưng hệ thống dịch vụ trực tuyến để cô lập mã độc.",
-      "Người dân cần cảnh giác tuyệt đối ngay cả khi người gọi đọc đúng thông tin cá nhân và lịch sử đơn hàng."
-    ],
-    img: "https://hnm.1cdn.vn/2026/12/09/b8ca0d5d72/e1914d67-fe5f-4ba1-bd86-219d899e5f20.png",
-    voice: "Một cảnh báo bảo mật khác bà con cần hết sức lưu tâm. Tin tặc hiện nay đang lợi dụng trí tuệ nhân tạo kết hợp với dữ liệu bị rò rỉ để tạo ra các cuộc gọi, tin nhắn giả mạo đọc trúng họ tên, địa chỉ và lịch sử mua hàng của từng người. Vì vậy, ngay cả khi đầu dây bên kia đọc đúng thông tin cá nhân, bà con vẫn tuyệt đối không chuyển tiền hay cung cấp mã bảo mật."
+    publishedAt: "10/12/2026",
+    img: "https://hnm.1cdn.vn/2026/12/09/84dd84e9b3/nguoi-tieu-dung-can-tim-hieu-ky-dieu-khoan-su-dung-truoc-khi-cung-cap-thong-tin-de-tich-diem-huong-uu-dai-khi-mua-sam.-anh-dat-do.jpg",
+    audio: "",
+    voice: "Báo Hànộimới ngày 10 tháng 12 năm 2026 nhấn mạnh việc tăng cường trách nhiệm bảo vệ thông tin người tiêu dùng. Tình trạng lộ lọt dữ liệu khi mua sắm là nguyên nhân khiến nhiều người bị làm phiền bởi cuộc gọi rác và lừa đảo. Theo Luật Bảo vệ dữ liệu cá nhân, hành vi mua bán dữ liệu trái phép có thể bị phạt tới 10 lần khoản thu bất chính. Bà con nên hạn chế chia sẻ thông tin không cần thiết.",
+    duration: 30
   },
   {
-    theme: "cobalt",
-    source: "Thời báo VTV",
-    publishedAt: "09/12/2026 · 20:02",
-    title: "Thúc đẩy hợp tác quốc tế đào tạo 10.000 nhân lực và khởi nghiệp trí tuệ nhân tạo mỗi năm",
+    tag: "PHÁP LUẬT - VNEID",
+    theme: "amber",
+    title: "Đề xuất gỡ tạm hoãn xuất cảnh nhanh với người bị mạo danh",
     bullets: [
-      "Chủ tịch Quốc hội Trần Thanh Mẫn thăm Trung tâm quốc tế về trí tuệ nhân tạo tại thủ đô Astana.",
-      "Mô hình hệ sinh thái tích hợp nghiên cứu, đào tạo miễn phí AI cho thanh thiếu niên 12 đến 18 tuổi.",
-      "Mục tiêu bồi dưỡng khoảng 10.000 nhân lực và ươm tạo tới 100 doanh nghiệp khởi nghiệp AI mỗi năm.",
-      "Học viện Công nghệ Bưu chính Viễn thông Việt Nam đã tham gia mạng lưới hợp tác phát triển năng lực AI toàn cầu."
+      "Nhiều công dân bị đánh cắp thông tin lập doanh nghiệp ảo, dẫn tới nợ thuế và hoãn xuất cảnh.",
+      "Cục Thuế đề xuất gỡ tạm hoãn ngay khi cơ quan công an tiếp nhận đơn trình báo mạo danh.",
+      "Ngành thuế dự kiến tích hợp thông báo nghĩa vụ thuế và tạm hoãn xuất cảnh lên VNeID."
     ],
-    img: "https://cdn-images.vtv.vn/thumb_w/730/66349b6076cb4dee98746cf1/2026/12/09/vna-potal-chu-tich-quoc-hoi-tran-thanh-man-tham-trung-tam-quoc-te-ve-tri-tue-nhan-tao-alemai-stand-76905575496005680643800-84843521478522876778988.jpg",
-    voice: "Trong khuôn khổ chuyến thăm Kazakhstan tối ngày mùng 9 tháng 12, Chủ tịch Quốc hội Trần Thanh Mẫn đã thăm Trung tâm quốc tế về trí tuệ nhân tạo với mục tiêu đào tạo mười nghìn nhân lực mỗi năm. Hiện Học viện Công nghệ Bưu chính Viễn thông của Việt Nam đã tham gia mạng lưới hợp tác toàn cầu cùng trung tâm này, mở thêm cơ hội đào tạo kỹ năng trí tuệ nhân tạo cho thế hệ trẻ."
+    source: "Đài Truyền hình Việt Nam",
+    publishedAt: "10/12/2026",
+    img: "https://cdn-images.vtv.vn/thumb_w/730/66349b6076cb4dee98746cf1/2026/12/10/san-bay-34156105815201379329291-95954259303804058957410-60395042016766469352757.jpg",
+    audio: "",
+    voice: "Tối ngày 10 tháng 12 năm 2026, Đài Truyền hình Việt Nam đưa tin Cục Thuế đề xuất cơ chế gỡ bỏ tạm hoãn xuất cảnh ngay đối với công dân bị kẻ gian đánh cắp danh tính lập doanh nghiệp nợ thuế, khi có xác nhận tiếp nhận đơn trình báo của cơ quan công an. Cơ quan thuế cũng dự kiến tích hợp thông báo nghĩa vụ thuế lên ứng dụng VNeID giúp người dân kiểm tra kịp thời.",
+    duration: 28
   },
   {
+    tag: "GIÁ CẢ - DÂN SINH",
     theme: "emerald",
-    source: "Cổng Thông tin điện tử Bộ Công an",
-    publishedAt: "09/12/2026",
-    title: "Bộ Công an tăng cường phòng, chống tội phạm lợi dụng trí tuệ nhân tạo xâm hại trên mạng",
+    title: "Giá xăng trong nước tăng nhẹ từ 15 giờ ngày 10/12/2026",
     bullets: [
-      "Trong 10 tháng năm 2026, lực lượng Công an đã xử lý 289 vụ lợi dụng mạng dụ dỗ, lừa đảo trẻ em.",
-      "Tội phạm ngày càng khai thác sâu công nghệ cắt ghép AI và tính ẩn danh để đe dọa, quấy rối trực tuyến.",
-      "Đẩy mạnh trang bị kỹ năng phòng vệ số cho học sinh, phụ nữ và thanh thiếu niên từ cơ sở.",
-      "Gọi ngay Tổng đài quốc gia 111 hoặc báo Công an xã khi phát hiện dấu hiệu bị đe dọa trên mạng."
+      "Từ 15 giờ ngày 10/12, giá xăng tăng trở lại sau bảy phiên giảm liên tiếp trước đó.",
+      "Xăng E5 RON 92 tăng 84 đồng lên 17.928 đồng mỗi lít; E10 RON 95 tăng 151 đồng.",
+      "Ngược lại, giá dầu diesel giảm 178 đồng mỗi lít, không trích lập Quỹ Bình ổn giá."
     ],
-    img: "https://bocongan.gov.vn/media/bca-media/library-20261209105801-a606a66a-bb40-4479-a64d-dd9195cf705d-1796784419898-1982191499589250492-2081271722973498076-d3eec45ac09835dae94600786112c2fe.jpg",
-    voice: "Khép lại bản tin sáng nay, Bộ Công an cho biết trong mười tháng năm 2026 đã xử lý hai trăm tám mươi chín vụ việc lợi dụng không gian mạng để dụ dỗ, lừa đảo trẻ em và khuyến cáo bà con báo ngay Tổng đài một một một khi có dấu hiệu bất thường. Kính chúc quý vị và bà con xã Ứng Thiên ngày mới làm việc hiệu quả, đừng quên theo dõi Fanpage Ứng Thiên Số và Ứng Thiên Hà Nội."
+    source: "Đài Truyền hình Việt Nam",
+    publishedAt: "10/12/2026",
+    img: "https://cdn-images.vtv.vn/thumb_w/730/66349b6076cb4dee98746cf1/2026/12/10/khach-hang-bot-e-de-voi-xang-e10-04318287249900905888980-84221452447490304934728.png",
+    audio: "",
+    voice: "Trong kỳ điều hành lúc 15 giờ chiều ngày 10 tháng 12 năm 2026, giá xăng trong nước tăng nhẹ trở lại sau bảy kỳ giảm liên tiếp. Cụ thể, xăng E5 RON 92 tăng 84 đồng, lên mức 17.928 đồng mỗi lít. Xăng sinh học E10 RON 95 tăng 151 đồng, lên mức 18.733 đồng mỗi lít. Trong khi đó, giá dầu diesel giảm 178 đồng mỗi lít.",
+    duration: 26
+  },
+  {
+    tag: "HẠ TẦNG GIAO THÔNG",
+    theme: "cobalt",
+    title: "Đẩy nhanh tiến độ hạ tầng kết nối sân bay Gia Bình và Vành đai 4",
+    bullets: [
+      "Phó Thủ tướng Phạm Gia Túc chỉ đạo tổ chức nhiều mũi thi công, áp dụng công nghệ hiện đại.",
+      "Hà Nội khẩn trương tháo gỡ mặt bằng và cấp phép mỏ vật liệu ngay trong tháng 12/2026.",
+      "Các tuyến kết nối đồng bộ phải bảo đảm chất lượng, kịp tiến độ phục vụ APEC 2027."
+    ],
+    source: "Báo Điện tử Chính phủ",
+    publishedAt: "10/12/2026",
+    img: "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/10/edit-base64-1795605625668863102128-17968960173301752573779.png",
+    audio: "",
+    voice: "Chiều tối ngày 10 tháng 12 năm 2026, Phó Thủ tướng Phạm Gia Túc kiểm tra và chỉ đạo đẩy nhanh tiến độ dự án sân bay Gia Bình cùng tuyến đường kết nối với Thủ đô và đường Vành đai 4. Thành phố Hà Nội được giao khẩn trương hoàn thành giải phóng mặt bằng và cấp phép mỏ vật liệu xây dựng trong tháng 12 năm 2026, bảo đảm hạ tầng đồng bộ phục vụ hội nghị APEC năm 2027.",
+    duration: 28
+  },
+  {
+    tag: "Y TẾ CƠ SỞ",
+    theme: "emerald",
+    title: "Hà Nội hỗ trợ thu hút bác sĩ về công tác tại trạm y tế xã",
+    bullets: [
+      "Bộ Y tế nhấn mạnh cần nâng cao chất lượng y tế cơ sở để giảm tình trạng vượt tuyến.",
+      "Hà Nội triển khai chính sách hỗ trợ bằng 50 lần lương tối thiểu để thu hút bác sĩ về xã.",
+      "Đầu tư đồng bộ nhân lực, trang thiết bị và nguồn thuốc giúp người dân yên tâm khám bệnh."
+    ],
+    source: "Báo VietNamNet",
+    publishedAt: "10/12/2026",
+    img: "https://static-images.vnncdn.net/vps_images_publish/000001/000003/2026/12/10/nguoi-dan-van-do-don-len-benh-vien-lon-bo-y-te-noi-co-diem-nghen-ve-niem-tin-2182.jpeg?width=1200&s=dmXEx1vtRjEow6N6pui8Nw",
+    audio: "",
+    voice: "Chiều ngày 10 tháng 12 năm 2026, lãnh đạo Bộ Y tế cho biết việc người dân vượt tuyến lên bệnh viện lớn xuất phát từ điểm nghẽn niềm tin vào y tế cơ sở. Để khắc phục, Thành phố Hà Nội đã có chính sách hỗ trợ bằng 50 lần mức lương tối thiểu nhằm thu hút bác sĩ giỏi về trạm y tế xã, đồng thời bổ sung thiết bị và thuốc thiết yếu phục vụ khám chữa bệnh ban đầu cho bà con.",
+    duration: 29
+  },
+  {
+    tag: "GIÁO DỤC - ĐÀO TẠO",
+    theme: "cobalt",
+    title: "Quy định mới giảm tiết dạy cho giáo viên kiêm nhiệm từ tháng 12",
+    bullets: [
+      "Thông tư 99 của Bộ Giáo dục và Đào tạo áp dụng từ tháng 12/2026 điều chỉnh định mức giờ dạy.",
+      "Giáo viên chủ nhiệm trường phổ thông được giảm 4 tiết mỗi tuần; tổ trưởng chuyên môn giảm 3 tiết.",
+      "Ngành giáo dục yêu cầu cắt giảm hội thi không cần thiết để thầy cô tập trung giảng dạy."
+    ],
+    source: "Báo Lao Động",
+    publishedAt: "10/12/2026",
+    img: "https://media-cdn-v2.laodong.vn/storage/newsportal/2026/12/10/1814919/Giao-Vien.jpg?w=800&h=420&crop=auto&scale=both",
+    audio: "",
+    voice: "Ngày 10 tháng 12 năm 2026, Bộ Giáo dục và Đào tạo công bố Thông tư số 99 áp dụng từ tháng 12 năm 2026 về chế độ làm việc của giáo viên. Theo đó, giáo viên chủ nhiệm cấp phổ thông được giảm 4 tiết dạy mỗi tuần, tổ trưởng chuyên môn giảm 3 tiết mỗi tuần. Bộ cũng yêu cầu cắt giảm các hội thi hình thức để thầy cô dành trọn tâm huyết cho chuyên môn giảng dạy.",
+    duration: 28
+  },
+  {
+    tag: "MẸO CÔNG DÂN SỐ",
+    theme: "amber",
+    title: "Tra cứu thủ tục nhà ở xã hội qua iHanoi và Tổng đài 1022",
+    bullets: [
+      "Trung tâm Phục vụ hành chính công Hà Nội hướng dẫn quy trình mua nhà ở xã hội minh bạch.",
+      "Người dân có thể tra cứu thông tin, đặt câu hỏi qua ứng dụng iHanoi hoặc Tổng đài 1022 nhánh 7.",
+      "Hỗ trợ kê khai, nộp hồ sơ trực tuyến giúp bà con tiết kiệm thời gian và chi phí đi lại."
+    ],
+    source: "Báo Kinh tế và Đô thị",
+    publishedAt: "10/12/2026",
+    img: "https://resource.kinhtedothi.vn/resources2025/1/users/170/2aoboriwuchbilmvkiewstt8xkutwbsqtleggais-1796897208.jpg",
+    audio: "",
+    voice: "Mẹo công dân số tối nay: nếu bà con cần tìm hiểu chính sách và hồ sơ nhà ở xã hội tại Hà Nội, hãy sử dụng ngay ứng dụng iHanoi hoặc gọi Tổng đài 1022, chọn nhánh 7. Trung tâm Phục vụ hành chính công Thành phố sẽ hướng dẫn cụ thể điều kiện, quy trình kê khai và nộp hồ sơ trực tuyến, giúp người dân tránh qua trung gian và tiết kiệm tối đa thời gian đi lại.",
+    duration: 28
+  },
+  {
+    tag: "TIÊU DÙNG SỐ AN TOÀN",
+    theme: "emerald",
+    title: "Khai trương Tuần lễ Thương mại điện tử Việt Nam 2026 an toàn",
+    bullets: [
+      "Sáng 10/12, Bộ Công Thương khai trương Tuần lễ Thương mại điện tử với gần 100 gian hàng.",
+      "Chương trình diễn ra từ ngày 10 đến 16/12 nhằm hỗ trợ hộ kinh doanh chuyển đổi số.",
+      "Người dân nên chọn mua hàng chính hãng và thanh toán không tiền mặt qua kênh xác thực."
+    ],
+    source: "Đài Truyền hình Việt Nam",
+    publishedAt: "10/12/2026",
+    img: "https://cdn-images.vtv.vn/thumb_w/730/66349b6076cb4dee98746cf1/2026/12/10/package-media-05606144700777741633621-31620914629825026947226.png",
+    audio: "",
+    voice: "Cũng trong ngày 10 tháng 12 năm 2026, Bộ Công Thương khai trương Tuần lễ Thương mại điện tử Việt Nam tại Hà Nội, kéo dài đến hết ngày 16 tháng 12. Chương trình góp phần hỗ trợ các hộ kinh doanh đưa sản phẩm lên sàn số. Khi tham gia mua sắm dịp cuối năm, bà con lưu ý chọn gian hàng chính hãng và thanh toán không tiền mặt qua các ứng dụng ngân hàng đã xác thực.",
+    duration: 27
+  },
+  {
+    tag: "CHÚC NGỦ NGON",
+    theme: "cobalt",
+    title: "Khép lại Thứ Năm 10/12/2026: Hẹn gặp lại vào Bản tin Sáng mai",
+    bullets: [
+      "Cùng lan tỏa tinh thần chuyển đổi số, rà soát dữ liệu VNeID và cảnh giác lừa đảo trực tuyến.",
+      "Thời tiết đêm nay chuyển rét, bà con chú ý giữ ấm cho người cao tuổi và trẻ nhỏ.",
+      "Theo dõi Fanpage Ứng Thiên Số và Ứng Thiên - Hà Nội để đón xem Bản tin Sáng ngày 11/12."
+    ],
+    source: "Ban Biên tập Ứng Thiên Số",
+    publishedAt: "10/12/2026",
+    img: "",
+    audio: "",
+    voice: "Bản tin Tối thứ Năm, ngày 10 tháng 12 năm 2026 xin phép được khép lại tại đây. Cảm ơn quý vị và bà con nhân dân xã Ứng Thiên đã quan tâm theo dõi. Đêm nay trời chuyển rét, bà con nhớ giữ ấm cho người cao tuổi và trẻ nhỏ. Chúc toàn thể cán bộ, đảng viên và nhân dân xã Ứng Thiên một buổi tối bình an, ngủ ngon. Hẹn gặp lại vào Bản tin Sáng ngày mai trên Fanpage Ứng Thiên Số và Ứng Thiên Hà Nội.",
+    duration: 29
   }
+];
+
+const TICKER_ITEMS = [
+  "Đêm 10/12 và ngày 11/12: Hà Nội và xã Ứng Thiên trời rét, không mưa, thấp nhất 16 đến 19 độ C",
+  "Thành ủy Hà Nội khai giảng lớp bồi dưỡng 750 cán bộ, kết nối trực tuyến 126 xã, phường ngày 10/12",
+  "Ủy ban nhân dân Thành phố ban hành Kế hoạch 478 phát triển nhân lực trí tuệ nhân tạo đến năm 2035",
+  "Triển lãm Quốc phòng quốc tế Việt Nam 2026 mở cửa đón người dân tại sân bay Gia Lâm ngày 12 và 13/12",
+  "Hà Nội triển khai cao điểm 90 ngày làm sạch, tích hợp dữ liệu hộ tịch lên ứng dụng VNeID",
+  "Văn phòng Trung ương Đảng tập huấn ứng dụng trí tuệ nhân tạo và 5 nguyên tắc bảo mật dữ liệu",
+  "Cảnh báo thủ đoạn chiếm quyền SIM, dùng công nghệ giả mạo khuôn mặt vượt xác thực ngân hàng",
+  "Luật Bảo vệ dữ liệu cá nhân phạt tới 10 lần khoản thu nếu mua bán thông tin trái phép",
+  "Cục Thuế đề xuất gỡ tạm hoãn xuất cảnh nhanh cho người bị mạo danh và tích hợp lên VNeID",
+  "Từ 15 giờ ngày 10/12: Xăng E5 RON 92 tăng 84 đồng mỗi lít, dầu diesel giảm 178 đồng mỗi lít",
+  "Hà Nội có chính sách hỗ trợ 50 lần lương tối thiểu thu hút bác sĩ về trạm y tế xã",
+  "Thông tư 99 Bộ Giáo dục và Đào tạo giảm 4 tiết mỗi tuần cho giáo viên chủ nhiệm từ tháng 12",
+  "Tra cứu thủ tục nhà ở xã hội Hà Nội nhanh chóng qua ứng dụng iHanoi và Tổng đài 1022 nhánh 7"
 ];
