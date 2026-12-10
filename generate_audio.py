@@ -3,8 +3,7 @@ import json
 import os
 import subprocess
 import time
-import urllib.request
-import urllib.error
+import requests
 
 OUT_DIR = "audio"
 
@@ -28,16 +27,6 @@ def load_slides_from_js(js_path="slides.js"):
     raw = subprocess.check_output(["node", "-e", node_code], text=True)
     return json.loads(raw)
 
-def vbee_request(url, method="GET", payload=None):
-    headers = {
-        "Authorization": f"Bearer {VBEE_ACCESS_TOKEN}",
-        "Content-Type": "application/json",
-    }
-    data = json.dumps(payload).encode("utf-8") if payload is not None else None
-    req = urllib.request.Request(url, data=data, headers=headers, method=method)
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        return json.loads([invalid URL]().decode("utf-8"))
-
 def synthesize_with_vbee(index, slide, version):
     text = (slide.get("voice") or "").strip()
     if not text:
@@ -45,7 +34,10 @@ def synthesize_with_vbee(index, slide, version):
         bullets = ". ".join((slide.get("bullets") or []))
         text = f"{title}. {bullets}".strip()
 
-    # 1. Gửi yêu cầu chuyển văn bản sang giọng nói (POST)
+    headers = {
+        "Authorization": f"Bearer {VBEE_ACCESS_TOKEN}",
+        "Content-Type": "application/json",
+    }
     create_payload = {
         "app_id": VBEE_APP_ID,
         "response_type": "indirect",
@@ -56,17 +48,16 @@ def synthesize_with_vbee(index, slide, version):
         "bitrate": 128,
         "speed_rate": VBEE_SPEED,
     }
-    res = vbee_request(VBEE_TTS_URL, method="POST", payload=create_payload)
+    res = requests.post(VBEE_TTS_URL, headers=headers, json=create_payload, timeout=30).json()
     if res.get("status") != 1:
         raise RuntimeError(f"Vbee tạo audio thất bại (Slide {index + 1:02d}): {res}")
 
     request_id = res["result"]["request_id"]
 
-    # 2. Chờ Vbee xử lý xong và lấy audio_link (GET polling)
     audio_link = None
     for _ in range(40):
         time.sleep(1.5)
-        poll = vbee_request(f"{VBEE_TTS_URL}/{request_id}", method="GET")
+        poll = requests.get(f"{VBEE_TTS_URL}/{request_id}", headers=headers, timeout=30).json()
         result = poll.get("result") or {}
         status = result.get("status")
         if status == "SUCCESS" and result.get("audio_link"):
@@ -76,21 +67,21 @@ def synthesize_with_vbee(index, slide, version):
             raise RuntimeError(f"Vbee xử lý lỗi (Slide {index + 1:02d}): {poll}")
 
     if not audio_link:
-        raise TimeoutError(f"Vbee quá thời gian chờ ở Slide {index + 1:02d} (request_id={request_id})")
+        raise TimeoutError(f"Vbee quá thời gian chờ ở Slide {index + 1:02d}")
 
-    # 3. Tải ngay file MP3 về thư mục audio/ (link Vbee chỉ sống 3 phút)
     filename = f"s{index + 1:02d}.mp3"
     filepath = os.path.join(OUT_DIR, filename)
-    urllib.request.urlretrieve(audio_link, filepath)
+    audio_resp = requests.get(audio_link, timeout=60)
+    audio_resp.raise_for_status()
+    with open(filepath, "wb") as f:
+        f.write(audio_resp.content)
 
-    print(f"[OK - Vbee] Slide {index + 1:02d} -> {filepath} (voice={VBEE_VOICE_CODE}, {len(text.split())} từ)")
+    print(f"[OK - Vbee] Slide {index + 1:02d} -> {filepath} (voice={VBEE_VOICE_CODE})")
     return str(index), f"./{OUT_DIR}/{filename}?v={version}"
 
 def main():
     if not VBEE_APP_ID or not VBEE_ACCESS_TOKEN:
-        raise EnvironmentError(
-            "Thiếu VBEE_APP_ID hoặc VBEE_ACCESS_TOKEN trong GitHub Secrets!"
-        )
+        raise EnvironmentError("Thiếu VBEE_APP_ID hoặc VBEE_ACCESS_TOKEN trong GitHub Secrets!")
 
     slides = load_slides_from_js("slides.js")
     if not slides:
