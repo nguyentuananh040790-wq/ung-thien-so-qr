@@ -451,13 +451,48 @@
     return fetch(url, opts).finally(function () { clearTimeout(timer); });
   }
 
+  var AUDIO_CACHE_BUST = Date.now();
+
+  function getStaticAudioUrl(slideIdx) {
+    return "audio/s" + String(slideIdx + 1).padStart(2, "0") + ".mp3?v=" + AUDIO_CACHE_BUST;
+  }
+
   function fetchAudioBlob(slideIdx, retryCount) {
     retryCount = retryCount || 0;
     var target = slideList[slideIdx];
     if (!target) return Promise.reject(new Error("Missing slide"));
     if (target.audio && target.audio.trim() !== "") return Promise.resolve(target.audio.trim());
-    if (!target.voice) return Promise.reject(new Error("Missing voice text"));
     if (audioBlobCache[slideIdx]) return Promise.resolve(audioBlobCache[slideIdx]);
+    if (pendingFetch[slideIdx]) return pendingFetch[slideIdx];
+
+    // Ưu tiên 1: Thử phát trực tiếp file MP3 tĩnh do GitHub Actions tạo (audio/s01.mp3 ... s20.mp3)
+    if (retryCount === 0) {
+      var staticUrl = getStaticAudioUrl(slideIdx);
+      var pStatic = fetchWithTimeout(staticUrl, { method: "GET" }, 8000)
+        .then(function (resp) {
+          if (!resp.ok) throw new Error("No static audio");
+          return resp.blob();
+        })
+        .then(function (blob) {
+          if (!blob || blob.size < 800) throw new Error("Empty static audio");
+          var blobUrl = URL.createObjectURL(blob);
+          audioBlobCache[slideIdx] = blobUrl;
+          delete pendingFetch[slideIdx];
+          return blobUrl;
+        })
+        .catch(function () {
+          delete pendingFetch[slideIdx];
+          return fetchTtsFromRender(slideIdx, 0);
+        });
+      pendingFetch[slideIdx] = pStatic;
+      return pStatic;
+    }
+    return fetchTtsFromRender(slideIdx, retryCount);
+  }
+
+  function fetchTtsFromRender(slideIdx, retryCount) {
+    var target = slideList[slideIdx];
+    if (!target || !target.voice) return Promise.reject(new Error("Missing voice text"));
     if (pendingFetch[slideIdx]) return pendingFetch[slideIdx];
 
     var shapedText = shapeTextForVbee(target.voice);
@@ -494,7 +529,7 @@
           return new Promise(function (resolve) {
             setTimeout(resolve, 1200 * (retryCount + 1));
           }).then(function () {
-            return fetchAudioBlob(slideIdx, retryCount + 1);
+            return fetchTtsFromRender(slideIdx, retryCount + 1);
           });
         }
         throw err;
