@@ -1,338 +1,339 @@
 const SLIDES = [
   {
-    tag: "THỜI TIẾT HÀ NỘI",
+    tag: "THỜI TIẾT TỐI 16/12",
     theme: "cobalt",
-    title: "Bản tin Tối 10/12: Hà Nội chuyển rét đêm 10/12 và ngày 11/12",
+    title: "Bản tin Tối 16/12: Hà Nội chuyển rét 14–18 độ C, không khí cải thiện",
     bullets: [
-      "Đêm 10/12 và ngày 11/12, Hà Nội và xã Ứng Thiên không mưa, trời chuyển rét rõ rệt.",
-      "Nhiệt độ thấp nhất phổ biến 16 đến 19 độ C, ban ngày cao nhất khoảng 19 đến 21 độ C.",
-      "Gió Đông Bắc cấp 2 đến cấp 3, từ ngày 12/12 không khí lạnh suy yếu và ấm dần."
+      "Đêm 16/12 và ngày 17/12, Hà Nội và xã Ứng Thiên nhiều mây, có lúc có mưa, trời rét.",
+      "Nhiệt độ phổ biến 14 đến 18 độ C, gió Đông Bắc thổi mạnh hơn về đêm.",
+      "Chỉ số không khí AQI giảm từ 121 xuống 58; bà con mặc ấm và mang áo mưa."
     ],
-    source: "Báo Hànộimới và Báo Lao Động",
-    publishedAt: "10/12/2026",
-    img: "https://media-cdn-v2.laodong.vn/storage/newsportal/2026/12/10/1815065/Thoi-Tiet-01.jpg",
+    source: "Báo Lao Động",
+    publishedAt: "16/12/2026",
+    img: "https://media-cdn-v2.laodong.vn/storage/newsportal/2026/12/16/1817894/Chat-Luong-Khong-Khi.jpg",
     audio: "",
-    voice: "Kính chào quý vị và bà con nhân dân xã Ứng Thiên buổi tối thứ Năm, ngày 10 tháng 12 năm 2026. Mở đầu bản tin là dự báo thời tiết đêm nay và ngày mai, thứ Sáu ngày 11 tháng 12. Khu vực Hà Nội và phía Nam Thành phố không mưa, trời chuyển rét với gió Đông Bắc cấp 2 đến cấp 3. Nhiệt độ thấp nhất từ 16 đến 19 độ C, ban ngày từ 19 đến 21 độ C. Bà con chú ý giữ ấm khi ra đường sáng sớm.",
-    duration: 28
-  },
-  {
-    tag: "XÂY DỰNG ĐẢNG",
-    theme: "red",
-    title: "Thành ủy Hà Nội bồi dưỡng 750 cán bộ diện Ban Thường vụ quản lý",
-    bullets: [
-      "Lớp bồi dưỡng khai giảng sáng 10/12, kết nối trực tuyến tới điểm cầu 126 xã, phường.",
-      "Phó Bí thư Thường trực Thành ủy Nguyễn Trọng Đông yêu cầu gắn đào tạo với sản phẩm cụ thể.",
-      "Khóa học kéo dài ba ngày với sáu chuyên đề về xây dựng Đảng, quy hoạch và chuyển đổi số."
-    ],
-    source: "Báo Hànộimới",
-    publishedAt: "10/12/2026",
-    img: "https://hnm.1cdn.vn/2026/12/10/ce5735f5c0/tu.jpg",
-    audio: "",
-    voice: "Sáng ngày 10 tháng 12 năm 2026, Thành ủy Hà Nội khai giảng lớp bồi dưỡng, cập nhật kiến thức cho 750 cán bộ diện Ban Thường vụ Thành ủy quản lý, kết nối trực tuyến tới 126 xã, phường. Phó Bí thư Thường trực Thành ủy Nguyễn Trọng Đông nhấn mạnh yêu cầu đổi mới tư duy, gắn đào tạo với sản phẩm công việc cụ thể. Khóa học gồm sáu chuyên đề trọng tâm về xây dựng Đảng, quy hoạch và chuyển đổi số.",
-    duration: 28
-  },
-  {
-    tag: "CHỈ ĐẠO ĐIỀU HÀNH",
-    theme: "cobalt",
-    title: "Ủy ban nhân dân Thành phố ban hành loạt chỉ đạo mới ngày 10/12",
-    bullets: [
-      "Chủ tịch Thành phố quyết định thành lập Ban Chỉ đạo về tổ chức người lao động tại doanh nghiệp.",
-      "Ban hành Kế hoạch số 478 phát triển nhân lực trí tuệ nhân tạo Thủ đô đến năm 2035.",
-      "Chỉ đạo chuẩn bị tổ chức Hội Hoa Xuân 2027 và Cầu truyền hình Toàn quốc kháng chiến."
-    ],
-    source: "Cổng Thông tin điện tử Thành phố Hà Nội",
-    publishedAt: "10/12/2026",
-    img: "https://ubnd-hanoi.mediacdn.vn/zoom/900x540/90649499933302784/2026/12/10/z6466440462374b95f54a5bd5eac49faa67d3bd53db491-17435841378461220238720-17969064415632019510955-0-0-1125-1800-crop-1796906448244914131157.jpg",
-    audio: "",
-    voice: "Ngày 10 tháng 12 năm 2026, Ủy ban nhân dân Thành phố Hà Nội ban hành nhiều văn bản chỉ đạo điều hành quan trọng. Thành phố thành lập Ban Chỉ đạo về tổ chức của người lao động tại doanh nghiệp, đồng thời ban hành Kế hoạch 478 phát triển nguồn nhân lực trí tuệ nhân tạo đến năm 2035. Ngoài ra, Thành phố cũng giao nhiệm vụ chuẩn bị chu đáo cho Hội Hoa Xuân năm 2027 và Cầu truyền hình Toàn quốc kháng chiến.",
-    duration: 29
-  },
-  {
-    tag: "TRUNG ƯƠNG - QUỐC PHÒNG",
-    theme: "red",
-    title: "Khai mạc Triển lãm Quốc phòng quốc tế Việt Nam 2026 tại Hà Nội",
-    bullets: [
-      "Tổng Bí thư, Chủ tịch nước Tô Lâm dự và phát biểu khai mạc sự kiện sáng 10/12.",
-      "Việt Nam khẳng định chính sách quốc phòng hòa bình, phát triển công nghiệp quốc phòng lưỡng dụng.",
-      "Triển lãm diễn ra tại sân bay Gia Lâm, mở cửa đón người dân ngày 12 và 13/12."
-    ],
-    source: "Báo Điện tử Chính phủ",
-    publishedAt: "10/12/2026",
-    img: "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/10/base64-179687807791987630128.png",
-    audio: "",
-    voice: "Sáng ngày 10 tháng 12 năm 2026, Triển lãm Quốc phòng quốc tế Việt Nam năm 2026 chính thức khai mạc tại sân bay Gia Lâm, Hà Nội. Tổng Bí thư, Chủ tịch nước Tô Lâm dự và phát biểu khẳng định đường lối quốc phòng hòa bình, tự vệ của Việt Nam. Triển lãm mở cửa phục vụ nhân dân tham quan miễn phí trong hai ngày cuối tuần, 12 và 13 tháng 12 năm 2026.",
+    voice: "Kính chào quý vị và bà con nhân dân xã Ứng Thiên buổi tối thứ Tư, ngày 16 tháng 12 năm 2026. Đêm nay và ngày mai, thứ Năm ngày 17 tháng 12, khu vực Hà Nội và xã Ứng Thiên nhiều mây, có lúc có mưa, trời rét từ 14 đến 18 độ C. Nhờ gió mùa Đông Bắc, chất lượng không khí đã cải thiện rõ rệt. Bà con nhớ mặc đủ ấm và mang áo mưa khi ra đường.",
     duration: 27
   },
   {
-    tag: "CHUYỂN ĐỔI SỐ ĐẢNG",
-    theme: "cobalt",
-    title: "Nâng cao năng lực ứng dụng trí tuệ nhân tạo tại các cơ quan Đảng",
+    tag: "ĐỜI SỐNG ỨNG THIÊN",
+    theme: "red",
+    title: "Xã Ứng Thiên ưu tiên vốn cho nước sạch, y tế và an sinh năm 2027",
     bullets: [
-      "Văn phòng Trung ương Đảng tổ chức tập huấn ứng dụng trí tuệ nhân tạo cho cán bộ, đảng viên.",
-      "Toàn quốc đã cấp hơn 867 nghìn tài khoản trí tuệ nhân tạo phục vụ công tác chuyên môn.",
-      "Quán triệt năm nguyên tắc bảo mật, tuyệt đối không đưa tài liệu mật lên nền tảng công cộng."
+      "Năm 2026, thu nhập bình quân người dân xã Ứng Thiên đạt 87,2 triệu đồng mỗi người.",
+      "Địa phương huy động hơn 3 tỷ đồng chăm lo người có công và hộ khó khăn.",
+      "Năm 2027, xã ưu tiên nguồn vốn đầu tư cho nước sạch, giáo dục, y tế, an sinh."
     ],
-    source: "Báo Điện tử Chính phủ",
-    publishedAt: "10/12/2026",
-    img: "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/10/base64-1796898192307429673803.png",
+    source: "Trang Thông tin điện tử xã Ứng Thiên",
+    publishedAt: "16/12/2026",
+    img: "https://sqhx-hanoi.mediacdn.vn/thumb_w/740/91579363132710912/2026/12/16/9374458671221584858491369907954813635175654069n-1797393651194787827820.jpg",
     audio: "",
-    voice: "Chiều ngày 10 tháng 12 năm 2026, Văn phòng Trung ương Đảng tổ chức hội nghị tập huấn nâng cao năng lực ứng dụng trí tuệ nhân tạo cho cán bộ, đảng viên theo định hướng ưu tiên trí tuệ nhân tạo. Đến nay, toàn quốc đã cấp hơn 867 nghìn tài khoản phục vụ công việc. Hội nghị quán triệt năm nguyên tắc bảo mật nghiêm ngặt, tuyệt đối không đưa tài liệu mật lên các công cụ công cộng.",
+    voice: "Sáng ngày 16 tháng 12 năm 2026, tại kỳ họp thường lệ cuối năm của Hội đồng nhân dân xã Ứng Thiên, nhiều con số đáng mừng đã được công bố. Năm 2026, thu nhập bình quân đầu người của xã đạt 87,2 triệu đồng, đồng thời xã huy động hơn 3 tỷ đồng chăm lo hộ khó khăn và người có công. Sang năm 2027, xã sẽ ưu tiên đầu tư nước sạch, trường học, trạm y tế và an sinh xã hội.",
     duration: 28
+  },
+  {
+    tag: "AN SINH THỦ ĐÔ",
+    theme: "cobalt",
+    title: "Hà Nội nâng mức quà Tết cho người hưởng lương hưu lên 500.000 đồng",
+    bullets: [
+      "Thành phố nâng mức quà Tết tặng người hưởng lương hưu lên 500.000 đồng mỗi suất.",
+      "Hơn 8,82 triệu người dân Thủ đô đã có thẻ bảo hiểm y tế để yên tâm khám bệnh.",
+      "Hơn 99 phần trăm người hưởng lương hưu nhận tiền qua tài khoản trước ngày 10 hằng tháng."
+    ],
+    source: "Báo Hànộimới",
+    publishedAt: "16/12/2026",
+    img: "https://cdn.tapchikinhtetaichinh.vn/stores/news_dataimages/2026/122026/14/19/tra-luong-huu1-1783498506508120923645220261214190622.webp?rt=202612161942",
+    audio: "",
+    voice: "Tin vui về an sinh xã hội ngày 16 tháng 12 năm 2026: Thành phố Hà Nội đã nâng mức quà Tết dành tặng người hưởng lương hưu lên 500.000 đồng mỗi suất. Hiện nay, hơn 99 phần trăm người hưởng lương hưu trên địa bàn đã nhận tiền qua tài khoản trước ngày mùng 10 hằng tháng, và hơn 8,82 triệu người dân Thủ đô đã có thẻ bảo hiểm y tế.",
+    duration: 26
   },
   {
     tag: "TIỆN ÍCH VNEID",
     theme: "emerald",
-    title: "Hà Nội cao điểm 90 ngày tích hợp dữ liệu hộ tịch lên VNeID",
+    title: "Tích hợp 12 loại giấy tờ lên VNeID để ra đường không lo quên ví",
     bullets: [
-      "Thành phố triển khai đợt cao điểm rà soát, làm sạch, tích hợp dữ liệu hộ tịch lên VNeID.",
-      "Công dân chủ động kiểm tra, xác nhận hoặc phản ánh sai lệch dữ liệu ngay trên ứng dụng.",
-      "Tổ công nghệ số cộng đồng tại cơ sở hỗ trợ người dân kích hoạt định danh mức 2."
+      "Người dân chỉ cần mang điện thoại có VNeID, không cần cầm nhiều giấy tờ bản cứng.",
+      "Năm nhóm thiết yếu gồm khai sinh, ngân hàng, an sinh, thuê bao di động, sức khỏe.",
+      "Bà con mở mục Ví giấy tờ trên VNeID mức 2 để gửi yêu cầu tích hợp nhanh."
+    ],
+    source: "Báo Lao Động",
+    publishedAt: "16/12/2026",
+    img: "https://media.thanhtra.com.vn/public/uploads/2025/10/22/68f852ee08dcb36fd59db3fa.jpg?w=1319",
+    audio: "",
+    voice: "Ngày 16 tháng 12 năm 2026, cơ quan chức năng khuyến cáo bà con nên tích hợp sớm 12 loại giấy tờ và thông tin thiết yếu lên ứng dụng VNeID mức 2. Khi đã tích hợp đầy đủ từ giấy khai sinh, thẻ bảo hiểm y tế đến tài khoản ngân hàng, bà con chỉ cần mang theo điện thoại khi đi khám bệnh hay làm thủ tục hành chính, giảm tối đa nỗi lo quên hoặc mất giấy tờ.",
+    duration: 27
+  },
+  {
+    tag: "TIỆN ÍCH THUẾ SỐ",
+    theme: "cobalt",
+    title: "Tự quyết toán và hoàn thuế thu nhập cá nhân ngay trên điện thoại",
+    bullets: [
+      "Người nộp thuế tự làm quyết toán trên ứng dụng eTax Mobile, không cần đi lại.",
+      "Quy trình hoàn thuế tự động giúp nhận tiền về tài khoản chỉ sau 2 đến 3 ngày.",
+      "Chỉ mất vài phút thao tác để kiểm tra chính xác số thuế nộp thừa hoặc thiếu."
+    ],
+    source: "Báo VietNamNet",
+    publishedAt: "16/12/2026",
+    img: "https://images2.thanhnien.vn/zoom/1200_630/528068263637045248/2024/11/23/screenshot20241122142836-17323269795821568644146-129-0-694-1080-crop-1732327105651648641926.jpg",
+    audio: "",
+    voice: "Với ứng dụng eTax Mobile trên điện thoại, bà con và người lao động có thể tự thực hiện 12 bước quyết toán, hoàn thuế thu nhập cá nhân ngay tại nhà mà không cần xếp hàng chờ đợi. Nhờ quy trình xử lý tự động, nếu hồ sơ hợp lệ, tiền hoàn thuế sẽ được chuyển thẳng về tài khoản ngân hàng chỉ sau 2 đến 3 ngày làm việc.",
+    duration: 25
+  },
+  {
+    tag: "DỊCH VỤ CÔNG TẠI NHÀ",
+    theme: "emerald",
+    title: "Nộp hồ sơ hành chính và thanh toán lệ phí trực tuyến tại nhà",
+    bullets: [
+      "Người dân đăng nhập Cổng Dịch vụ công Quốc gia bằng tài khoản VNeID rất thuận tiện.",
+      "Hệ thống cho phép theo dõi tiến độ xử lý và tải kết quả điện tử ngay tại nhà.",
+      "Có thể thanh toán lệ phí trực tuyến hoặc gọi tổng đài thông minh để được hỗ trợ."
     ],
     source: "Cổng Thông tin điện tử Thành phố Hà Nội",
-    publishedAt: "10/12/2026",
-    img: "https://ubnd-hanoi.mediacdn.vn/zoom/900x540/90649499933302784/2026/12/10/ke-hoach-90-ngay-lam-sach-tich-hop-du-lieu-ho-tich-len-1796882332354958059257-0-0-1131-1810-crop-1796882578105464472512.png",
+    publishedAt: "16/12/2026",
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSX0n5DneHyVFTYRkCutpwbeFDOHzJJsISciw9eO_B9wWrspAj3uyNa7AQ&s=10",
     audio: "",
-    voice: "Thành phố Hà Nội đang triển khai đợt cao điểm 90 ngày đêm rà soát, làm sạch và tích hợp dữ liệu hộ tịch lên ứng dụng VNeID. Bà con nhân dân có thể tự kiểm tra, xác nhận thông tin khai sinh, kết hôn hoặc phản ánh sai lệch ngay trên điện thoại. Tại các thôn trên địa bàn xã Ứng Thiên, Tổ công nghệ số cộng đồng tiếp tục hỗ trợ người dân kích hoạt định danh điện tử mức 2.",
-    duration: 29
+    voice: "Trung tâm Phục vụ hành chính công Thành phố Hà Nội ngày 16 tháng 12 tiếp tục hướng dẫn người dân nộp hồ sơ trực tuyến trên Cổng Dịch vụ công Quốc gia bằng tài khoản VNeID. Bà con có thể thanh toán lệ phí trực tuyến, theo dõi tiến độ giải quyết từng bước và nhận kết quả bản điện tử ngay tại nhà, tiết kiệm đáng kể thời gian và công sức đi lại.",
+    duration: 26
   },
   {
-    tag: "HẠ TẦNG SỐ QUỐC GIA",
+    tag: "CẢNH BÁO NỢ THUẾ SỚM",
     theme: "cobalt",
-    title: "Thúc đẩy khung kiến trúc số quốc gia và thử nghiệm trí tuệ nhân tạo",
+    title: "Cảnh báo nợ thuế qua eTax Mobile và VNeID, ưu tiên người có lịch gấp",
     bullets: [
-      "Bộ Khoa học và Công nghệ xác định ba trụ cột gồm hạ tầng tính toán, dịch vụ công, doanh nghiệp.",
-      "Việt Nam xây dựng Luật Chuyển đổi số và Khung kiến trúc tổng thể quốc gia số hiện đại.",
-      "Đẩy mạnh thí điểm ứng dụng trí tuệ nhân tạo trong giải quyết dịch vụ công cho người dân."
+      "Ngành thuế gửi cảnh báo nợ thuế sớm qua eTax Mobile, tin nhắn và ứng dụng VNeID.",
+      "Cơ quan chức năng tự phối hợp xác minh, người dân không phải chạy nhiều nơi.",
+      "Ưu tiên giải quyết nhanh hồ sơ cho người có lịch bay gấp hoặc đi chữa bệnh."
     ],
-    source: "Cổng Thông tin điện tử Bộ Khoa học và Công nghệ",
-    publishedAt: "10/12/2026",
-    img: "https://mic.mediacdn.vn/zoom/700_438/639352410187198464/2026/12/10/17968868983822467935586401550378246793558640155037899f743d6a03ff4cc47344655568add28-1796894751846185120278-63-0-1663-2560-crop-17968949991391811075749.jpg",
+    source: "Đài Truyền hình Việt Nam",
+    publishedAt: "16/12/2026",
+    img: "https://dientuungdung.vn/stores/news_dataimages/dientuungdung_manual/hoang-mang-vi-bat-ngo-bi-no-thue-tren-etax-mobile-20241022094451-5903-0.jpg",
     audio: "",
-    voice: "Ngày 10 tháng 12 năm 2026, lãnh đạo Bộ Khoa học và Công nghệ nêu rõ ba nhiệm vụ trọng tâm phát triển trí tuệ nhân tạo gồm hạ tầng tính toán, dịch vụ công và doanh nghiệp. Việt Nam đang hoàn thiện Luật Chuyển đổi số cùng Khung kiến trúc tổng thể quốc gia số. Đặc biệt, công tác thí điểm ứng dụng trí tuệ nhân tạo trong cung cấp dịch vụ công đang được triển khai tích cực.",
-    duration: 28
-  },
-  {
-    tag: "CHUYỂN ĐỔI SỐ CƠ SỞ",
-    theme: "emerald",
-    title: "Tháo gỡ điểm nghẽn chuyển đổi số, giảm tải cho cán bộ cấp xã",
-    bullets: [
-      "Đoàn giám sát Quốc hội ghi nhận cán bộ cấp xã phải vận hành từ 7 đến 18 phần mềm.",
-      "Nhiều địa phương cần nâng tỷ lệ người dân tự nộp hồ sơ dịch vụ công trực tuyến.",
-      "Kiến nghị xóa chỉ tiêu hình thức, dứt điểm cát cứ dữ liệu để giảm tải cho cơ sở."
-    ],
-    source: "Báo Nhân Dân",
-    publishedAt: "10/12/2026",
-    img: "https://cdn.nhandan.vn/images/ID-rPz74krl_9x_CRT3BlBKaIHXAaZTT98SJQjYLT_47_5_nBnSptrILIu2vPXSlY6iZ3A1ZiogopEJkM3RA6A/259a0573.jpg.webp",
-    audio: "",
-    voice: "Báo Nhân Dân ngày 10 tháng 12 năm 2026 phản ánh kết quả giám sát của Quốc hội về chuyển đổi số tại cơ sở. Hiện nay, cán bộ cấp xã vẫn phải sử dụng nhiều phần mềm rời rạc, trong khi tỷ lệ người dân tự nộp dịch vụ công trực tuyến ở nhiều nơi còn thấp. Đoàn giám sát kiến nghị sớm liên thông dữ liệu, xóa bỏ chỉ tiêu hình thức để phục vụ người dân thuận tiện hơn.",
-    duration: 28
-  },
-  {
-    tag: "THANH TOÁN SỐ",
-    theme: "cobalt",
-    title: "Ngân hàng Nhà nước Khu vực 1 đẩy mạnh sáng tạo thanh toán số",
-    bullets: [
-      "Ngân hàng Nhà nước Khu vực 1 tổ chức hội thi sáng tạo thực hiện Nghị quyết 57-NQ/TW.",
-      "Các đội thi giới thiệu giải pháp số hóa quy trình quản lý và thanh toán không tiền mặt.",
-      "Lãnh đạo ngành nhấn mạnh ứng dụng công nghệ mới phải đi đôi với an toàn, bảo mật dữ liệu."
-    ],
-    source: "Báo Hànộimới",
-    publishedAt: "10/12/2026",
-    img: "https://hnm.1cdn.vn/2026/12/10/2ed5518adf/148f88dbcc724c2c1563.jpg",
-    audio: "",
-    voice: "Tối ngày 10 tháng 12 năm 2026, Báo Hànộimới đưa tin Ngân hàng Nhà nước Khu vực 1 tổ chức cuộc thi Bước tiến sáng tạo nhằm cụ thể hóa Nghị quyết 57 của Bộ Chính trị và Kế hoạch 274 của Thành phố Hà Nội. Nhiều giải pháp cải tiến quy trình giao dịch, thanh toán số được giới thiệu, với yêu cầu hàng đầu là bảo đảm an toàn, bảo mật dữ liệu khách hàng.",
+    voice: "Theo Đài Truyền hình Việt Nam ngày 16 tháng 12 năm 2026, ngành thuế đang đẩy mạnh gửi thông báo nhắc nợ thuế sớm qua tin nhắn, ứng dụng eTax Mobile và VNeID để người dân chủ động xử lý, tránh bị bất ngờ khi xuất cảnh. Cơ quan chức năng cũng phối hợp liên thông xác minh, ưu tiên giải quyết nhanh cho trường hợp có lịch bay gấp hoặc đi khám chữa bệnh.",
     duration: 27
   },
   {
     tag: "CẢNH BÁO LỪA ĐẢO",
     theme: "red",
-    title: "Công an cảnh báo thủ đoạn chiếm quyền SIM, giả mạo sinh trắc học",
+    title: "Cảnh giác trang web giả mạo ngành Thuế dụ quét mã chiếm đoạt tiền",
     bullets: [
-      "Kẻ gian thu thập thông tin cá nhân, giả danh chủ thuê bao để chiếm quyền sử dụng SIM.",
-      "Đối tượng dùng ảnh chân dung và công nghệ giả mạo khuôn mặt vượt xác thực ngân hàng.",
-      "Công an khuyến cáo hạn chế đăng ảnh chân dung công khai và tuyệt đối giữ bí mật OTP."
+      "Kẻ gian lập trang web giả eTax, Dịch vụ công để dụ người dân nhập thông tin.",
+      "Chúng gửi mã QR, yêu cầu quét khuôn mặt rồi rút sạch tiền trong tài khoản.",
+      "Tuyệt đối không cài tệp APK lạ, không cấp OTP; chỉ dùng eTax Mobile chính thức."
+    ],
+    source: "Đài Truyền hình Việt Nam",
+    publishedAt: "16/12/2026",
+    img: "https://cdn-images.vtv.vn/thumb_w/730/66349b6076cb4dee98746cf1/2026/12/15/screenshot-2026-12-15-215733-28459083481325417781484-05366040409854144967510.png",
+    audio: "",
+    voice: "Cảnh báo an toàn ví tiền ngày 16 tháng 12 năm 2026: Kẻ gian đang lập các trang web giả mạo cơ quan Thuế và Dịch vụ công để dụ người dân nhập thông tin cá nhân, quét mã QR hoặc cài ứng dụng lạ có đuôi APK nhằm chiếm quyền điều khiển điện thoại. Bà con tuyệt đối không bấm vào đường dẫn lạ, không cung cấp mã OTP và chỉ tải ứng dụng từ kho chính thức.",
+    duration: 27
+  },
+  {
+    tag: "AN TOÀN ĐIỆN THOẠI",
+    theme: "amber",
+    title: "Cẩn trọng cuộc gọi nháy máy từ đầu số lạ 022, 024, 028, 059",
+    bullets: [
+      "Kẻ xấu nháy máy im lặng để dò số còn hoạt động, thu giọng nói giả người thân.",
+      "Nhiều cuộc gọi dụ người dân gọi lại để trừ tiền cước viễn thông giá cao.",
+      "Không gọi lại số lạ, tắt máy ngay khi nghi ngờ và bật xác thực hai lớp."
+    ],
+    source: "Báo VnExpress và Báo VietNamNet",
+    publishedAt: "16/12/2026",
+    img: "https://vcdn1-vnexpress.vnecdn.net/2026/12/16/1-jpeg-1797408131-6371-1797408389.jpg?w=1020&h=0&q=100&dpr=2&fit=crop&s=VF9o0ycnP3uToRdACFXjQg",
+    audio: "",
+    voice: "Ngày 16 tháng 12 năm 2026, Cục An ninh mạng cảnh báo tình trạng nháy máy liên tục từ các đầu số lạ 022, 024, 028, 059. Chỉ cần người dân bắt máy nói chuyện, hệ thống có thể ghi nhận số đang hoạt động để bán dữ liệu hoặc thu thập giọng nói phục vụ giả mạo. Bà con không nên gọi lại các số lạ nháy máy và cần giữ kín mã xác thực ngân hàng.",
+    duration: 28
+  },
+  {
+    tag: "BẢO VỆ GIẤY TỜ",
+    theme: "red",
+    title: "Không đăng ảnh căn cước lên mạng, tránh bị lập doanh nghiệp ma",
+    bullets: [
+      "Kẻ xấu đánh cắp thông tin cá nhân lập công ty ma khiến nạn nhân bỗng nhiên nợ thuế.",
+      "Người bị mạo danh đứng tên doanh nghiệp dễ gặp rắc rối pháp lý, hoãn xuất cảnh.",
+      "Không đăng ảnh căn cước công dân lên mạng; thường xuyên kiểm tra thuế trên eTax Mobile."
+    ],
+    source: "Báo Tuổi Trẻ",
+    publishedAt: "16/12/2026",
+    img: "https://cdn.baovanhoa.vn/w3840/uploaded/images/2026/12/12/01a268ec-59fa-77ef-b97b-9a6431f59ff3.png",
+    audio: "",
+    voice: "Báo Tuổi Trẻ ngày 16 tháng 12 năm 2026 cảnh báo tình trạng kẻ xấu lợi dụng thông tin cá nhân bị lộ để lập doanh nghiệp ma hoặc hộ kinh doanh, khiến người dân bỗng dưng gánh nợ thuế. Để bảo vệ mình, bà con tuyệt đối không chụp ảnh căn cước công dân đăng lên mạng xã hội, không cho thuê mượn giấy tờ tùy thân và thỉnh thoảng kiểm tra thông tin trên eTax Mobile.",
+    duration: 28
+  },
+  {
+    tag: "GIÁ XĂNG DẦU",
+    theme: "emerald",
+    title: "Giá dầu thế giới xuống đáy 4 tháng, xăng trong nước dự báo giảm",
+    bullets: [
+      "Giá dầu thô thế giới ngày 16/12 giảm sâu xuống mức thấp nhất hơn 4 tháng qua.",
+      "Dầu Brent lùi về 83,17 đô la mỗi thùng; giá xăng chiều 17/12 có thể giảm mạnh.",
+      "Phó Thủ tướng yêu cầu giảm khâu trung gian, bảo đảm nguồn cung xăng dầu dịp Tết."
+    ],
+    source: "Báo Lao Động và Báo VnExpress",
+    publishedAt: "16/12/2026",
+    img: "https://cdnphoto.dantri.com.vn/nk05KxhnJxwp9n0Xv0nLLUQCr0k=/thumb_w/1020/2026/11/17/oil-price-1794873773467.jpg",
+    audio: "",
+    voice: "Thông tin liên quan đến chi phí đi lại của bà con: Ngày 16 tháng 12 năm 2026, giá dầu thế giới giảm xuống mức thấp nhất trong hơn 4 tháng qua, kéo theo dự báo giá xăng dầu trong nước vào chiều mai, ngày 17 tháng 12, có khả năng giảm mạnh. Cùng ngày, Chính phủ yêu cầu cắt giảm tối đa khâu trung gian để giữ ổn định nguồn cung dịp cuối năm.",
+    duration: 27
+  },
+  {
+    tag: "GIÁ VÀNG HÔM NAY",
+    theme: "amber",
+    title: "Giá vàng thế giới lao dốc, vàng miếng trong nước giữ 135,5 triệu",
+    bullets: [
+      "Giá vàng thế giới chiều 16/12 giảm gần 30 đô la, xuống mức 3.673 đô la mỗi ounce.",
+      "Trong nước, vàng miếng SJC giữ nguyên mức mua bán 131,5 đến 135,5 triệu đồng lượng.",
+      "Giá vàng trong nước hiện cao hơn giá thế giới quy đổi khoảng 19 triệu đồng mỗi lượng."
+    ],
+    source: "Báo VietNamNet",
+    publishedAt: "16/12/2026",
+    img: "https://cdnphoto.dantri.com.vn/TFslJNftWdRqXLr7kKRzQYfMVAk=/thumb_w/1020/2025/08/26/gia-vang-mieng-sjc-giam-ve-duoi-121-trieu-dongluong-edited-1756203418140.jpg?watermark=v1",
+    audio: "",
+    voice: "Cập nhật thị trường vàng chiều ngày 16 tháng 12 năm 2026: Giá vàng thế giới lao dốc gần 30 đô la, xuống sát mốc 3.673 đô la mỗi ounce. Trong khi đó, giá vàng miếng SJC trong nước vẫn giữ ở mức 131,5 triệu đồng mua vào và 135,5 triệu đồng bán ra mỗi lượng, cao hơn giá thế giới quy đổi khoảng 19 triệu đồng. Bà con cân nhắc kỹ trước khi giao dịch.",
+    duration: 27
+  },
+  {
+    tag: "NÔNG NGHIỆP - CHĂN NUÔI",
+    theme: "emerald",
+    title: "Giá heo hơi Hà Nội tăng 2.000 đồng, lên mức 51.000 đồng mỗi ký",
+    bullets: [
+      "Giá heo hơi cả nước ngày 16/12 tăng mạnh, phổ biến từ 49.000 đến 54.000 đồng mỗi ký.",
+      "Tại khu vực Hà Nội, giá heo hơi tăng thêm 2.000 đồng, đạt mức 51.000 đồng mỗi ký.",
+      "Bà con chăn nuôi chú ý che chắn chuồng trại, giữ ấm đàn vật nuôi trong đợt rét."
     ],
     source: "Báo Lao Động",
-    publishedAt: "10/12/2026",
-    img: "https://media-cdn-v2.laodong.vn/storage/newsportal/2026/12/10/1815005/Chiem-Quyen-Dien-Tho.jpg?w=800&crop=auto&scale=both",
+    publishedAt: "16/12/2026",
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnnD7l28oZpaBPFDI_uoaOwVfjn9vRh0GmHmN_2Bl8OyrCAz2vcK65wYE&s=10",
     audio: "",
-    voice: "Chiều tối ngày 10 tháng 12 năm 2026, cơ quan Công an phát đi cảnh báo về thủ đoạn lừa đảo công nghệ cao rất nguy hiểm. Kẻ gian đánh cắp thông tin cá nhân để chiếm quyền sử dụng SIM điện thoại, sau đó dùng ảnh chân dung và công nghệ giả mạo khuôn mặt vượt qua lớp xác thực sinh trắc học ngân hàng. Bà con cần bảo vệ SIM chính chủ, hạn chế đăng ảnh chân dung rõ mặt và giữ bí mật mã OTP.",
-    duration: 30
-  },
-  {
-    tag: "AN TOÀN MẠNG",
-    theme: "amber",
-    title: "Cảnh giác chiêu trò lừa đảo mua sắm, giao dịch trực tuyến cuối năm",
-    bullets: [
-      "Dịp cuối năm, hoạt động mua sắm, thanh toán và đặt dịch vụ trực tuyến tăng rất mạnh.",
-      "Tội phạm mạng liên tục thay đổi kịch bản tiếp cận nhằm chiếm đoạt tài sản người dùng.",
-      "Người dân cần kiểm tra kỹ nguồn gốc trang bán hàng trước khi chuyển khoản đặt cọc."
-    ],
-    source: "Đài Phát thanh và Truyền hình Hà Nội",
-    publishedAt: "10/12/2026",
-    img: "https://hanoionline.mediacdn.vn/thumb_w/1130/247013415983136768/2026/12/10/img-6701-17968835460781567314623-0-59-315-563-crop-1796883554818871406765.png",
-    audio: "",
-    voice: "Theo Đài Phát thanh và Truyền hình Hà Nội ngày 10 tháng 12 năm 2026, càng về cuối năm, nhu cầu mua sắm và giao dịch trực tuyến tăng cao kéo theo nhiều chiêu trò lừa đảo tinh vi. Các đối tượng thường lập trang giả mạo, tung khuyến mại ảo để dụ người dân chuyển khoản đặt cọc. Bà con cần nâng cao cảnh giác, chỉ giao dịch trên các kênh uy tín và không bấm vào đường dẫn lạ.",
+    voice: "Tin vui cho bà con chăn nuôi: Ngày 16 tháng 12 năm 2026, giá heo hơi trên cả nước tăng mạnh, dao động từ 49.000 đến 54.000 đồng mỗi ký. Riêng tại khu vực Hà Nội, giá heo hơi tăng 2.000 đồng, lên mức 51.000 đồng mỗi ký. Trong những ngày trời chuyển rét kèm mưa sắp tới, bà con nhớ che chắn chuồng trại cẩn thận và bổ sung dinh dưỡng giữ ấm cho đàn vật nuôi.",
     duration: 28
   },
   {
-    tag: "BẢO VỆ DỮ LIỆU",
-    theme: "red",
-    title: "Phạt tới 10 lần khoản thu nếu mua bán dữ liệu cá nhân trái phép",
-    bullets: [
-      "Lộ lọt dữ liệu mua sắm dễ dẫn đến cuộc gọi rác và lừa đảo nhắm đúng nhu cầu.",
-      "Luật Bảo vệ dữ liệu cá nhân quy định mức phạt nặng hành vi mua bán dữ liệu trái phép.",
-      "Người dân cần đọc kỹ điều khoản và hạn chế cung cấp thông tin khi tích điểm ưu đãi."
-    ],
-    source: "Báo Hànộimới",
-    publishedAt: "10/12/2026",
-    img: "https://hnm.1cdn.vn/2026/12/09/84dd84e9b3/nguoi-tieu-dung-can-tim-hieu-ky-dieu-khoan-su-dung-truoc-khi-cung-cap-thong-tin-de-tich-diem-huong-uu-dai-khi-mua-sam.-anh-dat-do.jpg",
-    audio: "",
-    voice: "Báo Hànộimới ngày 10 tháng 12 năm 2026 nhấn mạnh việc tăng cường trách nhiệm bảo vệ thông tin người tiêu dùng. Tình trạng lộ lọt dữ liệu khi mua sắm là nguyên nhân khiến nhiều người bị làm phiền bởi cuộc gọi rác và lừa đảo. Theo Luật Bảo vệ dữ liệu cá nhân, hành vi mua bán dữ liệu trái phép có thể bị phạt tới 10 lần khoản thu bất chính. Bà con nên hạn chế chia sẻ thông tin không cần thiết.",
-    duration: 30
-  },
-  {
-    tag: "PHÁP LUẬT - VNEID",
+    tag: "LƯƠNG HƯU - QUÀ TẾT",
     theme: "amber",
-    title: "Đề xuất gỡ tạm hoãn xuất cảnh nhanh với người bị mạo danh",
+    title: "Người mới nhận quyết định hưu trước 6/2/2027 vẫn được nhận quà Tết",
     bullets: [
-      "Nhiều công dân bị đánh cắp thông tin lập doanh nghiệp ảo, dẫn tới nợ thuế và hoãn xuất cảnh.",
-      "Cục Thuế đề xuất gỡ tạm hoãn ngay khi cơ quan công an tiếp nhận đơn trình báo mạo danh.",
-      "Ngành thuế dự kiến tích hợp thông báo nghĩa vụ thuế và tạm hoãn xuất cảnh lên VNeID."
+      "Người có quyết định hưởng lương hưu trước ngày 6/2/2027 vẫn được Hà Nội tặng quà Tết.",
+      "Mức quà Tết là 500.000 đồng mỗi người, ưu tiên chi trả thẳng qua tài khoản ngân hàng.",
+      "Bảo hiểm xã hội Hà Nội lập danh sách nhận quà làm 3 đợt để tránh bỏ sót."
     ],
-    source: "Đài Truyền hình Việt Nam",
-    publishedAt: "10/12/2026",
-    img: "https://cdn-images.vtv.vn/thumb_w/730/66349b6076cb4dee98746cf1/2026/12/10/san-bay-34156105815201379329291-95954259303804058957410-60395042016766469352757.jpg",
+    source: "Báo Lao Động",
+    publishedAt: "16/12/2026",
+    img: "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/4/images-17963722112361359166341-15-0-439-678-crop-17963722255851794371736.jpg",
     audio: "",
-    voice: "Tối ngày 10 tháng 12 năm 2026, Đài Truyền hình Việt Nam đưa tin Cục Thuế đề xuất cơ chế gỡ bỏ tạm hoãn xuất cảnh ngay đối với công dân bị kẻ gian đánh cắp danh tính lập doanh nghiệp nợ thuế, khi có xác nhận tiếp nhận đơn trình báo của cơ quan công an. Cơ quan thuế cũng dự kiến tích hợp thông báo nghĩa vụ thuế lên ứng dụng VNeID giúp người dân kiểm tra kịp thời.",
-    duration: 28
+    voice: "Theo hướng dẫn mới cập nhật ngày 16 tháng 12 năm 2026, những người mới có quyết định hưởng lương hưu sát dịp Tết, trước ngày 6 tháng 2 năm 2027, vẫn được Thành phố Hà Nội tặng quà Tết mức 500.000 đồng mỗi người. Cơ quan bảo hiểm xã hội sẽ lập danh sách chi trả làm 3 đợt, ưu tiên chuyển khoản để bảo đảm không bỏ sót quyền lợi của bà con.",
+    duration: 27
   },
   {
-    tag: "GIÁ CẢ - DÂN SINH",
+    tag: "GIAO THÔNG THỦ ĐÔ",
+    theme: "cobalt",
+    title: "Hà Nội bảo vệ an ninh mạng thẻ vé liên thông và tăng xe buýt điện",
+    bullets: [
+      "Hà Nội phê duyệt cấp độ 3 an toàn thông tin cho hệ thống thẻ vé điện tử liên thông.",
+      "Thành phố đang vận hành 989 xe buýt điện, năng lượng xanh trên 59 tuyến phục vụ dân.",
+      "Xe buýt điện mới thiết kế sàn thấp, nhiều tiện ích hỗ trợ người cao tuổi, khuyết tật."
+    ],
+    source: "Báo Kinh tế và Đô thị và Báo Lao Động",
+    publishedAt: "16/12/2026",
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgPXebiBt6ZbQxRTpn_xzIXwsKAKQcMIVrJbYJZPEkBoqNOvypwpIpC-g&s=10",
+    audio: "",
+    voice: "Ngày 16 tháng 12 năm 2026, Thành phố Hà Nội phê duyệt cấp độ 3 an toàn thông tin cho hệ thống thẻ vé điện tử liên thông giao thông công cộng, giúp bảo vệ dữ liệu người đi xe. Hiện toàn Thành phố cũng đã đưa vào vận hành 989 xe buýt điện và năng lượng xanh trên 59 tuyến, với thiết kế sàn thấp, êm ái và thuận tiện cho người cao tuổi đi lại.",
+    duration: 27
+  },
+  {
+    tag: "Y TẾ GẦN DÂN",
     theme: "emerald",
-    title: "Giá xăng trong nước tăng nhẹ từ 15 giờ ngày 10/12/2026",
+    title: "100 phần trăm trạm y tế Hà Nội kết nối khám chữa bệnh từ xa",
     bullets: [
-      "Từ 15 giờ ngày 10/12, giá xăng tăng trở lại sau bảy phiên giảm liên tiếp trước đó.",
-      "Xăng E5 RON 92 tăng 84 đồng lên 17.928 đồng mỗi lít; E10 RON 95 tăng 151 đồng.",
-      "Ngược lại, giá dầu diesel giảm 178 đồng mỗi lít, không trích lập Quỹ Bình ổn giá."
+      "Toàn bộ 126 trạm y tế đều có bác sĩ và được 161 cơ sở tuyến trên hỗ trợ chuyên môn.",
+      "Hơn 3 triệu hồ sơ sức khỏe người dân đã cập nhật lên hệ thống y tế Thành phố.",
+      "Số lượt người dân đến khám chữa bệnh tại trạm y tế tăng gần 30 phần trăm."
     ],
-    source: "Đài Truyền hình Việt Nam",
-    publishedAt: "10/12/2026",
-    img: "https://cdn-images.vtv.vn/thumb_w/730/66349b6076cb4dee98746cf1/2026/12/10/khach-hang-bot-e-de-voi-xang-e10-04318287249900905888980-84221452447490304934728.png",
+    source: "Báo Điện tử Chính phủ",
+    publishedAt: "16/12/2026",
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9alukfUGiOvMFSk2yiM7kI1yBTEKjIjK2eDKaDt4q_QEYnGqT51Va94O8&s=10",
     audio: "",
-    voice: "Trong kỳ điều hành lúc 15 giờ chiều ngày 10 tháng 12 năm 2026, giá xăng trong nước tăng nhẹ trở lại sau bảy kỳ giảm liên tiếp. Cụ thể, xăng E5 RON 92 tăng 84 đồng, lên mức 17.928 đồng mỗi lít. Xăng sinh học E10 RON 95 tăng 151 đồng, lên mức 18.733 đồng mỗi lít. Trong khi đó, giá dầu diesel giảm 178 đồng mỗi lít.",
+    voice: "Báo Điện tử Chính phủ ngày 16 tháng 12 năm 2026 ghi nhận bước chuyển tích cực của y tế cơ sở tại Hà Nội. Toàn bộ 126 trạm y tế xã, phường đã có bác sĩ và kết nối khám chữa bệnh từ xa với 161 bệnh viện tuyến trên. Nhờ đó, người dân có thể yên tâm khám các bệnh thông thường ngay gần nhà mà không phải vất vả lên tuyến trên.",
     duration: 26
   },
   {
-    tag: "HẠ TẦNG GIAO THÔNG",
+    tag: "SỨC KHỎE - GIÁO DỤC",
     theme: "cobalt",
-    title: "Đẩy nhanh tiến độ hạ tầng kết nối sân bay Gia Bình và Vành đai 4",
+    title: "Phòng bệnh cúm A mùa lạnh cho trẻ và lưu ý xét tuyển đại học mới",
     bullets: [
-      "Phó Thủ tướng Phạm Gia Túc chỉ đạo tổ chức nhiều mũi thi công, áp dụng công nghệ hiện đại.",
-      "Hà Nội khẩn trương tháo gỡ mặt bằng và cấp phép mỏ vật liệu ngay trong tháng 12/2026.",
-      "Các tuyến kết nối đồng bộ phải bảo đảm chất lượng, kịp tiến độ phục vụ APEC 2027."
+      "Cúm A đang tăng ở trẻ nhỏ khi trời lạnh, cha mẹ cần đưa trẻ đi khám sớm.",
+      "Không tự ý mua thuốc kháng sinh điều trị cho trẻ khi chưa có chỉ định bác sĩ.",
+      "Từ năm 2027, điểm cộng xét tuyển đại học giảm còn tối đa 0,5 và bỏ hẳn năm 2028."
     ],
-    source: "Báo Điện tử Chính phủ",
-    publishedAt: "10/12/2026",
-    img: "https://bcp.cdnchinhphu.vn/334894974524682240/2026/12/10/edit-base64-1795605625668863102128-17968960173301752573779.png",
+    source: "Báo VnExpress và Báo Lao Động",
+    publishedAt: "16/12/2026",
+    img: "https://drkam.vn/wp-content/uploads/2024/10/cm1.jpg",
     audio: "",
-    voice: "Chiều tối ngày 10 tháng 12 năm 2026, Phó Thủ tướng Phạm Gia Túc kiểm tra và chỉ đạo đẩy nhanh tiến độ dự án sân bay Gia Bình cùng tuyến đường kết nối với Thủ đô và đường Vành đai 4. Thành phố Hà Nội được giao khẩn trương hoàn thành giải phóng mặt bằng và cấp phép mỏ vật liệu xây dựng trong tháng 12 năm 2026, bảo đảm hạ tầng đồng bộ phục vụ hội nghị APEC năm 2027.",
+    voice: "Trong bản tin y tế và giáo dục ngày 16 tháng 12 năm 2026, bác sĩ khuyến cáo bệnh cúm A đang có xu hướng tăng ở trẻ nhỏ trong thời tiết lạnh. Phụ huynh cần đưa trẻ đi khám sớm khi sốt cao, tránh tự ý dùng kháng sinh. Về giáo dục, Bộ Giáo dục công bố lộ trình giảm điểm cộng xét tuyển đại học xuống tối đa 0,5 điểm từ năm 2027 và bỏ hoàn toàn vào năm 2028.",
     duration: 28
   },
   {
-    tag: "Y TẾ CƠ SỞ",
-    theme: "emerald",
-    title: "Hà Nội hỗ trợ thu hút bác sĩ về công tác tại trạm y tế xã",
-    bullets: [
-      "Bộ Y tế nhấn mạnh cần nâng cao chất lượng y tế cơ sở để giảm tình trạng vượt tuyến.",
-      "Hà Nội triển khai chính sách hỗ trợ bằng 50 lần lương tối thiểu để thu hút bác sĩ về xã.",
-      "Đầu tư đồng bộ nhân lực, trang thiết bị và nguồn thuốc giúp người dân yên tâm khám bệnh."
-    ],
-    source: "Báo VietNamNet",
-    publishedAt: "10/12/2026",
-    img: "https://static-images.vnncdn.net/vps_images_publish/000001/000003/2026/12/10/nguoi-dan-van-do-don-len-benh-vien-lon-bo-y-te-noi-co-diem-nghen-ve-niem-tin-2182.jpeg?width=1200&s=dmXEx1vtRjEow6N6pui8Nw",
-    audio: "",
-    voice: "Chiều ngày 10 tháng 12 năm 2026, lãnh đạo Bộ Y tế cho biết việc người dân vượt tuyến lên bệnh viện lớn xuất phát từ điểm nghẽn niềm tin vào y tế cơ sở. Để khắc phục, Thành phố Hà Nội đã có chính sách hỗ trợ bằng 50 lần mức lương tối thiểu nhằm thu hút bác sĩ giỏi về trạm y tế xã, đồng thời bổ sung thiết bị và thuốc thiết yếu phục vụ khám chữa bệnh ban đầu cho bà con.",
-    duration: 29
-  },
-  {
-    tag: "GIÁO DỤC - ĐÀO TẠO",
-    theme: "cobalt",
-    title: "Quy định mới giảm tiết dạy cho giáo viên kiêm nhiệm từ tháng 12",
-    bullets: [
-      "Thông tư 99 của Bộ Giáo dục và Đào tạo áp dụng từ tháng 12/2026 điều chỉnh định mức giờ dạy.",
-      "Giáo viên chủ nhiệm trường phổ thông được giảm 4 tiết mỗi tuần; tổ trưởng chuyên môn giảm 3 tiết.",
-      "Ngành giáo dục yêu cầu cắt giảm hội thi không cần thiết để thầy cô tập trung giảng dạy."
-    ],
-    source: "Báo Lao Động",
-    publishedAt: "10/12/2026",
-    img: "https://media-cdn-v2.laodong.vn/storage/newsportal/2026/12/10/1814919/Giao-Vien.jpg?w=800&h=420&crop=auto&scale=both",
-    audio: "",
-    voice: "Ngày 10 tháng 12 năm 2026, Bộ Giáo dục và Đào tạo công bố Thông tư số 99 áp dụng từ tháng 12 năm 2026 về chế độ làm việc của giáo viên. Theo đó, giáo viên chủ nhiệm cấp phổ thông được giảm 4 tiết dạy mỗi tuần, tổ trưởng chuyên môn giảm 3 tiết mỗi tuần. Bộ cũng yêu cầu cắt giảm các hội thi hình thức để thầy cô dành trọn tâm huyết cho chuyên môn giảng dạy.",
-    duration: 28
-  },
-  {
-    tag: "MẸO CÔNG DÂN SỐ",
+    tag: "MẸO HAY MỖI TỐI",
     theme: "amber",
-    title: "Tra cứu thủ tục nhà ở xã hội qua iHanoi và Tổng đài 1022",
+    title: "Mẹo thanh toán không tiền mặt an toàn cho chị em khi đi chợ cuối năm",
     bullets: [
-      "Trung tâm Phục vụ hành chính công Hà Nội hướng dẫn quy trình mua nhà ở xã hội minh bạch.",
-      "Người dân có thể tra cứu thông tin, đặt câu hỏi qua ứng dụng iHanoi hoặc Tổng đài 1022 nhánh 7.",
-      "Hỗ trợ kê khai, nộp hồ sơ trực tuyến giúp bà con tiết kiệm thời gian và chi phí đi lại."
+      "Tập thói quen quét mã thanh toán tại chợ số để không lo tiền lẻ hay nhầm tiền thừa.",
+      "Luôn kiểm tra đúng tên người nhận và số tiền hiển thị trước khi bấm xác nhận chuyển.",
+      "Bật thông báo biến động số dư và không lưu mật khẩu ngân hàng trên trình duyệt lạ."
     ],
-    source: "Báo Kinh tế và Đô thị",
-    publishedAt: "10/12/2026",
-    img: "https://resource.kinhtedothi.vn/resources2025/1/users/170/2aoboriwuchbilmvkiewstt8xkutwbsqtleggais-1796897208.jpg",
+    source: "Báo VnExpress và Đài Truyền hình Việt Nam",
+    publishedAt: "16/12/2026",
+    img: "https://hnm.1cdn.vn/2025/06/24/432333c008/payoo-phoi-hop-voi-napas-trien-khai-uu-dai-cho-khach-hang-tai-le-hoi-khong-tien-mat-1-.jpg",
     audio: "",
-    voice: "Mẹo công dân số tối nay: nếu bà con cần tìm hiểu chính sách và hồ sơ nhà ở xã hội tại Hà Nội, hãy sử dụng ngay ứng dụng iHanoi hoặc gọi Tổng đài 1022, chọn nhánh 7. Trung tâm Phục vụ hành chính công Thành phố sẽ hướng dẫn cụ thể điều kiện, quy trình kê khai và nộp hồ sơ trực tuyến, giúp người dân tránh qua trung gian và tiết kiệm tối đa thời gian đi lại.",
-    duration: 28
+    voice: "Mẹo hay mỗi tối dành cho chị em nội trợ và hộ tiểu thương: Khi mua sắm hay bán hàng bằng mã quét thanh toán không tiền mặt dịp cuối năm, bà con nhớ kiểm tra thật kỹ tên chủ tài khoản nhận tiền và số tiền trước khi bấm xác nhận. Đồng thời hãy bật thông báo biến động số dư ngay trên ứng dụng ngân hàng để kiểm soát ví tiền an toàn mỗi ngày.",
+    duration: 27
   },
   {
-    tag: "TIÊU DÙNG SỐ AN TOÀN",
+    tag: "MẸO SỨC KHỎE MÙA RÉT",
     theme: "emerald",
-    title: "Khai trương Tuần lễ Thương mại điện tử Việt Nam 2026 an toàn",
+    title: "Mẹo giữ ấm cho người cao tuổi và trẻ nhỏ trong đêm rét kèm mưa",
     bullets: [
-      "Sáng 10/12, Bộ Công Thương khai trương Tuần lễ Thương mại điện tử với gần 100 gian hàng.",
-      "Chương trình diễn ra từ ngày 10 đến 16/12 nhằm hỗ trợ hộ kinh doanh chuyển đổi số.",
-      "Người dân nên chọn mua hàng chính hãng và thanh toán không tiền mặt qua kênh xác thực."
+      "Đêm 16/12 và ngày 17/12 trời rét 14 đến 18 độ C, cần giữ ấm cổ, ngực, bàn chân.",
+      "91 phần trăm người cao tuổi Hà Nội đã được khám sức khỏe định kỳ trong năm 2026.",
+      "Người cao tuổi nên khởi động nhẹ trong nhà trước khi ra ngoài vào sáng sớm."
     ],
-    source: "Đài Truyền hình Việt Nam",
-    publishedAt: "10/12/2026",
-    img: "https://cdn-images.vtv.vn/thumb_w/730/66349b6076cb4dee98746cf1/2026/12/10/package-media-05606144700777741633621-31620914629825026947226.png",
+    source: "Báo Hànộimới và Báo Lao Động",
+    publishedAt: "16/12/2026",
+    img: "https://benhvienanviet.com/wp-content/uploads/uploads/photos/shares/6461e5821a620.jpg",
     audio: "",
-    voice: "Cũng trong ngày 10 tháng 12 năm 2026, Bộ Công Thương khai trương Tuần lễ Thương mại điện tử Việt Nam tại Hà Nội, kéo dài đến hết ngày 16 tháng 12. Chương trình góp phần hỗ trợ các hộ kinh doanh đưa sản phẩm lên sàn số. Khi tham gia mua sắm dịp cuối năm, bà con lưu ý chọn gian hàng chính hãng và thanh toán không tiền mặt qua các ứng dụng ngân hàng đã xác thực.",
+    voice: "Thêm một mẹo chăm sóc sức khỏe cho gia đình tối nay: Trước nền nhiệt giảm xuống 14 đến 18 độ C kèm mưa rét, người cao tuổi và trẻ nhỏ cần được giữ ấm vùng cổ, ngực và bàn chân khi ngủ. Buổi sáng sớm, các bác lớn tuổi không nên bật dậy ra ngoài trời lạnh đột ngột mà hãy vận động nhẹ nhàng trong nhà khoảng vài phút để bảo vệ tim mạch.",
     duration: 27
   },
   {
     tag: "CHÚC NGỦ NGON",
     theme: "cobalt",
-    title: "Khép lại Thứ Năm 10/12/2026: Hẹn gặp lại vào Bản tin Sáng mai",
+    title: "Khép lại Thứ Tư 16/12/2026: Chúc bà con Ứng Thiên buổi tối bình an",
     bullets: [
-      "Cùng lan tỏa tinh thần chuyển đổi số, rà soát dữ liệu VNeID và cảnh giác lừa đảo trực tuyến.",
-      "Thời tiết đêm nay chuyển rét, bà con chú ý giữ ấm cho người cao tuổi và trẻ nhỏ.",
-      "Theo dõi Fanpage Ứng Thiên Số và Ứng Thiên - Hà Nội để đón xem Bản tin Sáng ngày 11/12."
+      "Chủ động giữ ấm cơ thể, bảo vệ tài khoản ngân hàng và sử dụng tiện ích số hằng ngày.",
+      "Chúc toàn thể cán bộ, đảng viên và nhân dân xã Ứng Thiên buổi tối ấm áp, ngủ ngon.",
+      "Nhấn theo dõi Fanpage Ứng Thiên Số và Ứng Thiên - Hà Nội để đón xem bản tin mới."
     ],
     source: "Ban Biên tập Ứng Thiên Số",
-    publishedAt: "10/12/2026",
-    img: "",
+    publishedAt: "16/12/2026",
+    img: "https://i.pinimg.com/236x/12/fb/20/12fb209f939878fc5b5030d394c2eeaa.jpg",
     audio: "",
-    voice: "Bản tin Tối thứ Năm, ngày 10 tháng 12 năm 2026 xin phép được khép lại tại đây. Cảm ơn quý vị và bà con nhân dân xã Ứng Thiên đã quan tâm theo dõi. Đêm nay trời chuyển rét, bà con nhớ giữ ấm cho người cao tuổi và trẻ nhỏ. Chúc toàn thể cán bộ, đảng viên và nhân dân xã Ứng Thiên một buổi tối bình an, ngủ ngon. Hẹn gặp lại vào Bản tin Sáng ngày mai trên Fanpage Ứng Thiên Số và Ứng Thiên Hà Nội.",
+    voice: "Bản tin Tối thứ Tư, ngày 16 tháng 12 năm 2026 xin phép được khép lại tại đây. Cảm ơn quý vị và bà con nhân dân xã Ứng Thiên đã dành thời gian theo dõi. Đêm nay trời rét và có mưa, bà con nhớ đắp ấm và nghỉ ngơi sớm sau một ngày làm việc vất vả. Kính chúc bà con một giấc ngủ ngon và bình an. Hẹn gặp lại vào Bản tin Sáng ngày mai trên Fanpage Ứng Thiên Số và Ứng Thiên Hà Nội.",
     duration: 29
   }
 ];
 
 const TICKER_ITEMS = [
-  "Đêm 10/12 và ngày 11/12: Hà Nội và xã Ứng Thiên trời rét, không mưa, thấp nhất 16 đến 19 độ C",
-  "Thành ủy Hà Nội khai giảng lớp bồi dưỡng 750 cán bộ, kết nối trực tuyến 126 xã, phường ngày 10/12",
-  "Ủy ban nhân dân Thành phố ban hành Kế hoạch 478 phát triển nhân lực trí tuệ nhân tạo đến năm 2035",
-  "Triển lãm Quốc phòng quốc tế Việt Nam 2026 mở cửa đón người dân tại sân bay Gia Lâm ngày 12 và 13/12",
-  "Hà Nội triển khai cao điểm 90 ngày làm sạch, tích hợp dữ liệu hộ tịch lên ứng dụng VNeID",
-  "Văn phòng Trung ương Đảng tập huấn ứng dụng trí tuệ nhân tạo và 5 nguyên tắc bảo mật dữ liệu",
-  "Cảnh báo thủ đoạn chiếm quyền SIM, dùng công nghệ giả mạo khuôn mặt vượt xác thực ngân hàng",
-  "Luật Bảo vệ dữ liệu cá nhân phạt tới 10 lần khoản thu nếu mua bán thông tin trái phép",
-  "Cục Thuế đề xuất gỡ tạm hoãn xuất cảnh nhanh cho người bị mạo danh và tích hợp lên VNeID",
-  "Từ 15 giờ ngày 10/12: Xăng E5 RON 92 tăng 84 đồng mỗi lít, dầu diesel giảm 178 đồng mỗi lít",
-  "Hà Nội có chính sách hỗ trợ 50 lần lương tối thiểu thu hút bác sĩ về trạm y tế xã",
-  "Thông tư 99 Bộ Giáo dục và Đào tạo giảm 4 tiết mỗi tuần cho giáo viên chủ nhiệm từ tháng 12",
-  "Tra cứu thủ tục nhà ở xã hội Hà Nội nhanh chóng qua ứng dụng iHanoi và Tổng đài 1022 nhánh 7"
+  "Đêm 16/12 và ngày 17/12: Hà Nội và xã Ứng Thiên nhiều mây, có lúc có mưa, trời rét 14 đến 18 độ C",
+  "Chất lượng không khí Hà Nội ngày 16/12 cải thiện rõ rệt, chỉ số AQI giảm từ 121 xuống 58",
+  "Năm 2026, thu nhập bình quân người dân xã Ứng Thiên đạt 87,2 triệu đồng mỗi người",
+  "Năm 2027, xã Ứng Thiên ưu tiên vốn đầu tư nước sạch, giáo dục, y tế và an sinh xã hội",
+  "Hà Nội nâng mức quà Tết tặng người hưởng lương hưu lên 500.000 đồng mỗi suất",
+  "Người mới nhận quyết định hưu trước ngày 6/2/2027 vẫn được nhận quà Tết của Thành phố",
+  "Khuyến cáo tích hợp 12 loại giấy tờ lên ứng dụng VNeID mức 2 để giảm giấy tờ bản cứng",
+  "Hoàn thuế thu nhập cá nhân tự động trên eTax Mobile nhận tiền sau 2 đến 3 ngày",
+  "Cảnh giác trang web giả mạo ngành Thuế dụ quét mã QR, cài tệp APK chiếm đoạt tiền",
+  "Cục An ninh mạng cảnh báo cuộc gọi nháy máy từ đầu số lạ 022, 024, 028, 059",
+  "Không đăng ảnh căn cước công dân lên mạng để tránh bị kẻ xấu lập doanh nghiệp ma",
+  "Giá dầu thế giới xuống đáy 4 tháng, xăng dầu trong nước chiều 17/12 dự báo giảm mạnh",
+  "Giá heo hơi tại Hà Nội ngày 16/12 tăng 2.000 đồng, lên mức 51.000 đồng mỗi ký",
+  "Toàn bộ 126 trạm y tế Hà Nội đã có bác sĩ và kết nối khám chữa bệnh từ xa"
 ];
