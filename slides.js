@@ -1,339 +1,338 @@
 const SLIDES = [
   {
-    tag: "THỜI TIẾT TỐI 16/12",
+    id: 1,
     theme: "cobalt",
-    title: "Bản tin Tối 16/12: Hà Nội chuyển rét 14–18 độ C, không khí cải thiện",
-    bullets: [
-      "Đêm 16/12 và ngày 17/12, Hà Nội và xã Ứng Thiên nhiều mây, có lúc có mưa, trời rét.",
-      "Nhiệt độ phổ biến 14 đến 18 độ C, gió Đông Bắc thổi mạnh hơn về đêm.",
-      "Chỉ số không khí AQI giảm từ 121 xuống 58; bà con mặc ấm và mang áo mưa."
-    ],
+    category: "THỜI TIẾT HÔM NAY",
+    title: "Hà Nội sáng 20/12 rét đậm 10–12 độ C, trưa hửng nắng",
     source: "Báo Lao Động",
-    publishedAt: "16/12/2026",
-    img: "https://media-cdn-v2.laodong.vn/storage/newsportal/2026/12/16/1817894/Chat-Luong-Khong-Khi.jpg",
+    publishedAt: "19/12/2026",
+    img: "https://media-cdn-v2.laodong.vn/storage/newsportal/2026/12/19/1819709/Ha-Noi-Thoi-Tiet-5-1.jpg?w=660",
     audio: "",
-    voice: "Kính chào quý vị và bà con nhân dân xã Ứng Thiên buổi tối thứ Tư, ngày 16 tháng 12 năm 2026. Đêm nay và ngày mai, thứ Năm ngày 17 tháng 12, khu vực Hà Nội và xã Ứng Thiên nhiều mây, có lúc có mưa, trời rét từ 14 đến 18 độ C. Nhờ gió mùa Đông Bắc, chất lượng không khí đã cải thiện rõ rệt. Bà con nhớ mặc đủ ấm và mang áo mưa khi ra đường.",
-    duration: 27
+    bullets: [
+      "Sáng sớm 20/12, Hà Nội rét đậm 10 đến 12 độ C, gió Đông Bắc cấp ba, mưa vài nơi.",
+      "Nhiệt độ cao nhất trưa và chiều nay lên mức 14 đến 16 độ C, thời tiết bớt mưa.",
+      "Dù chất lượng không khí ở mức trung bình, bà con cần giữ ấm cổ, ngực khi ra đường."
+    ],
+    voice: "Kính chào quý vị và bà con nhân dân xã Ứng Thiên buổi sáng Chủ Nhật, ngày 20 tháng 12 năm 2026. Sáng nay, Thành phố Hà Nội tiếp tục rét đậm, nhiệt độ thấp nhất phổ biến 10 đến 12 độ C, gió Đông Bắc cấp ba. Trưa và chiều nay nhiệt độ tăng lên 14 đến 16 độ C. Bà con ra đường sáng sớm nhớ giữ ấm kỹ vùng cổ và ngực."
   },
   {
-    tag: "ĐỜI SỐNG ỨNG THIÊN",
+    id: 2,
     theme: "red",
-    title: "Xã Ứng Thiên ưu tiên vốn cho nước sạch, y tế và an sinh năm 2027",
-    bullets: [
-      "Năm 2026, thu nhập bình quân người dân xã Ứng Thiên đạt 87,2 triệu đồng mỗi người.",
-      "Địa phương huy động hơn 3 tỷ đồng chăm lo người có công và hộ khó khăn.",
-      "Năm 2027, xã ưu tiên nguồn vốn đầu tư cho nước sạch, giáo dục, y tế, an sinh."
-    ],
-    source: "Trang Thông tin điện tử xã Ứng Thiên",
-    publishedAt: "16/12/2026",
-    img: "https://sqhx-hanoi.mediacdn.vn/thumb_w/740/91579363132710912/2026/12/16/9374458671221584858491369907954813635175654069n-1797393651194787827820.jpg",
-    audio: "",
-    voice: "Sáng ngày 16 tháng 12 năm 2026, tại kỳ họp thường lệ cuối năm của Hội đồng nhân dân xã Ứng Thiên, nhiều con số đáng mừng đã được công bố. Năm 2026, thu nhập bình quân đầu người của xã đạt 87,2 triệu đồng, đồng thời xã huy động hơn 3 tỷ đồng chăm lo hộ khó khăn và người có công. Sang năm 2027, xã sẽ ưu tiên đầu tư nước sạch, trường học, trạm y tế và an sinh xã hội.",
-    duration: 28
-  },
-  {
-    tag: "AN SINH THỦ ĐÔ",
-    theme: "cobalt",
-    title: "Hà Nội nâng mức quà Tết cho người hưởng lương hưu lên 500.000 đồng",
-    bullets: [
-      "Thành phố nâng mức quà Tết tặng người hưởng lương hưu lên 500.000 đồng mỗi suất.",
-      "Hơn 8,82 triệu người dân Thủ đô đã có thẻ bảo hiểm y tế để yên tâm khám bệnh.",
-      "Hơn 99 phần trăm người hưởng lương hưu nhận tiền qua tài khoản trước ngày 10 hằng tháng."
-    ],
+    category: "AN SINH THỦ ĐÔ",
+    title: "Hà Nội chi hơn 223 tỷ đồng hỗ trợ bảo hiểm cho người dân",
     source: "Báo Hànộimới",
-    publishedAt: "16/12/2026",
-    img: "https://cdn.tapchikinhtetaichinh.vn/stores/news_dataimages/2026/122026/14/19/tra-luong-huu1-1783498506508120923645220261214190622.webp?rt=202612161942",
+    publishedAt: "19/12/2026",
+    img: "https://hnm.1cdn.vn/2026/12/19/1780071e8d/quang-canh-cong-tac-thu.jpeg",
     audio: "",
-    voice: "Tin vui về an sinh xã hội ngày 16 tháng 12 năm 2026: Thành phố Hà Nội đã nâng mức quà Tết dành tặng người hưởng lương hưu lên 500.000 đồng mỗi suất. Hiện nay, hơn 99 phần trăm người hưởng lương hưu trên địa bàn đã nhận tiền qua tài khoản trước ngày mùng 10 hằng tháng, và hơn 8,82 triệu người dân Thủ đô đã có thẻ bảo hiểm y tế.",
-    duration: 26
-  },
-  {
-    tag: "TIỆN ÍCH VNEID",
-    theme: "emerald",
-    title: "Tích hợp 12 loại giấy tờ lên VNeID để ra đường không lo quên ví",
     bullets: [
-      "Người dân chỉ cần mang điện thoại có VNeID, không cần cầm nhiều giấy tờ bản cứng.",
-      "Năm nhóm thiết yếu gồm khai sinh, ngân hàng, an sinh, thuê bao di động, sức khỏe.",
-      "Bà con mở mục Ví giấy tờ trên VNeID mức 2 để gửi yêu cầu tích hợp nhanh."
+      "Thành phố hỗ trợ bảo hiểm xã hội tự nguyện cho 156.904 người với hơn 65,9 tỷ đồng.",
+      "Hỗ trợ bảo hiểm y tế cho 347.425 người với kinh phí trên 157,1 tỷ đồng trong năm 2026.",
+      "Tỷ lệ bao phủ bảo hiểm y tế toàn Thành phố đạt 96,6 phần trăm dân số, vượt kế hoạch."
     ],
-    source: "Báo Lao Động",
-    publishedAt: "16/12/2026",
-    img: "https://media.thanhtra.com.vn/public/uploads/2025/10/22/68f852ee08dcb36fd59db3fa.jpg?w=1319",
-    audio: "",
-    voice: "Ngày 16 tháng 12 năm 2026, cơ quan chức năng khuyến cáo bà con nên tích hợp sớm 12 loại giấy tờ và thông tin thiết yếu lên ứng dụng VNeID mức 2. Khi đã tích hợp đầy đủ từ giấy khai sinh, thẻ bảo hiểm y tế đến tài khoản ngân hàng, bà con chỉ cần mang theo điện thoại khi đi khám bệnh hay làm thủ tục hành chính, giảm tối đa nỗi lo quên hoặc mất giấy tờ.",
-    duration: 27
+    voice: "Tin vui về an sinh xã hội của Thủ đô Hà Nội. Tính đến tháng 11 năm 2026, Thành phố đã chi hơn 65,9 tỷ đồng hỗ trợ bảo hiểm xã hội tự nguyện cho gần 157 nghìn người. Đồng thời, chi trên 157 tỷ đồng hỗ trợ bảo hiểm y tế cho hơn 347 nghìn người thuộc diện chính sách, đưa tỷ lệ bao phủ đạt 96,6 phần trăm dân số."
   },
   {
-    tag: "TIỆN ÍCH THUẾ SỐ",
+    id: 3,
     theme: "cobalt",
-    title: "Tự quyết toán và hoàn thuế thu nhập cá nhân ngay trên điện thoại",
-    bullets: [
-      "Người nộp thuế tự làm quyết toán trên ứng dụng eTax Mobile, không cần đi lại.",
-      "Quy trình hoàn thuế tự động giúp nhận tiền về tài khoản chỉ sau 2 đến 3 ngày.",
-      "Chỉ mất vài phút thao tác để kiểm tra chính xác số thuế nộp thừa hoặc thiếu."
-    ],
-    source: "Báo VietNamNet",
-    publishedAt: "16/12/2026",
-    img: "https://images2.thanhnien.vn/zoom/1200_630/528068263637045248/2024/11/23/screenshot20241122142836-17323269795821568644146-129-0-694-1080-crop-1732327105651648641926.jpg",
+    category: "AN SINH THỦ ĐÔ",
+    title: "Hà Nội đề xuất mô hình chăm sóc người cao tuổi ban ngày",
+    source: "Báo Hànộimới",
+    publishedAt: "19/12/2026",
+    img: "https://hnm.1cdn.vn/2026/12/19/0bbbb2f5ff/1797688986637_1925892586566343741_518403371336026806_6ad04e16e30c9e5af7cb6973cb981839.jpg",
     audio: "",
-    voice: "Với ứng dụng eTax Mobile trên điện thoại, bà con và người lao động có thể tự thực hiện 12 bước quyết toán, hoàn thuế thu nhập cá nhân ngay tại nhà mà không cần xếp hàng chờ đợi. Nhờ quy trình xử lý tự động, nếu hồ sơ hợp lệ, tiền hoàn thuế sẽ được chuyển thẳng về tài khoản ngân hàng chỉ sau 2 đến 3 ngày làm việc.",
-    duration: 25
+    bullets: [
+      "Mô hình sáng đi chiều về gắn trạm y tế cơ sở lọt vòng chung khảo cải cách hành chính.",
+      "Hà Nội hiện có hơn 1,44 triệu người từ 60 tuổi trở lên, chiếm 16,3 phần trăm dân số.",
+      "Tích hợp năm nhóm chăm sóc sức khỏe, dinh dưỡng, giao lưu; dự kiến thí điểm giai đoạn 2027."
+    ],
+    voice: "Sở Y tế Hà Nội vừa giới thiệu mô hình chăm sóc người cao tuổi ban ngày tại cộng đồng theo phương thức sáng đi chiều về. Mô hình tận dụng cơ sở sẵn có gắn với trạm y tế, tích hợp chăm sóc sức khỏe, phục hồi chức năng, dinh dưỡng và giao lưu câu lạc bộ. Dự kiến sáng kiến nhân văn này sẽ được thí điểm trong giai đoạn 2027 đến 2028."
   },
   {
-    tag: "DỊCH VỤ CÔNG TẠI NHÀ",
+    id: 4,
     theme: "emerald",
-    title: "Nộp hồ sơ hành chính và thanh toán lệ phí trực tuyến tại nhà",
-    bullets: [
-      "Người dân đăng nhập Cổng Dịch vụ công Quốc gia bằng tài khoản VNeID rất thuận tiện.",
-      "Hệ thống cho phép theo dõi tiến độ xử lý và tải kết quả điện tử ngay tại nhà.",
-      "Có thể thanh toán lệ phí trực tuyến hoặc gọi tổng đài thông minh để được hỗ trợ."
-    ],
-    source: "Cổng Thông tin điện tử Thành phố Hà Nội",
-    publishedAt: "16/12/2026",
-    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSX0n5DneHyVFTYRkCutpwbeFDOHzJJsISciw9eO_B9wWrspAj3uyNa7AQ&s=10",
+    category: "TIỆN ÍCH SỐ ĐỜI SỐNG",
+    title: "Kiểm tra ngay hạn thẻ bảo hiểm y tế trên VNeID trước 31/12",
+    source: "CafeF",
+    publishedAt: "19/12/2026",
+    img: "https://baohiemxahoi.gov.vn:4545/pic/04-ASXH/2025/1_20260223031115PM.jpg",
     audio: "",
-    voice: "Trung tâm Phục vụ hành chính công Thành phố Hà Nội ngày 16 tháng 12 tiếp tục hướng dẫn người dân nộp hồ sơ trực tuyến trên Cổng Dịch vụ công Quốc gia bằng tài khoản VNeID. Bà con có thể thanh toán lệ phí trực tuyến, theo dõi tiến độ giải quyết từng bước và nhận kết quả bản điện tử ngay tại nhà, tiết kiệm đáng kể thời gian và công sức đi lại.",
-    duration: 26
+    bullets: [
+      "Người lao động nên kiểm tra giá trị thẻ bảo hiểm y tế năm 2027 trên VNeID hoặc VssID.",
+      "Vào mục Ví giấy tờ, chọn Thẻ bảo hiểm y tế để xem thời hạn và mốc năm năm liên tục.",
+      "Hình ảnh thẻ trên ứng dụng dùng thay thẻ giấy khi đi khám, chữa bệnh tại cơ sở y tế."
+    ],
+    voice: "Trước ngày 31 tháng 12 năm 2026, bà con nên kiểm tra lại thời hạn sử dụng thẻ bảo hiểm y tế ngay trên điện thoại. Chỉ cần mở ứng dụng định danh điện tử hoặc VssID, chọn mục thẻ bảo hiểm y tế để xem ngày gia hạn và thời điểm đủ năm năm liên tục. Khi đi khám chữa bệnh, hình ảnh thẻ điện tử có thể dùng thay thế thẻ giấy."
   },
   {
-    tag: "CẢNH BÁO NỢ THUẾ SỚM",
+    id: 5,
     theme: "cobalt",
-    title: "Cảnh báo nợ thuế qua eTax Mobile và VNeID, ưu tiên người có lịch gấp",
-    bullets: [
-      "Ngành thuế gửi cảnh báo nợ thuế sớm qua eTax Mobile, tin nhắn và ứng dụng VNeID.",
-      "Cơ quan chức năng tự phối hợp xác minh, người dân không phải chạy nhiều nơi.",
-      "Ưu tiên giải quyết nhanh hồ sơ cho người có lịch bay gấp hoặc đi chữa bệnh."
-    ],
-    source: "Đài Truyền hình Việt Nam",
-    publishedAt: "16/12/2026",
-    img: "https://dientuungdung.vn/stores/news_dataimages/dientuungdung_manual/hoang-mang-vi-bat-ngo-bi-no-thue-tren-etax-mobile-20241022094451-5903-0.jpg",
+    category: "TIỆN ÍCH SỐ ĐỜI SỐNG",
+    title: "Người dùng VNeID mức độ hai sắp được cấp chữ ký số miễn phí",
+    source: "Soha",
+    publishedAt: "19/12/2026",
+    img: "https://sohanews.sohacdn.com/160588918557773824/2026/12/19/vne-1797667545386-1797667545800372553820.png",
     audio: "",
-    voice: "Theo Đài Truyền hình Việt Nam ngày 16 tháng 12 năm 2026, ngành thuế đang đẩy mạnh gửi thông báo nhắc nợ thuế sớm qua tin nhắn, ứng dụng eTax Mobile và VNeID để người dân chủ động xử lý, tránh bị bất ngờ khi xuất cảnh. Cơ quan chức năng cũng phối hợp liên thông xác minh, ưu tiên giải quyết nhanh cho trường hợp có lịch bay gấp hoặc đi khám chữa bệnh.",
-    duration: 27
+    bullets: [
+      "Quyết định 2461 triển khai cấp chữ ký số miễn phí trên nền tảng VNeID giai đoạn 2026–2030.",
+      "Công dân có tài khoản mức độ hai được đăng ký chữ ký số thay chữ ký tay khi làm thủ tục.",
+      "Mục tiêu đến năm 2030 đạt 100 phần trăm công dân đủ điều kiện được phổ cập miễn phí."
+    ],
+    voice: "Theo Quyết định 2461 của Thủ tướng Chính phủ, công dân có tài khoản định danh điện tử mức độ hai sắp được đăng ký cấp miễn phí chữ ký số cá nhân. Tiện ích này giúp thay thế chữ ký tay hợp pháp khi thực hiện dịch vụ công trực tuyến và giao dịch điện tử. Mục tiêu đến năm 2030, toàn bộ công dân đủ điều kiện đều được phổ cập miễn phí."
   },
   {
-    tag: "CẢNH BÁO LỪA ĐẢO",
+    id: 6,
+    theme: "emerald",
+    category: "TIỆN ÍCH SỐ ĐỜI SỐNG",
+    title: "Hà Nội mở đợt một hỗ trợ dự án khởi nghiệp sáng tạo 2026",
+    source: "Báo Hànộimới",
+    publishedAt: "19/12/2026",
+    img: "https://hnm.1cdn.vn/2026/12/19/feface1867/khoinghiep.jpg",
+    audio: "",
+    bullets: [
+      "Sở Khoa học và Công nghệ nhận hồ sơ hỗ trợ khởi nghiệp sáng tạo và sở hữu trí tuệ.",
+      "Quỹ Đầu tư mạo hiểm Thành phố triển khai với quy mô vốn ban đầu dự kiến 230 tỷ đồng.",
+      "Năm 2026 đã tổ chức 10 khóa đào tạo và 91 lượt tư vấn hỗ trợ doanh nghiệp, dự án."
+    ],
+    voice: "Nhằm thúc đẩy đổi mới sáng tạo và chuyển đổi số, Thành phố Hà Nội vừa thông báo tiếp nhận hồ sơ hỗ trợ dự án khởi nghiệp đợt một năm 2026. Các cơ sở sản xuất, hộ kinh doanh trẻ có thể tiếp cận tư vấn về công nghệ và bảo vệ quyền sở hữu trí tuệ. Quỹ Đầu tư mạo hiểm Thành phố cũng đang được triển khai với quy mô dự kiến 230 tỷ đồng."
+  },
+  {
+    id: 7,
+    theme: "cobalt",
+    category: "TIỆN ÍCH SỐ ĐỜI SỐNG",
+    title: "Đẩy mạnh bình dân học vụ số giúp bà con dùng tiện ích điện thoại",
+    source: "Thời báo VTV",
+    publishedAt: "19/12/2026",
+    img: "https://bcp.cdnchinhphu.vn/334894974524682240/2025/3/27/binhdan-1743049623866302611521.jpg",
+    audio: "",
+    bullets: [
+      "Liên thông dữ liệu theo nguyên tắc đúng, đủ, sạch, sống giúp người dân chỉ nhập một lần.",
+      "Nhiều địa phương hướng dẫn người cao tuổi dùng ứng dụng số, tiểu thương thanh toán điện tử.",
+      "Cán bộ cần phân định rõ tài liệu được phép và tuyệt đối cấm khi dùng trí tuệ nhân tạo."
+    ],
+    voice: "Tại Hội thảo Quốc gia về Chính phủ số, các chuyên gia nhấn mạnh việc liên thông dữ liệu giúp người dân chỉ cần nhập thông tin một lần và dùng lại nhiều lần. Phong trào bình dân học vụ số đang tiếp tục hỗ trợ người cao tuổi sử dụng điện thoại thông minh, giúp tiểu thương quen dần với thanh toán không tiền mặt an toàn, nhanh chóng."
+  },
+  {
+    id: 8,
     theme: "red",
-    title: "Cảnh giác trang web giả mạo ngành Thuế dụ quét mã chiếm đoạt tiền",
-    bullets: [
-      "Kẻ gian lập trang web giả eTax, Dịch vụ công để dụ người dân nhập thông tin.",
-      "Chúng gửi mã QR, yêu cầu quét khuôn mặt rồi rút sạch tiền trong tài khoản.",
-      "Tuyệt đối không cài tệp APK lạ, không cấp OTP; chỉ dùng eTax Mobile chính thức."
-    ],
-    source: "Đài Truyền hình Việt Nam",
-    publishedAt: "16/12/2026",
-    img: "https://cdn-images.vtv.vn/thumb_w/730/66349b6076cb4dee98746cf1/2026/12/15/screenshot-2026-12-15-215733-28459083481325417781484-05366040409854144967510.png",
+    category: "CẢNH BÁO LỪA ĐẢO",
+    title: "Cảnh giác giả danh người giao hàng chiếm đoạt hàng trăm tỷ",
+    source: "Thời báo VTV",
+    publishedAt: "19/12/2026",
+    img: "https://cdn-images.vtv.vn/thumb_w/730/66349b6076cb4dee98746cf1/2026/12/19/vna-potal-son-la-triet-pha-chuyen-an-lua-dao-chiem-doat-tai-san-bang-thu-doan-gia-danh-nhan-vien-giao-hang-stand-55419906149801162199615-20280722353092324510916.jpg",
     audio: "",
-    voice: "Cảnh báo an toàn ví tiền ngày 16 tháng 12 năm 2026: Kẻ gian đang lập các trang web giả mạo cơ quan Thuế và Dịch vụ công để dụ người dân nhập thông tin cá nhân, quét mã QR hoặc cài ứng dụng lạ có đuôi APK nhằm chiếm quyền điều khiển điện thoại. Bà con tuyệt đối không bấm vào đường dẫn lạ, không cung cấp mã OTP và chỉ tải ứng dụng từ kho chính thức.",
-    duration: 27
+    bullets: [
+      "Công an khởi tố 28 bị can giả danh người giao hàng, thu giữ 6,7 tỷ đồng và 107 điện thoại.",
+      "Đường dây lừa hàng nghìn bị hại bằng cách dụ thao tác ngân hàng sau khi nhắc đơn cũ.",
+      "Bà con luôn kiểm tra đơn trên ứng dụng chính thức, không cung cấp mã xác thực cho số lạ."
+    ],
+    voice: "Cơ quan Công an vừa khởi tố 28 bị can trong đường dây giả danh nhân viên giao hàng lừa đảo hàng nghìn người trên cả nước, thu giữ hơn sáu phẩy bảy tỷ đồng. Kẻ gian gọi điện nhắc đơn hàng cũ để tạo lòng tin rồi dụ nạn nhân thao tác ngân hàng. Bà con tuyệt đối kiểm tra đơn trên ứng dụng chính thức và không đọc mã xác thực cho người lạ."
   },
   {
-    tag: "AN TOÀN ĐIỆN THOẠI",
+    id: 9,
     theme: "amber",
-    title: "Cẩn trọng cuộc gọi nháy máy từ đầu số lạ 022, 024, 028, 059",
-    bullets: [
-      "Kẻ xấu nháy máy im lặng để dò số còn hoạt động, thu giọng nói giả người thân.",
-      "Nhiều cuộc gọi dụ người dân gọi lại để trừ tiền cước viễn thông giá cao.",
-      "Không gọi lại số lạ, tắt máy ngay khi nghi ngờ và bật xác thực hai lớp."
-    ],
-    source: "Báo VnExpress và Báo VietNamNet",
-    publishedAt: "16/12/2026",
-    img: "https://vcdn1-vnexpress.vnecdn.net/2026/12/16/1-jpeg-1797408131-6371-1797408389.jpg?w=1020&h=0&q=100&dpr=2&fit=crop&s=VF9o0ycnP3uToRdACFXjQg",
+    category: "CẢNH BÁO LỪA ĐẢO",
+    title: "Coi chừng chiêu giả cán bộ dụ tích hợp sổ đỏ lên VNeID",
+    source: "CafeF",
+    publishedAt: "19/12/2026",
+    img: "https://cafefcdn.com/203337114487263232/2026/12/19/179766323991518493934038985454701061526786236007215ba2b92d6ea846ea3012af82bc42c9cfb-1797663341174-1797663341684171393698.jpg",
     audio: "",
-    voice: "Ngày 16 tháng 12 năm 2026, Cục An ninh mạng cảnh báo tình trạng nháy máy liên tục từ các đầu số lạ 022, 024, 028, 059. Chỉ cần người dân bắt máy nói chuyện, hệ thống có thể ghi nhận số đang hoạt động để bán dữ liệu hoặc thu thập giọng nói phục vụ giả mạo. Bà con không nên gọi lại các số lạ nháy máy và cần giữ kín mã xác thực ngân hàng.",
-    duration: 28
+    bullets: [
+      "Đối tượng giả danh cán bộ gọi điện mời hỗ trợ đồng bộ sổ đỏ vào tài khoản định danh.",
+      "Chúng dụ gửi ảnh căn cước, sổ đỏ qua mạng rồi gửi mã QR, cài ứng dụng chiếm quyền máy.",
+      "Thực hiện bốn không: không lộ mã xác thực, không quét mã lạ, không chuyển phí hỗ trợ."
+    ],
+    voice: "Cơ quan Công an cảnh báo thủ đoạn giả danh cán bộ địa chính hoặc công an gọi điện mời hỗ trợ tích hợp sổ đỏ lên ứng dụng định danh điện tử. Chúng dụ người dân gửi ảnh giấy tờ cá nhân, quét mã lạ hoặc cài ứng dụng giả mạo để rút tiền ngân hàng. Bà con nhớ nguyên tắc bốn không và chỉ làm thủ tục trực tiếp tại Ủy ban nhân dân xã."
   },
   {
-    tag: "BẢO VỆ GIẤY TỜ",
+    id: 10,
     theme: "red",
-    title: "Không đăng ảnh căn cước lên mạng, tránh bị lập doanh nghiệp ma",
-    bullets: [
-      "Kẻ xấu đánh cắp thông tin cá nhân lập công ty ma khiến nạn nhân bỗng nhiên nợ thuế.",
-      "Người bị mạo danh đứng tên doanh nghiệp dễ gặp rắc rối pháp lý, hoãn xuất cảnh.",
-      "Không đăng ảnh căn cước công dân lên mạng; thường xuyên kiểm tra thuế trên eTax Mobile."
-    ],
-    source: "Báo Tuổi Trẻ",
-    publishedAt: "16/12/2026",
-    img: "https://cdn.baovanhoa.vn/w3840/uploaded/images/2026/12/12/01a268ec-59fa-77ef-b97b-9a6431f59ff3.png",
+    category: "CẢNH BÁO LỪA ĐẢO",
+    title: "Cảnh giác bẫy khóa học làm giàu, tư vấn đầu tư cuối năm",
+    source: "CafeF",
+    publishedAt: "20/12/2026",
+    img: "https://cafefcdn.com/zoom/1200_630/203337114487263232/2026/12/19/avatar1797645272590-1797645278293718904875.png",
     audio: "",
-    voice: "Báo Tuổi Trẻ ngày 16 tháng 12 năm 2026 cảnh báo tình trạng kẻ xấu lợi dụng thông tin cá nhân bị lộ để lập doanh nghiệp ma hoặc hộ kinh doanh, khiến người dân bỗng dưng gánh nợ thuế. Để bảo vệ mình, bà con tuyệt đối không chụp ảnh căn cước công dân đăng lên mạng xã hội, không cho thuê mượn giấy tờ tùy thân và thỉnh thoảng kiểm tra thông tin trên eTax Mobile.",
-    duration: 28
+    bullets: [
+      "Kẻ gian mạo danh chuyên gia tài chính thu học phí từ vài triệu đến hàng trăm triệu đồng.",
+      "Dấu hiệu lừa đảo: hứa lãi cao không căn cứ, giục chuyển tiền vào tài khoản cá nhân.",
+      "Tuyệt đối không vay mượn hay dùng tiền tích lũy gia đình đầu tư theo lời mời trên mạng."
+    ],
+    voice: "Dịp cuối năm, nhiều đối tượng mạo danh chuyên gia tài chính mở các khóa học làm giàu để lừa đảo thu phí từ vài triệu đến hàng trăm triệu đồng. Chúng thường cam kết lợi nhuận cao bất thường và yêu cầu chuyển tiền vào tài khoản cá nhân. Bà con tuyệt đối không vay mượn hay rút tiền tiết kiệm của gia đình để tham gia những mô hình chưa được kiểm chứng."
   },
   {
-    tag: "GIÁ XĂNG DẦU",
+    id: 11,
     theme: "emerald",
-    title: "Giá dầu thế giới xuống đáy 4 tháng, xăng trong nước dự báo giảm",
-    bullets: [
-      "Giá dầu thô thế giới ngày 16/12 giảm sâu xuống mức thấp nhất hơn 4 tháng qua.",
-      "Dầu Brent lùi về 83,17 đô la mỗi thùng; giá xăng chiều 17/12 có thể giảm mạnh.",
-      "Phó Thủ tướng yêu cầu giảm khâu trung gian, bảo đảm nguồn cung xăng dầu dịp Tết."
-    ],
-    source: "Báo Lao Động và Báo VnExpress",
-    publishedAt: "16/12/2026",
-    img: "https://cdnphoto.dantri.com.vn/nk05KxhnJxwp9n0Xv0nLLUQCr0k=/thumb_w/1020/2026/11/17/oil-price-1794873773467.jpg",
+    category: "GIÁ CẢ VÀ TÚI TIỀN",
+    title: "Xăng dầu cuối tuần ổn định, E5 RON92 vùng một 17.340 đồng",
+    source: "Tạp chí Doanh nghiệp và Kinh tế xanh",
+    publishedAt: "19/12/2026",
+    img: "https://doanhnghiepkinhtexanh.vn/zoom-share/1200x630/uploads/blog/caotienviet/2026/12/19/gia-xang-dau-19-12-2026-header-1797640034.jpg",
     audio: "",
-    voice: "Thông tin liên quan đến chi phí đi lại của bà con: Ngày 16 tháng 12 năm 2026, giá dầu thế giới giảm xuống mức thấp nhất trong hơn 4 tháng qua, kéo theo dự báo giá xăng dầu trong nước vào chiều mai, ngày 17 tháng 12, có khả năng giảm mạnh. Cùng ngày, Chính phủ yêu cầu cắt giảm tối đa khâu trung gian để giữ ổn định nguồn cung dịp cuối năm.",
-    duration: 27
+    bullets: [
+      "Tại vùng một, xăng E5 RON92 ở mức 17.340 đồng một lít; E10 RON95 là 18.040 đồng.",
+      "Dầu diesel giảm sâu 1.617 đồng còn 22.180 đồng một lít; dầu hỏa ở mức 21.690 đồng.",
+      "Kỳ điều hành giá xăng dầu tiếp theo dự kiến diễn ra vào chiều thứ Năm ngày 24/12."
+    ],
+    voice: "Cập nhật giá xăng dầu sáng Chủ Nhật, mức giá bán lẻ vùng một tiếp tục ổn định ở vùng thấp. Xăng E5 RON 92 hiện niêm yết 17 nghìn 340 đồng mỗi lít, xăng E10 RON 95 là 18 nghìn 040 đồng mỗi lít. Dầu diesel ở mức 22 nghìn 180 đồng mỗi lít. Kỳ điều hành giá kế tiếp dự kiến diễn ra vào chiều thứ Năm ngày 24 tháng 12."
   },
   {
-    tag: "GIÁ VÀNG HÔM NAY",
+    id: 12,
     theme: "amber",
-    title: "Giá vàng thế giới lao dốc, vàng miếng trong nước giữ 135,5 triệu",
-    bullets: [
-      "Giá vàng thế giới chiều 16/12 giảm gần 30 đô la, xuống mức 3.673 đô la mỗi ounce.",
-      "Trong nước, vàng miếng SJC giữ nguyên mức mua bán 131,5 đến 135,5 triệu đồng lượng.",
-      "Giá vàng trong nước hiện cao hơn giá thế giới quy đổi khoảng 19 triệu đồng mỗi lượng."
-    ],
-    source: "Báo VietNamNet",
-    publishedAt: "16/12/2026",
-    img: "https://cdnphoto.dantri.com.vn/TFslJNftWdRqXLr7kKRzQYfMVAk=/thumb_w/1020/2025/08/26/gia-vang-mieng-sjc-giam-ve-duoi-121-trieu-dongluong-edited-1756203418140.jpg?watermark=v1",
+    category: "GIÁ CẢ VÀ TÚI TIỀN",
+    title: "Giá vàng sáng 20/12 neo mức bán ra 135,5 triệu đồng lượng",
+    source: "Báo Đà Nẵng",
+    publishedAt: "20/12/2026",
+    img: "https://bqn.1cdn.vn/thumbs/1200x630/2026/12/19/gia-vang-hom-nay-20-12-2026-vang-mieng-sjc-nhan-tron-9999-btmc-va-vang-the-gioi.jpeg",
     audio: "",
-    voice: "Cập nhật thị trường vàng chiều ngày 16 tháng 12 năm 2026: Giá vàng thế giới lao dốc gần 30 đô la, xuống sát mốc 3.673 đô la mỗi ounce. Trong khi đó, giá vàng miếng SJC trong nước vẫn giữ ở mức 131,5 triệu đồng mua vào và 135,5 triệu đồng bán ra mỗi lượng, cao hơn giá thế giới quy đổi khoảng 19 triệu đồng. Bà con cân nhắc kỹ trước khi giao dịch.",
-    duration: 27
+    bullets: [
+      "Sáng 20/12, bảy thương hiệu lớn cùng bán ra vàng miếng SJC mức 135,5 triệu đồng một lượng.",
+      "Chiều mua vào phổ biến 131,5 triệu đồng, duy trì chênh lệch bốn triệu đồng mỗi lượng.",
+      "Vàng nhẫn 9999 tại SJC giảm 500.000 đồng về mức 131,3 đến 135,3 triệu đồng một lượng."
+    ],
+    voice: "Sáng sớm ngày 20 tháng 12, giá vàng miếng SJC tại các thương hiệu lớn đồng loạt neo ở mức bán ra 135 triệu 500 nghìn đồng mỗi lượng. Giá mua vào phổ biến 131 triệu 500 nghìn đồng, chênh lệch mua bán bốn triệu đồng. Trong khi đó, vàng nhẫn tròn trơn 9999 của SJC giao dịch ở mức 131 triệu 300 nghìn đến 135 triệu 300 nghìn đồng."
   },
   {
-    tag: "NÔNG NGHIỆP - CHĂN NUÔI",
+    id: 13,
     theme: "emerald",
-    title: "Giá heo hơi Hà Nội tăng 2.000 đồng, lên mức 51.000 đồng mỗi ký",
-    bullets: [
-      "Giá heo hơi cả nước ngày 16/12 tăng mạnh, phổ biến từ 49.000 đến 54.000 đồng mỗi ký.",
-      "Tại khu vực Hà Nội, giá heo hơi tăng thêm 2.000 đồng, đạt mức 51.000 đồng mỗi ký.",
-      "Bà con chăn nuôi chú ý che chắn chuồng trại, giữ ấm đàn vật nuôi trong đợt rét."
-    ],
-    source: "Báo Lao Động",
-    publishedAt: "16/12/2026",
-    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnnD7l28oZpaBPFDI_uoaOwVfjn9vRh0GmHmN_2Bl8OyrCAz2vcK65wYE&s=10",
+    category: "GIÁ CẢ VÀ THỊ TRƯỜNG",
+    title: "Hà Nội tăng dự trữ hàng Tết, nhiều siêu thị giảm sâu 40–50%",
+    source: "Báo Hànộimới",
+    publishedAt: "19/12/2026",
+    img: "https://hnm.1cdn.vn/2026/04/01/57006268b1/2s.jpg",
     audio: "",
-    voice: "Tin vui cho bà con chăn nuôi: Ngày 16 tháng 12 năm 2026, giá heo hơi trên cả nước tăng mạnh, dao động từ 49.000 đến 54.000 đồng mỗi ký. Riêng tại khu vực Hà Nội, giá heo hơi tăng 2.000 đồng, lên mức 51.000 đồng mỗi ký. Trong những ngày trời chuyển rét kèm mưa sắp tới, bà con nhớ che chắn chuồng trại cẩn thận và bổ sung dinh dưỡng giữ ấm cho đàn vật nuôi.",
-    duration: 28
+    bullets: [
+      "Hà Nội chuẩn bị 332.000 tấn gạo, 18.000 tấn thịt lợn và 312.000 tấn rau củ dịp Tết.",
+      "Chương trình bình ổn thị trường triển khai qua 25 đơn vị với khoảng 15.900 điểm bán.",
+      "Nhiều siêu thị lớn giảm giá 40 đến 50 phần trăm thực phẩm tươi sống đến hết tháng 12."
+    ],
+    voice: "Phục vụ nhu cầu mua sắm dịp Tết Nguyên đán năm 2027, Thành phố Hà Nội đã chuẩn bị 332 nghìn tấn gạo, 18 nghìn tấn thịt lợn và 312 nghìn tấn rau củ quả. Toàn Thành phố duy trì khoảng 15 nghìn 900 điểm bán bình ổn giá để ngăn ngừa khan hàng. Hiện nhiều hệ thống siêu thị lớn đang giảm giá từ 40 đến 50 phần trăm cho thực phẩm tươi sống."
   },
   {
-    tag: "LƯƠNG HƯU - QUÀ TẾT",
+    id: 14,
     theme: "amber",
-    title: "Người mới nhận quyết định hưu trước 6/2/2027 vẫn được nhận quà Tết",
-    bullets: [
-      "Người có quyết định hưởng lương hưu trước ngày 6/2/2027 vẫn được Hà Nội tặng quà Tết.",
-      "Mức quà Tết là 500.000 đồng mỗi người, ưu tiên chi trả thẳng qua tài khoản ngân hàng.",
-      "Bảo hiểm xã hội Hà Nội lập danh sách nhận quà làm 3 đợt để tránh bỏ sót."
-    ],
-    source: "Báo Lao Động",
-    publishedAt: "16/12/2026",
-    img: "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/12/4/images-17963722112361359166341-15-0-439-678-crop-17963722255851794371736.jpg",
+    category: "GIÁ CẢ VÀ CHĂN NUÔI",
+    title: "Giá heo hơi tại Hà Nội giữ mức 53.000 đồng một ki lô gam",
+    source: "Thời báo Tài chính Việt Nam",
+    publishedAt: "19/12/2026",
+    img: "https://thoibaotaichinhvietnam.vn/stores/news_dataimages/2026/122026/19/06/in_article/ngay-19-12-gia-heo-hoi-van-dang-giu-da-tang-manh-20261219061319.webp?rt=202612200630",
     audio: "",
-    voice: "Theo hướng dẫn mới cập nhật ngày 16 tháng 12 năm 2026, những người mới có quyết định hưởng lương hưu sát dịp Tết, trước ngày 6 tháng 2 năm 2027, vẫn được Thành phố Hà Nội tặng quà Tết mức 500.000 đồng mỗi người. Cơ quan bảo hiểm xã hội sẽ lập danh sách chi trả làm 3 đợt, ưu tiên chuyển khoản để bảo đảm không bỏ sót quyền lợi của bà con.",
-    duration: 27
+    bullets: [
+      "Mặt bằng giá heo hơi miền Bắc hiện dao động phổ biến 50.000 đến 53.000 đồng một ký.",
+      "Tại Thành phố Hà Nội, giá heo hơi vẫn giữ ở mức 53.000 đồng mỗi ki lô gam.",
+      "Người chăn nuôi cần giữ ấm đàn lợn mùa rét và theo dõi sát thị trường dịp cuối năm."
+    ],
+    voice: "Trên thị trường chăn nuôi miền Bắc, giá heo hơi hiện dao động phổ biến từ 50 nghìn đến 53 nghìn đồng mỗi ki lô gam. Riêng tại Thành phố Hà Nội, giá thu mua vẫn giữ ở mức 53 nghìn đồng mỗi ki lô gam, thuộc nhóm cao nhất khu vực. Trong những ngày trời rét đậm, bà con cần chú ý giữ ấm chuồng trại để bảo vệ tốt đàn vật nuôi."
   },
   {
-    tag: "GIAO THÔNG THỦ ĐÔ",
+    id: 15,
     theme: "cobalt",
-    title: "Hà Nội bảo vệ an ninh mạng thẻ vé liên thông và tăng xe buýt điện",
-    bullets: [
-      "Hà Nội phê duyệt cấp độ 3 an toàn thông tin cho hệ thống thẻ vé điện tử liên thông.",
-      "Thành phố đang vận hành 989 xe buýt điện, năng lượng xanh trên 59 tuyến phục vụ dân.",
-      "Xe buýt điện mới thiết kế sàn thấp, nhiều tiện ích hỗ trợ người cao tuổi, khuyết tật."
-    ],
-    source: "Báo Kinh tế và Đô thị và Báo Lao Động",
-    publishedAt: "16/12/2026",
-    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgPXebiBt6ZbQxRTpn_xzIXwsKAKQcMIVrJbYJZPEkBoqNOvypwpIpC-g&s=10",
+    category: "GIAO THÔNG HÀ NỘI",
+    title: "Hà Nội đưa thêm 57 xe buýt điện mới vào chạy trên sáu tuyến",
+    source: "Báo Nhân Dân",
+    publishedAt: "19/12/2026",
+    img: "https://cdn.nhandan.vn/images/dNTDRe45TfMG8fI29GOav0ddOqY3nCTSjHzD9r5tbU6bduawRRy8PhD_owiX6GFV/img-1912-3.png.avif",
     audio: "",
-    voice: "Ngày 16 tháng 12 năm 2026, Thành phố Hà Nội phê duyệt cấp độ 3 an toàn thông tin cho hệ thống thẻ vé điện tử liên thông giao thông công cộng, giúp bảo vệ dữ liệu người đi xe. Hiện toàn Thành phố cũng đã đưa vào vận hành 989 xe buýt điện và năng lượng xanh trên 59 tuyến, với thiết kế sàn thấp, êm ái và thuận tiện cho người cao tuổi đi lại.",
-    duration: 27
+    bullets: [
+      "Transerco thay mới toàn bộ xe chạy dầu bằng 57 xe buýt điện nhỏ trên sáu tuyến phố.",
+      "Xe có sức chứa 30 chỗ, thiết kế sàn thấp và trang bị thiết bị hỗ trợ người khuyết tật.",
+      "Từ đầu năm 2026 đến nay, đơn vị đã vận hành tổng cộng 413 xe buýt điện trên 30 tuyến."
+    ],
+    voice: "Người dân đi lại vào khu vực nội thành Hà Nội có thêm nhiều lựa chọn giao thông xanh sạch. Từ ngày 19 tháng 12, Tổng công ty Vận tải Hà Nội chính thức thay mới 57 xe buýt điện sức chứa 30 chỗ trên sáu tuyến. Các xe có thiết kế sàn thấp, thân thiện với người cao tuổi và người khuyết tật, nâng tổng số xe buýt điện đang chạy lên 413 chiếc."
   },
   {
-    tag: "Y TẾ GẦN DÂN",
+    id: 16,
     theme: "emerald",
-    title: "100 phần trăm trạm y tế Hà Nội kết nối khám chữa bệnh từ xa",
-    bullets: [
-      "Toàn bộ 126 trạm y tế đều có bác sĩ và được 161 cơ sở tuyến trên hỗ trợ chuyên môn.",
-      "Hơn 3 triệu hồ sơ sức khỏe người dân đã cập nhật lên hệ thống y tế Thành phố.",
-      "Số lượt người dân đến khám chữa bệnh tại trạm y tế tăng gần 30 phần trăm."
-    ],
-    source: "Báo Điện tử Chính phủ",
-    publishedAt: "16/12/2026",
-    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9alukfUGiOvMFSk2yiM7kI1yBTEKjIjK2eDKaDt4q_QEYnGqT51Va94O8&s=10",
+    category: "PHÒNG CHÁY CHỮA CHÁY",
+    title: "Phòng cháy chữa cháy từ sớm, kiểm tra kỹ điện và ga sáng nay",
+    source: "Báo Tin tức và Dân tộc",
+    publishedAt: "19/12/2026",
+    img: "https://media3.baotintuc.vn/images/Lexj-namy2VTrObPv3kQUOuu1tUfR-a8Fkt2GsQwoHXEUDEU1-i4ihC3MPATRIf0/anhpccn.jpg.avif",
     audio: "",
-    voice: "Báo Điện tử Chính phủ ngày 16 tháng 12 năm 2026 ghi nhận bước chuyển tích cực của y tế cơ sở tại Hà Nội. Toàn bộ 126 trạm y tế xã, phường đã có bác sĩ và kết nối khám chữa bệnh từ xa với 161 bệnh viện tuyến trên. Nhờ đó, người dân có thể yên tâm khám các bệnh thông thường ngay gần nhà mà không phải vất vả lên tuyến trên.",
-    duration: 26
+    bullets: [
+      "Năm 2026, số vụ cháy tại Hà Nội giảm 32,4 phần trăm, lực lượng đã giải cứu 239 người.",
+      "Mỗi gia đình cần khóa van ga sau khi nấu, kiểm tra thiết bị điện và lối thoát hiểm.",
+      "Không sạc xe điện chắn cửa ra vào; khi phát hiện cháy hãy gọi ngay số điện thoại 114."
+    ],
+    voice: "Công an Thành phố Hà Nội cho biết năm 2026 số vụ cháy trên địa bàn giảm 32,4 phần trăm nhờ người dân nâng cao ý thức phòng ngừa. Trong thời tiết hanh khô cuối năm, bà con nhớ kiểm tra thiết bị điện, khóa van ga sau khi đun nấu và không sạc xe điện cản trở lối thoát nạn. Khi phát hiện sự cố cháy nổ, hãy gọi ngay số 114."
   },
   {
-    tag: "SỨC KHỎE - GIÁO DỤC",
+    id: 17,
     theme: "cobalt",
-    title: "Phòng bệnh cúm A mùa lạnh cho trẻ và lưu ý xét tuyển đại học mới",
-    bullets: [
-      "Cúm A đang tăng ở trẻ nhỏ khi trời lạnh, cha mẹ cần đưa trẻ đi khám sớm.",
-      "Không tự ý mua thuốc kháng sinh điều trị cho trẻ khi chưa có chỉ định bác sĩ.",
-      "Từ năm 2027, điểm cộng xét tuyển đại học giảm còn tối đa 0,5 và bỏ hẳn năm 2028."
-    ],
-    source: "Báo VnExpress và Báo Lao Động",
-    publishedAt: "16/12/2026",
-    img: "https://drkam.vn/wp-content/uploads/2024/10/cm1.jpg",
+    category: "GIÁO DỤC HÀ NỘI",
+    title: "Hà Nội lưu ý bảo vệ học sinh trong những ngày rét đậm",
+    source: "Tạp chí Môi trường và Cuộc sống",
+    publishedAt: "19/12/2026",
+    img: "https://mtcs.1cdn.vn/thumbs/540x360/2026/12/18/28(1).jpg",
     audio: "",
-    voice: "Trong bản tin y tế và giáo dục ngày 16 tháng 12 năm 2026, bác sĩ khuyến cáo bệnh cúm A đang có xu hướng tăng ở trẻ nhỏ trong thời tiết lạnh. Phụ huynh cần đưa trẻ đi khám sớm khi sốt cao, tránh tự ý dùng kháng sinh. Về giáo dục, Bộ Giáo dục công bố lộ trình giảm điểm cộng xét tuyển đại học xuống tối đa 0,5 điểm từ năm 2027 và bỏ hoàn toàn vào năm 2028.",
-    duration: 28
+    bullets: [
+      "Học sinh mầm non, tiểu học nghỉ học tại trường khi nhiệt độ ngoài trời dưới 10 độ C.",
+      "Học sinh trung học cơ sở nghỉ học tại trường khi nhiệt độ giảm xuống dưới 7 độ C.",
+      "Ngày rét đậm không bắt buộc mặc đồng phục và đảm bảo cơm, nước uống nóng cho học sinh."
+    ],
+    voice: "Sở Giáo dục và Đào tạo Hà Nội yêu cầu các nhà trường chủ động bảo vệ sức khỏe học sinh trước đợt rét đậm kéo dài. Trẻ mầm non và tiểu học được nghỉ học khi trời dưới 10 độ C, học sinh trung học cơ sở nghỉ khi dưới 7 độ C. Trong những ngày rét sâu, nhà trường không bắt buộc mặc đồng phục và phải đảm bảo suất ăn nóng cho học sinh."
   },
   {
-    tag: "MẸO HAY MỖI TỐI",
+    id: 18,
     theme: "amber",
-    title: "Mẹo thanh toán không tiền mặt an toàn cho chị em khi đi chợ cuối năm",
-    bullets: [
-      "Tập thói quen quét mã thanh toán tại chợ số để không lo tiền lẻ hay nhầm tiền thừa.",
-      "Luôn kiểm tra đúng tên người nhận và số tiền hiển thị trước khi bấm xác nhận chuyển.",
-      "Bật thông báo biến động số dư và không lưu mật khẩu ngân hàng trên trình duyệt lạ."
-    ],
-    source: "Báo VnExpress và Đài Truyền hình Việt Nam",
-    publishedAt: "16/12/2026",
-    img: "https://hnm.1cdn.vn/2025/06/24/432333c008/payoo-phoi-hop-voi-napas-trien-khai-uu-dai-cho-khach-hang-tai-le-hoi-khong-tien-mat-1-.jpg",
+    category: "MẸO HAY BUỔI SÁNG",
+    title: "Bốn lưu ý tập thể dục an toàn trong sáng rét đậm",
+    source: "Báo Sức khỏe và Đời sống",
+    publishedAt: "20/12/2026",
+    img: "https://suckhoedoisong.qltns.mediacdn.vn/thumb_w/730/324455921873985536/2026/12/18/chuyen-sang-van-dong-trong-nha-khi-troi-ret-17975793291291221799400.png",
     audio: "",
-    voice: "Mẹo hay mỗi tối dành cho chị em nội trợ và hộ tiểu thương: Khi mua sắm hay bán hàng bằng mã quét thanh toán không tiền mặt dịp cuối năm, bà con nhớ kiểm tra thật kỹ tên chủ tài khoản nhận tiền và số tiền trước khi bấm xác nhận. Đồng thời hãy bật thông báo biến động số dư ngay trên ứng dụng ngân hàng để kiểm soát ví tiền an toàn mỗi ngày.",
-    duration: 27
+    bullets: [
+      "Khởi động kỹ các khớp ngay trong nhà trước khi ra ngoài để tránh sốc nhiệt buổi sáng.",
+      "Phối ba lớp áo gọn nhẹ, giữ ấm đầu, cổ, bàn tay và bàn chân; tránh mặc đồ dễ ẩm.",
+      "Nếu trời quá rét hoặc gió mạnh nên tập trong nhà; dừng ngay nếu thấy khó thở, tức ngực."
+    ],
+    voice: "Trong sáng Chủ Nhật rét đậm, bà con có thói quen tập thể dục cần khởi động kỹ các khớp ngay trong nhà trước khi bước ra ngoài. Hãy phối ba lớp quần áo nhẹ gọn, che kín đầu, cổ, găng tay và đi tất ấm. Nếu gió lạnh quá mạnh hoặc xuất hiện cảm giác tức ngực, khó thở, bà con nên chuyển vào tập trong nhà để bảo vệ sức khỏe."
   },
   {
-    tag: "MẸO SỨC KHỎE MÙA RÉT",
+    id: 19,
     theme: "emerald",
-    title: "Mẹo giữ ấm cho người cao tuổi và trẻ nhỏ trong đêm rét kèm mưa",
-    bullets: [
-      "Đêm 16/12 và ngày 17/12 trời rét 14 đến 18 độ C, cần giữ ấm cổ, ngực, bàn chân.",
-      "91 phần trăm người cao tuổi Hà Nội đã được khám sức khỏe định kỳ trong năm 2026.",
-      "Người cao tuổi nên khởi động nhẹ trong nhà trước khi ra ngoài vào sáng sớm."
-    ],
-    source: "Báo Hànộimới và Báo Lao Động",
-    publishedAt: "16/12/2026",
-    img: "https://benhvienanviet.com/wp-content/uploads/uploads/photos/shares/6461e5821a620.jpg",
+    category: "MẸO HAY BUỔI SÁNG",
+    title: "Ăn sáng đúng giờ giúp ổn định đường huyết suốt cả ngày",
+    source: "Báo Sức khỏe và Đời sống",
+    publishedAt: "19/12/2026",
+    img: "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/11/4/screenshot-2026-07-13-164307-17839359613151493788578-1793761012827-17937610132711022122780.png",
     audio: "",
-    voice: "Thêm một mẹo chăm sóc sức khỏe cho gia đình tối nay: Trước nền nhiệt giảm xuống 14 đến 18 độ C kèm mưa rét, người cao tuổi và trẻ nhỏ cần được giữ ấm vùng cổ, ngực và bàn chân khi ngủ. Buổi sáng sớm, các bác lớn tuổi không nên bật dậy ra ngoài trời lạnh đột ngột mà hãy vận động nhẹ nhàng trong nhà khoảng vài phút để bảo vệ tim mạch.",
-    duration: 27
+    bullets: [
+      "Bác sĩ khuyên nên ăn sáng đều đặn trong vòng một đến hai giờ sau khi thức dậy.",
+      "Người ăn sáng hơn ba lần một tuần giúp giảm nguy cơ tiểu đường, huyết áp và đột quỵ.",
+      "Ưu tiên bữa sáng ấm nóng đủ chất gồm tinh bột giàu chất xơ, đạm và rau củ ít đường."
+    ],
+    voice: "Một mẹo nhỏ rất tốt cho sức khỏe sáng nay là hãy ăn sáng đều đặn trong vòng một đến hai giờ sau khi thức dậy. Các nghiên cứu cho thấy thói quen ăn sáng sớm giúp cơ thể ổn định đường huyết cả ngày và giảm nguy cơ bệnh tim mạch. Bà con nên chọn bữa sáng ấm nóng, cân đối giữa tinh bột lành mạnh, chất đạm và rau xanh."
   },
   {
-    tag: "CHÚC NGỦ NGON",
+    id: 20,
     theme: "cobalt",
-    title: "Khép lại Thứ Tư 16/12/2026: Chúc bà con Ứng Thiên buổi tối bình an",
-    bullets: [
-      "Chủ động giữ ấm cơ thể, bảo vệ tài khoản ngân hàng và sử dụng tiện ích số hằng ngày.",
-      "Chúc toàn thể cán bộ, đảng viên và nhân dân xã Ứng Thiên buổi tối ấm áp, ngủ ngon.",
-      "Nhấn theo dõi Fanpage Ứng Thiên Số và Ứng Thiên - Hà Nội để đón xem bản tin mới."
-    ],
-    source: "Ban Biên tập Ứng Thiên Số",
-    publishedAt: "16/12/2026",
-    img: "https://i.pinimg.com/236x/12/fb/20/12fb209f939878fc5b5030d394c2eeaa.jpg",
+    category: "LỜI CHÚC NGÀY MỚI",
+    title: "Chúc bà con xã Ứng Thiên ngày Chủ Nhật ấm áp, an lành",
+    source: "Ứng Thiên Số và Ứng Thiên - Hà Nội",
+    publishedAt: "20/12/2026",
+    img: "",
     audio: "",
-    voice: "Bản tin Tối thứ Tư, ngày 16 tháng 12 năm 2026 xin phép được khép lại tại đây. Cảm ơn quý vị và bà con nhân dân xã Ứng Thiên đã dành thời gian theo dõi. Đêm nay trời rét và có mưa, bà con nhớ đắp ấm và nghỉ ngơi sớm sau một ngày làm việc vất vả. Kính chúc bà con một giấc ngủ ngon và bình an. Hẹn gặp lại vào Bản tin Sáng ngày mai trên Fanpage Ứng Thiên Số và Ứng Thiên Hà Nội.",
-    duration: 29
+    bullets: [
+      "Bản tin Sáng xin khép lại với những thông tin đời sống thiết thực nhất đầu ngày mới.",
+      "Kính chúc quý vị và gia đình ngày Chủ Nhật thật ấm áp, mạnh khỏe, sum vầy và bình an.",
+      "Mời bà con nhấn theo dõi hai Fanpage Ứng Thiên Số và Ứng Thiên Hà Nội để cập nhật mỗi ngày."
+    ],
+    voice: "Bản tin sáng Chủ Nhật, ngày 20 tháng 12 năm 2026 xin được khép lại tại đây. Kính chúc quý vị và toàn thể bà con nhân dân xã Ứng Thiên một ngày nghỉ cuối tuần thật ấm áp, mạnh khỏe, sum vầy bên gia đình và luôn bình an. Đừng quên nhấn theo dõi hai Fanpage Ứng Thiên Số và Ứng Thiên Hà Nội để đón xem bản tin mới mỗi ngày."
   }
 ];
 
 const TICKER_ITEMS = [
-  "Đêm 16/12 và ngày 17/12: Hà Nội và xã Ứng Thiên nhiều mây, có lúc có mưa, trời rét 14 đến 18 độ C",
-  "Chất lượng không khí Hà Nội ngày 16/12 cải thiện rõ rệt, chỉ số AQI giảm từ 121 xuống 58",
-  "Năm 2026, thu nhập bình quân người dân xã Ứng Thiên đạt 87,2 triệu đồng mỗi người",
-  "Năm 2027, xã Ứng Thiên ưu tiên vốn đầu tư nước sạch, giáo dục, y tế và an sinh xã hội",
-  "Hà Nội nâng mức quà Tết tặng người hưởng lương hưu lên 500.000 đồng mỗi suất",
-  "Người mới nhận quyết định hưu trước ngày 6/2/2027 vẫn được nhận quà Tết của Thành phố",
-  "Khuyến cáo tích hợp 12 loại giấy tờ lên ứng dụng VNeID mức 2 để giảm giấy tờ bản cứng",
-  "Hoàn thuế thu nhập cá nhân tự động trên eTax Mobile nhận tiền sau 2 đến 3 ngày",
-  "Cảnh giác trang web giả mạo ngành Thuế dụ quét mã QR, cài tệp APK chiếm đoạt tiền",
-  "Cục An ninh mạng cảnh báo cuộc gọi nháy máy từ đầu số lạ 022, 024, 028, 059",
-  "Không đăng ảnh căn cước công dân lên mạng để tránh bị kẻ xấu lập doanh nghiệp ma",
-  "Giá dầu thế giới xuống đáy 4 tháng, xăng dầu trong nước chiều 17/12 dự báo giảm mạnh",
-  "Giá heo hơi tại Hà Nội ngày 16/12 tăng 2.000 đồng, lên mức 51.000 đồng mỗi ký",
-  "Toàn bộ 126 trạm y tế Hà Nội đã có bác sĩ và kết nối khám chữa bệnh từ xa"
+  "Hà Nội sáng Chủ Nhật 20/12 rét đậm 10 đến 12 độ C, trưa chiều tăng 14 đến 16 độ C",
+  "Hà Nội chi hơn 223 tỷ đồng hỗ trợ bảo hiểm xã hội tự nguyện và bảo hiểm y tế năm 2026",
+  "Đề xuất thí điểm mô hình chăm sóc người cao tuổi ban ngày sáng đi chiều về tại cộng đồng",
+  "Bà con nên kiểm tra hạn thẻ bảo hiểm y tế năm 2027 trên VNeID và VssID trước ngày 31/12",
+  "Người dùng VNeID mức độ hai sắp được đăng ký cấp miễn phí chữ ký số cá nhân",
+  "Khởi tố 28 bị can giả danh người giao hàng lừa đảo hàng nghìn người qua ngân hàng",
+  "Cảnh giác chiêu giả danh cán bộ gọi điện mời hỗ trợ tích hợp sổ đỏ lên VNeID",
+  "Coi chừng bẫy khóa học làm giàu cuối năm hứa lãi cao, giục chuyển tiền tài khoản cá nhân",
+  "Xăng E5 RON92 vùng một ở mức 17.340 đồng một lít, dầu diesel còn 22.180 đồng",
+  "Giá vàng miếng SJC sáng 20/12 neo mức bán ra 135,5 triệu đồng mỗi lượng",
+  "Hà Nội chuẩn bị 18.000 tấn thịt lợn và 332.000 tấn gạo phục vụ Tết Đinh Mùi 2027",
+  "Transerco đưa thêm 57 xe buýt điện mới vào hoạt động trên sáu tuyến tại Hà Nội",
+  "Học sinh mầm non và tiểu học Hà Nội nghỉ học tại trường khi nhiệt độ dưới 10 độ C"
 ];
