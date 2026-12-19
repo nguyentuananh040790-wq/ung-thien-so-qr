@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1920, initial-scale=1.0">
-<title>Bản tin Số Xã Ứng Thiên v3.3 — Phát sóng Trực tiếp</title>
+<title>Bản tin Số Xã Ứng Thiên v4.0 — Phát sóng &amp; Xuất Video 20 Slides</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
@@ -62,20 +62,23 @@
   .brand-name { font-size: 30px; font-weight: 900; color: #F5B700; letter-spacing: 0.03em; line-height: 1.1; }
   .brand-sub  { font-size: 15px; font-weight: 600; color: #CFE4FF; margin-top: 3px; text-transform: uppercase; letter-spacing: 0.06em; }
 
-  .top-right { display: flex; align-items: center; gap: 22px; }
-  .voice-btn {
+  .top-right { display: flex; align-items: center; gap: 14px; }
+  .voice-btn, .export-btn {
     display: inline-flex; align-items: center; gap: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 900;
+    padding: 11px 20px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .voice-btn {
     background: #F5B700;
     border: 2px solid #FFE066;
     color: #061C3D;
-    font-family: inherit;
-    font-size: 16px;
-    font-weight: 900;
-    padding: 11px 22px;
-    border-radius: 999px;
-    cursor: pointer;
     box-shadow: 0 6px 20px rgba(245, 183, 0, 0.35);
-    transition: all 0.2s ease;
   }
   .voice-btn:hover { transform: translateY(-1px); background: #FFD028; }
   .voice-btn.off {
@@ -84,8 +87,17 @@
     color: #CBD5E1;
     box-shadow: none;
   }
+  .export-btn {
+    background: linear-gradient(135deg, #0F766E 0%, #0D9488 100%);
+    border: 2px solid #5EEAD4;
+    color: #FFFFFF;
+    box-shadow: 0 6px 20px rgba(13, 148, 136, 0.38);
+  }
+  .export-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+  .export-btn.hidden-live { opacity: 0.25; }
+  .export-btn.hidden-live:hover { opacity: 1; }
 
-  .clock-box { text-align: right; }
+  .clock-box { text-align: right; margin-left: 8px; }
   .clock-time { font-size: 38px; font-weight: 900; color: #FFFFFF; letter-spacing: 0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
   .clock-date { font-size: 15px; font-weight: 600; color: #7DD3FC; margin-top: 5px; }
 
@@ -241,6 +253,88 @@
     animation: marquee 115s linear infinite;
   }
   @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+
+  /* EXPORT VIDEO MODAL (v4.0) */
+  .export-backdrop {
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(3, 12, 28, 0.84);
+    backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center;
+    padding: 24px;
+  }
+  .export-backdrop.open { display: flex; }
+  .export-modal {
+    width: 100%; max-width: 780px;
+    background: #082042;
+    border: 2px solid rgba(0, 212, 255, 0.45);
+    border-radius: 22px;
+    box-shadow: 0 30px 90px rgba(0,0,0,0.65);
+    overflow: hidden;
+    color: #F8FAFC;
+  }
+  .export-head {
+    background: linear-gradient(120deg, #0B4F9E 0%, #072754 100%);
+    padding: 20px 28px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 3px solid #F5B700;
+  }
+  .export-head h2 { font-size: 22px; font-weight: 900; color: #F5B700; }
+  .export-close {
+    background: rgba(255,255,255,0.12); border: none; color: #FFFFFF;
+    width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
+    font-size: 20px; font-weight: 800;
+  }
+  .export-body { padding: 24px 28px; display: flex; flex-direction: column; gap: 18px; }
+  .export-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .field label {
+    display: block; font-size: 13px; font-weight: 800; color: #7DD3FC;
+    text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px;
+  }
+  .field select, .field input[type="number"] {
+    width: 100%; padding: 10px 14px; border-radius: 10px;
+    border: 1.5px solid rgba(125,211,252,0.4);
+    background: #04132B; color: #FFFFFF; font-family: inherit;
+    font-size: 15px; font-weight: 700;
+  }
+  .range-row { display: flex; align-items: center; gap: 10px; }
+  .range-row span { color: #CBD5E1; font-weight: 700; }
+  .check-row {
+    display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: #E2E8F0;
+    cursor: pointer;
+  }
+  .check-row input { width: 18px; height: 18px; accent-color: #F5B700; }
+  .export-note {
+    background: rgba(15, 118, 110, 0.22);
+    border: 1px solid rgba(94, 234, 212, 0.45);
+    border-radius: 12px; padding: 12px 16px;
+    font-size: 14px; line-height: 1.5; color: #CCFBF1;
+  }
+  .export-status-box {
+    display: none; background: #04132B;
+    border: 1.5px solid rgba(245, 183, 0, 0.45);
+    border-radius: 14px; padding: 16px;
+  }
+  .export-status-box.active { display: block; }
+  .export-status-text { font-size: 15px; font-weight: 800; color: #F5B700; margin-bottom: 10px; }
+  .export-sub-text { font-size: 13px; color: #CBD5E1; margin-top: 8px; }
+  .exp-bar-wrap { height: 12px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; }
+  .exp-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #0D9488, #F5B700); transition: width 0.2s linear; }
+  .exp-preview-wrap {
+    margin-top: 12px; border-radius: 10px; overflow: hidden;
+    border: 1px solid rgba(0,212,255,0.35); background: #020B1A;
+  }
+  #exportCanvasPreview { width: 100%; height: auto; display: block; }
+  .export-actions { display: flex; justify-content: flex-end; gap: 12px; flex-wrap: wrap; }
+  .btn-primary, .btn-secondary, .btn-danger, .btn-download {
+    border: none; border-radius: 12px; padding: 12px 22px;
+    font-family: inherit; font-size: 15px; font-weight: 900; cursor: pointer;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary { background: #F5B700; color: #061C3D; }
+  .btn-secondary { background: rgba(255,255,255,0.12); color: #FFFFFF; }
+  .btn-danger { background: #C81E1E; color: #FFFFFF; }
+  .btn-download { background: #0D9488; color: #FFFFFF; }
+  .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
 </style>
 </head>
 <body>
@@ -257,6 +351,7 @@
     </div>
     <div class="top-right">
       <button class="voice-btn" id="voiceToggleBtn" type="button">🔊 Bấm 1 lần để bật giọng BTV Nam miền Bắc</button>
+      <button class="export-btn" id="openExportBtn" type="button" title="Phím tắt: E">🎬 Xuất video 20 slides</button>
       <div class="clock-box">
         <div class="clock-time" id="clockTime">00:00:00</div>
         <div class="clock-date" id="clockDate">Đang cập nhật...</div>
@@ -298,6 +393,75 @@
   </footer>
 </div>
 
+<!-- HỘP THOẠI XUẤT VIDEO 20 SLIDES (v4.0) -->
+<div class="export-backdrop" id="exportBackdrop">
+  <div class="export-modal" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+    <div class="export-head">
+      <h2 id="exportTitle">🎬 Xuất video 20 slides đăng Fanpage (v4.0)</h2>
+      <button class="export-close" id="closeExportBtn" type="button">×</button>
+    </div>
+    <div class="export-body">
+      <div class="export-grid">
+        <div class="field">
+          <label for="expRes">Độ phân giải video</label>
+          <select id="expRes">
+            <option value="1280x720" selected>HD 1280×720 (Khuyên dùng · Nhẹ, mượt)</option>
+            <option value="1920x1080">Full HD 1920×1080 (Sắc nét tối đa)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="expFps">Tốc độ khung hình</label>
+          <select id="expFps">
+            <option value="24" selected>24 fps (Ổn định, dung lượng gọn)</option>
+            <option value="30">30 fps (Chuyển động mượt)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Phạm vi slide xuất video</label>
+          <div class="range-row">
+            <input type="number" id="expFrom" min="1" value="1">
+            <span>đến</span>
+            <input type="number" id="expTo" min="1" value="20">
+          </div>
+        </div>
+        <div class="field">
+          <label for="expPause">Thời gian nghỉ sau mỗi slide (giây)</label>
+          <input type="number" id="expPause" min="0" max="5" step="0.5" value="1.0">
+        </div>
+      </div>
+
+      <label class="check-row">
+        <input type="checkbox" id="expIncludeAudio" checked>
+        Gắn giọng đọc Biên tập viên Nam miền Bắc (ưu tiên s.audio → audio/s01.mp3..s20.mp3 → Render TTS)
+      </label>
+      <label class="check-row">
+        <input type="checkbox" id="expMonitorAudio" checked>
+        Phát thử tiếng ra loa trong lúc ghi video (tắt nếu muốn xuất âm thầm)
+      </label>
+
+      <div class="export-note">
+        <strong>Lưu ý khi đăng Facebook Fanpage:</strong> Hệ thống tự ưu tiên xuất định dạng <strong>MP4 (H.264/AAC)</strong> nếu Chrome/Edge hỗ trợ; nếu không sẽ xuất <strong>WebM (VP9/Opus)</strong> — cả hai đều tải thẳng lên Fanpage bình thường. Khi xuất đủ 20 slides, tổng thời lượng khoảng 7–10 phút theo đúng tốc độ đọc thật, vui lòng giữ tab trình duyệt luôn mở.
+      </div>
+
+      <div class="export-status-box" id="exportStatusBox">
+        <div class="export-status-text" id="exportStatusText">Sẵn sàng xuất video...</div>
+        <div class="exp-bar-wrap"><div class="exp-bar-fill" id="expBarFill"></div></div>
+        <div class="export-sub-text" id="exportSubText"></div>
+        <div class="exp-preview-wrap">
+          <canvas id="exportCanvasPreview" width="640" height="360"></canvas>
+        </div>
+      </div>
+
+      <div class="export-actions">
+        <button class="btn-secondary" id="cancelModalBtn" type="button">Đóng</button>
+        <button class="btn-danger" id="stopExportBtn" type="button" style="display:none;">⏹ Dừng xuất</button>
+        <a class="btn-download" id="downloadVideoLink" href="#" download style="display:none;">⬇️ Tải video về máy</a>
+        <button class="btn-primary" id="startExportBtn" type="button">🚀 Bắt đầu xuất video</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- Nạp dữ liệu từ slides.js đặt cùng thư mục -->
 <script src="slides.js"></script>
 <script>
@@ -308,32 +472,39 @@
   var TTS_VOICE = "n_hanoi_male_nhabaohoangnam_news_vc";
   var TTS_SPEED_SLIDE1 = 1.0;
   var TTS_SPEED_OTHERS = 1.0;
-  var END_PAUSE_MS = 1200; // Nghỉ 1,2 giây sau khi BTV đọc xong rồi chuyển slide
+  var END_PAUSE_MS = 1200;
   var DEFAULT_DURATION_MS = 30000;
 
-  // Chế độ hiển thị cho 2 Fanpage (?mode=hanoi hoặc mặc định Ứng Thiên Số)
   var params = new URLSearchParams(window.location.search);
-  if (params.get("mode") === "hanoi") {
-    document.getElementById("brandName").textContent = "ỨNG THIÊN - HÀ NỘI · BẢN TIN SỐ";
-    document.getElementById("brandSub").textContent = "Thông tin thời sự & Chuyển đổi số xã Ứng Thiên";
-  }
+  var IS_HANOI_MODE = (params.get("mode") === "hanoi");
+  var BRAND_TITLE = IS_HANOI_MODE ? "ỨNG THIÊN - HÀ NỘI · BẢN TIN SỐ" : "ỨNG THIÊN SỐ — BẢN TIN CHUYỂN ĐỔI SỐ";
+  var BRAND_SUB = IS_HANOI_MODE
+    ? "Thông tin thời sự & Chuyển đổi số xã Ứng Thiên"
+    : "Đảng ủy & Chính quyền xã Ứng Thiên · Thành phố Hà Nội";
 
-  // Đồng hồ trực tiếp
+  document.getElementById("brandName").textContent = BRAND_TITLE;
+  document.getElementById("brandSub").textContent = BRAND_SUB;
+
   var days = ["Chủ Nhật","Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy"];
-  function updateClock() {
+  function getNowDateStrings() {
     var now = new Date();
-    document.getElementById("clockTime").textContent =
+    var timeStr =
       String(now.getHours()).padStart(2,"0") + ":" +
       String(now.getMinutes()).padStart(2,"0") + ":" +
       String(now.getSeconds()).padStart(2,"0");
-    document.getElementById("clockDate").textContent =
+    var dateStr =
       days[now.getDay()] + ", " + String(now.getDate()).padStart(2,"0") + "/" +
       String(now.getMonth()+1).padStart(2,"0") + "/" + now.getFullYear();
+    return { timeStr: timeStr, dateStr: dateStr, now: now };
+  }
+  function updateClock() {
+    var d = getNowDateStrings();
+    document.getElementById("clockTime").textContent = d.timeStr;
+    document.getElementById("clockDate").textContent = d.dateStr;
   }
   updateClock();
   setInterval(updateClock, 1000);
 
-  // Bảng màu hỗ trợ cả v3.2 (cobalt, red, emerald, amber) và bản cũ (tech, party, civic, alert)
   var themes = {
     cobalt:  { main: "#0B4F9E", dark: "#072754" },
     red:     { main: "#9B1C1C", dark: "#581111" },
@@ -347,37 +518,39 @@
 
   var globeIcon = '<svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" stroke="#F5B700"/></svg>';
 
-  // Lấy dữ liệu từ slides.js
   var slideList = (typeof SLIDES !== "undefined" && Array.isArray(SLIDES) && SLIDES.length)
     ? SLIDES
     : (typeof slides !== "undefined" && Array.isArray(slides) ? slides : []);
 
-  if (typeof TICKER_ITEMS !== "undefined" && Array.isArray(TICKER_ITEMS) && TICKER_ITEMS.length) {
-    document.getElementById("tickerText").textContent = "★ " + TICKER_ITEMS.join("  •  ★ ") + " ★";
+  var tickerList = (typeof TICKER_ITEMS !== "undefined" && Array.isArray(TICKER_ITEMS) && TICKER_ITEMS.length)
+    ? TICKER_ITEMS
+    : ["BẢN TIN TỔNG HỢP XÃ ỨNG THIÊN – THÀNH PHỐ HÀ NỘI"];
+
+  var FULL_TICKER_STR = "★ " + tickerList.join("  •  ★ ") + "  •  ";
+  document.getElementById("tickerText").textContent = "★ " + tickerList.join("  •  ★ ") + " ★";
+
+  function getSlideCat(s) {
+    return (s && (s.category || s.tag)) || "TIN TỨC";
   }
 
   // =========================================================================
-  // 2. CHUẨN HÓA VĂN BẢN ĐỌC CHO VBEE (SỬA TỪ VIẾT LIỀN, TIẾNG ANH, NGẮT NGHỈ)
+  // 2. CHUẨN HÓA VĂN BẢN ĐỌC CHO VBEE
   // =========================================================================
   function shapeTextForVbee(raw) {
     if (!raw) return "";
     var t = String(raw).trim();
-
-    // Sửa từ viết liền & tên riêng hay bị đọc sai
     t = t.replace(/Hànộimới|Hà Nội mới|hanoimoi/gi, "Hà Nội Mới");
     t = t.replace(/iHanoi|Ihanoi/gi, "ai Hà Nội");
     t = t.replace(/\bVNeID\b/gi, "vê en ai đi");
     t = t.replace(/\bAI-First\b/gi, "ưu tiên trí tuệ nhân tạo");
     t = t.replace(/\bAI\b/g, "ây ai");
     t = t.replace(/\bOTP\b/gi, "ô tê pê");
-    t = t.replace(/\bSIM\b/g, "xim");
+    t = t.replace(/\bSIM\b/gi, "xim");
     t = t.replace(/\bDeepfake\b/gi, "đíp phếch");
     t = t.replace(/\bAPEC\b/gi, "a pếch");
     t = t.replace(/Online Friday/gi, "On lai Phrai đây");
     t = t.replace(/E5\s*RON\s*92/gi, "E năm rôn chín hai");
     t = t.replace(/E10\s*RON\s*95(?:-III)?/gi, "E mười rôn chín lăm");
-
-    // Mở rộng viết tắt hành chính để đọc tự nhiên
     t = t.replace(/\bTW\b|\bTƯ\b/g, "Trung ương");
     t = t.replace(/\bUBND\b/g, "Ủy ban nhân dân");
     t = t.replace(/\bHĐND\b/g, "Hội đồng nhân dân");
@@ -388,14 +561,11 @@
     t = t.replace(/\bNHNN\b/g, "Ngân hàng Nhà nước");
     t = t.replace(/\bBTV\b/g, "Biên tập viên");
     t = t.replace(/\bCCCD\b/g, "căn cước công dân");
-
-    // Sửa dấu gạch chéo dễ bị đọc dính (xã/phường -> xã, phường)
     t = t.replace(/xã\s*\/\s*phường/gi, "xã, phường");
     t = t.replace(/\s*\/\s*/g, ", ");
     t = t.replace(/°C/g, " độ C");
     t = t.replace(/%/g, " phần trăm");
 
-    // Ngắt câu dài tự nhiên để giọng BTV không bị đọc dồn hơi
     var sentences = t.split(/([.!?]+)/);
     for (var i = 0; i < sentences.length; i += 2) {
       var s = sentences[i];
@@ -406,12 +576,11 @@
       }
       sentences[i] = s;
     }
-    t = sentences.join("").replace(/\s+/g, " ").trim();
-    return t;
+    return sentences.join("").replace(/\s+/g, " ").trim();
   }
 
   // =========================================================================
-  // 3. TRÌNH PHÁT ÂM THANH VBEE CHỐNG MẤT TIẾNG & TỰ ẨN NÚT KHI ĐÃ BẬT
+  // 3. TRÌNH PHÁT ÂM THANH VBEE TRỰC TIẾP (LIVE)
   // =========================================================================
   var idx = 0;
   var elapsed = 0;
@@ -419,29 +588,39 @@
   var voiceEnabled = true;
   var voiceUnlocked = false;
   var isLoadingVoice = false;
+  var isAudioPlaying = false;
+  var isExporting = false;
+  var AUDIO_CACHE_BUST = Date.now();
+  var sharedAudio = new Audio();
   var currentAudio = null;
   var audioBlobCache = {};
   var pendingFetch = {};
   var endPauseTimer = null;
-  var preloadTimer = null;
   var activeSpeakToken = 0;
   var voiceBtn = document.getElementById("voiceToggleBtn");
+  var openExportBtn = document.getElementById("openExportBtn");
+
+  function getStaticAudioUrl(slideIdx) {
+    return "audio/s" + String(slideIdx + 1).padStart(2, "0") + ".mp3?v=" + AUDIO_CACHE_BUST;
+  }
 
   function updateVoiceBtn(statusText) {
     if (!voiceEnabled) {
       voiceBtn.style.display = "inline-flex";
       voiceBtn.textContent = "🔇 Giọng BTV: TẮT (Bấm V để bật)";
       voiceBtn.classList.add("off");
+      openExportBtn.classList.remove("hidden-live");
       return;
     }
-    if (voiceUnlocked && !statusText) {
-      // Đã tự phát thành công -> ẩn nút vàng cho sạch khung hình livestream
+    if (voiceUnlocked && isAudioPlaying && !statusText) {
       voiceBtn.style.display = "none";
+      openExportBtn.classList.add("hidden-live");
       return;
     }
     voiceBtn.style.display = "inline-flex";
     voiceBtn.classList.remove("off");
     voiceBtn.textContent = statusText || "🔊 Bấm 1 lần để bật giọng BTV Nam miền Bắc";
+    openExportBtn.classList.remove("hidden-live");
   }
 
   function fetchWithTimeout(url, options, timeoutMs) {
@@ -451,64 +630,23 @@
     return fetch(url, opts).finally(function () { clearTimeout(timer); });
   }
 
-  var AUDIO_CACHE_BUST = Date.now();
-
-  function getStaticAudioUrl(slideIdx) {
-    return "audio/s" + String(slideIdx + 1).padStart(2, "0") + ".mp3?v=" + AUDIO_CACHE_BUST;
-  }
-
-  function fetchAudioBlob(slideIdx, retryCount) {
+  function fetchTtsBlobFromRender(slideIdx, retryCount) {
     retryCount = retryCount || 0;
     var target = slideList[slideIdx];
-    if (!target) return Promise.reject(new Error("Missing slide"));
-    if (target.audio && target.audio.trim() !== "") return Promise.resolve(target.audio.trim());
-    if (audioBlobCache[slideIdx]) return Promise.resolve(audioBlobCache[slideIdx]);
-    if (pendingFetch[slideIdx]) return pendingFetch[slideIdx];
-
-    // Ưu tiên 1: Thử phát trực tiếp file MP3 tĩnh do GitHub Actions tạo (audio/s01.mp3 ... s20.mp3)
-    if (retryCount === 0) {
-      var staticUrl = getStaticAudioUrl(slideIdx);
-      var pStatic = fetchWithTimeout(staticUrl, { method: "GET" }, 8000)
-        .then(function (resp) {
-          if (!resp.ok) throw new Error("No static audio");
-          return resp.blob();
-        })
-        .then(function (blob) {
-          if (!blob || blob.size < 800) throw new Error("Empty static audio");
-          var blobUrl = URL.createObjectURL(blob);
-          audioBlobCache[slideIdx] = blobUrl;
-          delete pendingFetch[slideIdx];
-          return blobUrl;
-        })
-        .catch(function () {
-          delete pendingFetch[slideIdx];
-          return fetchTtsFromRender(slideIdx, 0);
-        });
-      pendingFetch[slideIdx] = pStatic;
-      return pStatic;
-    }
-    return fetchTtsFromRender(slideIdx, retryCount);
-  }
-
-  function fetchTtsFromRender(slideIdx, retryCount) {
-    var target = slideList[slideIdx];
     if (!target || !target.voice) return Promise.reject(new Error("Missing voice text"));
-    if (pendingFetch[slideIdx]) return pendingFetch[slideIdx];
 
     var shapedText = shapeTextForVbee(target.voice);
-
-    // Ưu tiên POST JSON để không bị giới hạn độ dài URL với đoạn văn dài
     var postUrl = TTS_ENDPOINT + "?voice=" + encodeURIComponent(TTS_VOICE);
-    var p = fetchWithTimeout(postUrl, {
+
+    return fetchWithTimeout(postUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ voice: TTS_VOICE, text: shapedText })
-    }, 25000)
+    }, 28000)
       .then(function (resp) {
         if (!resp.ok) {
-          // Dự phòng GET nếu server chỉ bật GET
           var getUrl = TTS_ENDPOINT + "?voice=" + encodeURIComponent(TTS_VOICE) + "&text=" + encodeURIComponent(shapedText);
-          return fetchWithTimeout(getUrl, { method: "GET" }, 25000);
+          return fetchWithTimeout(getUrl, { method: "GET" }, 28000);
         }
         return resp;
       })
@@ -518,161 +656,161 @@
       })
       .then(function (blob) {
         if (!blob || blob.size < 800) throw new Error("Empty audio");
-        var blobUrl = URL.createObjectURL(blob);
-        audioBlobCache[slideIdx] = blobUrl;
-        delete pendingFetch[slideIdx];
-        return blobUrl;
+        return blob;
       })
       .catch(function (err) {
-        delete pendingFetch[slideIdx];
-        if (retryCount < 3) {
-          return new Promise(function (resolve) {
-            setTimeout(resolve, 1200 * (retryCount + 1));
-          }).then(function () {
-            return fetchTtsFromRender(slideIdx, retryCount + 1);
-          });
+        if (retryCount < 2) {
+          return new Promise(function (resolve) { setTimeout(resolve, 1200 * (retryCount + 1)); })
+            .then(function () { return fetchTtsBlobFromRender(slideIdx, retryCount + 1); });
         }
         throw err;
       });
-
-    pendingFetch[slideIdx] = p;
-    return p;
   }
 
-  function schedulePreloadNext(currentIdx) {
-    if (preloadTimer) clearTimeout(preloadTimer);
-    if (!voiceEnabled || slideList.length < 2) return;
-    preloadTimer = setTimeout(function () {
-      var next1 = (currentIdx + 1) % slideList.length;
-      var next2 = (currentIdx + 2) % slideList.length;
-      fetchAudioBlob(next1, 0).then(function () {
-        return fetchAudioBlob(next2, 0);
-      }).catch(function () {});
-    }, 600);
+  function fetchTtsFromRender(slideIdx) {
+    if (audioBlobCache[slideIdx]) return Promise.resolve(audioBlobCache[slideIdx]);
+    if (pendingFetch[slideIdx]) return pendingFetch[slideIdx];
+    var p = fetchTtsBlobFromRender(slideIdx, 0).then(function (blob) {
+      var blobUrl = URL.createObjectURL(blob);
+      audioBlobCache[slideIdx] = blobUrl;
+      delete pendingFetch[slideIdx];
+      return blobUrl;
+    }).catch(function (err) {
+      delete pendingFetch[slideIdx];
+      throw err;
+    });
+    pendingFetch[slideIdx] = p;
+    return p;
   }
 
   function stopVoice() {
     activeSpeakToken++;
     isLoadingVoice = false;
+    isAudioPlaying = false;
     if (endPauseTimer) { clearTimeout(endPauseTimer); endPauseTimer = null; }
-    if (preloadTimer) { clearTimeout(preloadTimer); preloadTimer = null; }
-    if (currentAudio) {
-      currentAudio.onended = null;
-      currentAudio.onerror = null;
-      currentAudio.onratechange = null;
-      currentAudio.pause();
-      currentAudio.currentTime = 0;
-      currentAudio = null;
-    }
-    // Khóa cứng: tuyệt đối hủy mọi speechSynthesis của trình duyệt để không bao giờ đọc đè tiếng Anh
-    if ("speechSynthesis" in window) {
-      try { window.speechSynthesis.cancel(); } catch (e) {}
+    sharedAudio.onplaying = null;
+    sharedAudio.onended = null;
+    sharedAudio.onerror = null;
+    sharedAudio.onratechange = null;
+    try {
+      sharedAudio.pause();
+      sharedAudio.currentTime = 0;
+    } catch (e) {}
+    currentAudio = null;
+  }
+
+  function playAudioSource(srcUrl, slideIdx, myToken, allowRenderFallback) {
+    if (myToken !== activeSpeakToken || idx !== slideIdx || !voiceEnabled || isExporting) return;
+
+    var speed = (slideIdx === 0) ? TTS_SPEED_SLIDE1 : TTS_SPEED_OTHERS;
+    sharedAudio.src = srcUrl;
+    sharedAudio.defaultPlaybackRate = speed;
+    sharedAudio.playbackRate = speed;
+    sharedAudio.preservesPitch = true;
+
+    var enforceSpeed = function () {
+      if (sharedAudio.playbackRate !== speed) sharedAudio.playbackRate = speed;
+    };
+
+    sharedAudio.onratechange = enforceSpeed;
+    sharedAudio.onplaying = function () {
+      if (myToken !== activeSpeakToken) return;
+      isLoadingVoice = false;
+      isAudioPlaying = true;
+      voiceUnlocked = true;
+      enforceSpeed();
+      updateVoiceBtn();
+    };
+    sharedAudio.onended = function () {
+      if (myToken !== activeSpeakToken || !voiceEnabled || idx !== slideIdx || isExporting) return;
+      isAudioPlaying = false;
+      document.getElementById("progressBar").style.width = "100%";
+      endPauseTimer = setTimeout(function () {
+        idx = (idx + 1) % slideList.length;
+        renderSlide(idx);
+      }, END_PAUSE_MS);
+    };
+    sharedAudio.onerror = function () {
+      if (myToken !== activeSpeakToken) return;
+      isAudioPlaying = false;
+      if (allowRenderFallback) {
+        updateVoiceBtn("⏳ Đang tải giọng BTV từ máy chủ...");
+        fetchTtsFromRender(slideIdx)
+          .then(function (blobUrl) { playAudioSource(blobUrl, slideIdx, myToken, false); })
+          .catch(function () {
+            if (myToken === activeSpeakToken) {
+              isLoadingVoice = false;
+              updateVoiceBtn("⚠️ Không tải được âm thanh (tự chuyển slide)");
+            }
+          });
+      } else {
+        isLoadingVoice = false;
+        updateVoiceBtn("⚠️ Lỗi phát âm thanh (tự chuyển slide)");
+      }
+    };
+
+    currentAudio = sharedAudio;
+    var playPromise = sharedAudio.play();
+    if (playPromise && typeof playPromise.then === "function") {
+      playPromise.catch(function () {
+        if (myToken !== activeSpeakToken) return;
+        isLoadingVoice = false;
+        isAudioPlaying = false;
+        voiceUnlocked = false;
+        updateVoiceBtn("🔊 Bấm 1 lần để bật giọng BTV Nam miền Bắc");
+      });
     }
   }
 
   function speakSlide(slideIdx) {
     stopVoice();
     var s = slideList[slideIdx];
-    if (!voiceEnabled || !s || (!s.voice && !s.audio)) return;
-
+    if (!voiceEnabled || !s || isExporting) return;
     var myToken = activeSpeakToken;
-    isLoadingVoice = !audioBlobCache[slideIdx];
-    if (isLoadingVoice && !voiceUnlocked) {
-      updateVoiceBtn("⏳ Đang tải giọng BTV...");
+    isLoadingVoice = true;
+    if (s.audio && s.audio.trim() !== "") {
+      playAudioSource(s.audio.trim(), slideIdx, myToken, true);
+      return;
     }
-
-    fetchAudioBlob(slideIdx, 0)
-      .then(function (blobUrl) {
-        if (myToken !== activeSpeakToken || idx !== slideIdx || !voiceEnabled) return;
-        isLoadingVoice = false;
-
-        var speed = (slideIdx === 0) ? TTS_SPEED_SLIDE1 : TTS_SPEED_OTHERS;
-        var audio = new Audio(blobUrl);
-        audio.defaultPlaybackRate = speed;
-        audio.playbackRate = speed;
-        audio.preservesPitch = true;
-
-        var enforceSpeed = function () {
-          if (audio.playbackRate !== speed) audio.playbackRate = speed;
-        };
-        audio.onloadedmetadata = enforceSpeed;
-        audio.onratechange = enforceSpeed;
-        audio.onerror = function () {
-          delete audioBlobCache[slideIdx];
-          if (myToken === activeSpeakToken) {
-            currentAudio = null;
-            isLoadingVoice = false;
-          }
-        };
-        audio.onended = function () {
-          if (myToken !== activeSpeakToken || !voiceEnabled || !voiceUnlocked || idx !== slideIdx) return;
-          document.getElementById("progressBar").style.width = "100%";
-          endPauseTimer = setTimeout(function () {
-            idx = (idx + 1) % slideList.length;
-            renderSlide(idx);
-          }, END_PAUSE_MS);
-        };
-
-        currentAudio = audio;
-        var playPromise = audio.play();
-        if (playPromise && typeof playPromise.then === "function") {
-          playPromise.then(function () {
-            if (myToken !== activeSpeakToken) { audio.pause(); return; }
-            voiceUnlocked = true;
-            enforceSpeed();
-            updateVoiceBtn();
-            schedulePreloadNext(slideIdx);
-          }).catch(function () {
-            if (myToken !== activeSpeakToken) return;
-            voiceUnlocked = false;
-            currentAudio = null;
-            updateVoiceBtn();
-          });
-        }
-      })
-      .catch(function () {
-        if (myToken === activeSpeakToken) {
-          isLoadingVoice = false;
-          currentAudio = null;
-        }
-      });
+    playAudioSource(getStaticAudioUrl(slideIdx), slideIdx, myToken, true);
   }
 
   function unlockAndToggleVoice(forceEnable) {
-    voiceUnlocked = true;
     voiceEnabled = (forceEnable !== undefined) ? forceEnable : !voiceEnabled;
-    updateVoiceBtn();
     if (voiceEnabled) {
       speakSlide(idx);
     } else {
       stopVoice();
+      updateVoiceBtn();
     }
   }
 
   voiceBtn.addEventListener("click", function (e) {
     e.stopPropagation();
-    if (!voiceUnlocked) {
+    if (!voiceUnlocked || !isAudioPlaying) {
       unlockAndToggleVoice(true);
     } else {
       unlockAndToggleVoice(!voiceEnabled);
     }
   });
 
-  // Bấm bất kỳ đâu trên màn hình cũng tự mở khóa âm thanh nếu trình duyệt đang chặn
-  document.addEventListener("pointerdown", function () {
+  document.addEventListener("pointerdown", function (e) {
+    if (isExporting) return;
+    if (e.target.closest("#exportBackdrop") || e.target.closest("#openExportBtn")) return;
     if (!voiceUnlocked && voiceEnabled) {
       unlockAndToggleVoice(true);
     }
-  }, { once: true });
+  });
 
   // =========================================================================
   // 4. HIỂN THỊ SLIDE & ĐIỀU KHIỂN
   // =========================================================================
   function renderFallback(s) {
+    var cat = getSlideCat(s);
     document.getElementById("mediaStage").innerHTML =
       '<div class="vector-art">' +
         '<div class="vector-badge">' + globeIcon + '</div>' +
-        '<div class="vector-headline">' + (s.tag || "BẢN TIN SỐ ỨNG THIÊN") + '</div>' +
+        '<div class="vector-headline">' + cat + '</div>' +
         '<div class="vector-sub">' + (s.title || "") + '</div>' +
       '</div>';
   }
@@ -685,7 +823,8 @@
     root.style.setProperty("--theme-main", t.main);
     root.style.setProperty("--theme-dark", t.dark);
 
-    document.getElementById("slideCat").textContent = s.tag || "TIN TỨC";
+    var cat = getSlideCat(s);
+    document.getElementById("slideCat").textContent = cat;
     document.getElementById("slideTitle").textContent = s.title || "";
     document.getElementById("slideCounter").textContent =
       String(i + 1).padStart(2, "0") + " / " + String(slideList.length).padStart(2, "0");
@@ -702,7 +841,7 @@
     document.getElementById("slideCallout").innerHTML = '<div>' + srcText + '</div><div>' + dateText + '</div>';
 
     var stage = document.getElementById("mediaStage");
-    document.getElementById("mediaTag").textContent = s.tag || "MINH HỌA";
+    document.getElementById("mediaTag").textContent = cat;
     document.getElementById("mediaCapTitle").textContent = "Điểm nhấn · Slide " + String(i + 1).padStart(2, "0");
     document.getElementById("mediaCapText").textContent = s.title || "";
 
@@ -725,7 +864,15 @@
   }
 
   document.addEventListener("keydown", function (e) {
-    if (!slideList.length) return;
+    if (e.key === "e" || e.key === "E") {
+      if (!exportBackdrop.classList.contains("open")) openExportModal();
+      return;
+    }
+    if (e.key === "Escape" && !isExporting && exportBackdrop.classList.contains("open")) {
+      closeExportModal();
+      return;
+    }
+    if (isExporting || exportBackdrop.classList.contains("open") || !slideList.length) return;
     if (e.code === "ArrowRight") {
       idx = (idx + 1) % slideList.length;
       renderSlide(idx);
@@ -741,7 +888,7 @@
   renderSlide(0);
 
   setInterval(function () {
-    if (!slideList.length) return;
+    if (!slideList.length || isExporting) return;
     var now = Date.now();
     elapsed += (now - lastTick);
     lastTick = now;
@@ -758,12 +905,687 @@
     }
 
     var isSpeaking = currentAudio && !currentAudio.paused && !currentAudio.ended;
-    // Không tự chuyển slide khi giọng BTV đang tải hoặc đang đọc
     if (elapsed >= slideDuration && !isSpeaking && !isLoadingVoice && !endPauseTimer) {
       idx = (idx + 1) % slideList.length;
       renderSlide(idx);
     }
   }, 250);
+
+  // =========================================================================
+  // 5. TRÌNH XUẤT VIDEO 20 SLIDES ĐĂNG FANPAGE (CANVAS 2D + WEB AUDIO API)
+  // =========================================================================
+  var exportBackdrop = document.getElementById("exportBackdrop");
+  var expFromEl = document.getElementById("expFrom");
+  var expToEl = document.getElementById("expTo");
+  var expResEl = document.getElementById("expRes");
+  var expFpsEl = document.getElementById("expFps");
+  var expPauseEl = document.getElementById("expPause");
+  var expIncludeAudioEl = document.getElementById("expIncludeAudio");
+  var expMonitorAudioEl = document.getElementById("expMonitorAudio");
+  var exportStatusBox = document.getElementById("exportStatusBox");
+  var exportStatusText = document.getElementById("exportStatusText");
+  var exportSubText = document.getElementById("exportSubText");
+  var expBarFill = document.getElementById("expBarFill");
+  var startExportBtn = document.getElementById("startExportBtn");
+  var stopExportBtn = document.getElementById("stopExportBtn");
+  var closeExportBtn = document.getElementById("closeExportBtn");
+  var cancelModalBtn = document.getElementById("cancelModalBtn");
+  var downloadVideoLink = document.getElementById("downloadVideoLink");
+  var previewCanvas = document.getElementById("exportCanvasPreview");
+  var previewCtx = previewCanvas.getContext("2d");
+
+  var cancelExportFlag = false;
+  var currentDownloadUrl = null;
+
+  function openExportModal() {
+    if (slideList.length) {
+      expFromEl.max = String(slideList.length);
+      expToEl.max = String(slideList.length);
+      expToEl.value = String(slideList.length);
+    }
+    exportBackdrop.classList.add("open");
+  }
+  function closeExportModal() {
+    if (isExporting) return;
+    exportBackdrop.classList.remove("open");
+  }
+  openExportBtn.addEventListener("click", openExportModal);
+  closeExportBtn.addEventListener("click", closeExportModal);
+  cancelModalBtn.addEventListener("click", closeExportModal);
+
+  function pickSupportedMime() {
+    var candidates = [
+      { mime: "video/mp4;codecs=avc1.42E01E,mp4a.40.2", ext: "mp4" },
+      { mime: "video/mp4;codecs=avc1,mp4a.40.2", ext: "mp4" },
+      { mime: "video/mp4", ext: "mp4" },
+      { mime: "video/webm;codecs=vp9,opus", ext: "webm" },
+      { mime: "video/webm;codecs=vp8,opus", ext: "webm" },
+      { mime: "video/webm", ext: "webm" }
+    ];
+    for (var i = 0; i < candidates.length; i++) {
+      if (window.MediaRecorder && MediaRecorder.isTypeSupported(candidates[i].mime)) {
+        return candidates[i];
+      }
+    }
+    return { mime: "", ext: "webm" };
+  }
+
+  function roundRectPath(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function wrapTextLines(ctx, text, maxWidth, maxLines) {
+    var words = String(text || "").split(/\s+/);
+    var lines = [];
+    var current = "";
+    for (var i = 0; i < words.length; i++) {
+      var test = current ? (current + " " + words[i]) : words[i];
+      if (ctx.measureText(test).width > maxWidth && current) {
+        lines.push(current);
+        current = words[i];
+        if (maxLines && lines.length >= maxLines - 1) {
+          var rest = words.slice(i).join(" ");
+          while (rest.length > 3 && ctx.measureText(rest + "...").width > maxWidth) {
+            rest = rest.slice(0, -1).trim();
+          }
+          lines.push(rest + (ctx.measureText(words.slice(i).join(" ")).width > maxWidth ? "..." : ""));
+          return lines;
+        }
+      } else {
+        current = test;
+      }
+    }
+    if (current) lines.push(current);
+    return lines;
+  }
+
+  function loadCorsImage(url, timeoutMs) {
+    return new Promise(function (resolve) {
+      if (!url || !url.trim()) { resolve(null); return; }
+      var done = false;
+      var img = new Image();
+      img.crossOrigin = "anonymous";
+      var timer = setTimeout(function () {
+        if (!done) { done = true; resolve(null); }
+      }, timeoutMs || 6000);
+      img.onload = function () {
+        if (done) return;
+        done = true; clearTimeout(timer);
+        // Xác nhận ảnh không làm tainted canvas
+        try {
+          var tc = document.createElement("canvas");
+          tc.width = 2; tc.height = 2;
+          var tctx = tc.getContext("2d");
+          tctx.drawImage(img, 0, 0, 2, 2);
+          tctx.getImageData(0, 0, 1, 1);
+          resolve(img);
+        } catch (e) {
+          resolve(null);
+        }
+      };
+      img.onerror = function () {
+        if (!done) { done = true; clearTimeout(timer); resolve(null); }
+      };
+      img.src = url.trim();
+    });
+  }
+
+  function fetchAudioBuffer(slideIdx, audioCtx) {
+    var s = slideList[slideIdx];
+    var tryFetchArrayBuffer = function (url) {
+      return fetchWithTimeout(url, { method: "GET" }, 15000).then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.arrayBuffer();
+      });
+    };
+
+    var chain = Promise.reject(new Error("start"));
+    if (s && s.audio && s.audio.trim() !== "") {
+      chain = chain.catch(function () { return tryFetchArrayBuffer(s.audio.trim()); });
+    }
+    chain = chain.catch(function () { return tryFetchArrayBuffer(getStaticAudioUrl(slideIdx)); });
+    chain = chain.catch(function () {
+      return fetchTtsBlobFromRender(slideIdx, 0).then(function (blob) { return blob.arrayBuffer(); });
+    });
+
+    return chain.then(function (arrBuf) {
+      return audioCtx.decodeAudioData(arrBuf.slice(0));
+    }).catch(function () {
+      return null;
+    });
+  }
+
+  function drawStudioFrame(ctx, W, H, s, slideIdx, imgObj, slidePct, globalElapsedSec, tickerWidth) {
+    var scale = W / 1920;
+    var t = themes[s.theme] || themes.cobalt;
+    var cat = getSlideCat(s);
+    var d = getNowDateStrings();
+
+    ctx.save();
+    ctx.scale(scale, scale);
+
+    // 1. Nền studio
+    var bgGrad = ctx.createRadialGradient(345, 195, 40, 345, 195, 1650);
+    bgGrad.addColorStop(0, t.main);
+    bgGrad.addColorStop(0.58, t.dark);
+    bgGrad.addColorStop(1, "#04132B");
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    // Lưới nền nhẹ
+    ctx.strokeStyle = "rgba(0,212,255,0.08)";
+    ctx.lineWidth = 1;
+    for (var gx = 0; gx < 1920; gx += 64) {
+      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, 1080); ctx.stroke();
+    }
+    for (var gy = 0; gy < 1080; gy += 64) {
+      ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(1920, gy); ctx.stroke();
+    }
+
+    // 2. Topbar
+    ctx.fillStyle = "rgba(4, 19, 43, 0.85)";
+    ctx.fillRect(0, 0, 1920, 106);
+    ctx.fillStyle = "#C81E1E";
+    ctx.fillRect(0, 102, 1248, 4);
+    ctx.fillStyle = "#F5B700";
+    ctx.fillRect(1248, 102, 672, 4);
+
+    // Pill "BẢN TIN SỐ" (hoặc TRỰC TIẾP)
+    roundRectPath(ctx, 48, 30, 184, 46, 23);
+    ctx.fillStyle = "#C81E1E";
+    ctx.fill();
+    ctx.fillStyle = "#FFFFFF";
+    ctx.beginPath(); ctx.arc(76, 53, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.font = "900 18px 'Noto Sans', sans-serif";
+    ctx.textBaseline = "middle";
+    ctx.fillText("BẢN TIN", 92, 54);
+
+    // Brand name
+    ctx.fillStyle = "#F5B700";
+    ctx.font = "900 29px 'Noto Sans', sans-serif";
+    ctx.fillText(BRAND_TITLE, 252, 44);
+    ctx.fillStyle = "#CFE4FF";
+    ctx.font = "600 15px 'Noto Sans', sans-serif";
+    ctx.fillText(BRAND_SUB.toUpperCase(), 252, 73);
+
+    // Đồng hồ góc phải
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "900 36px 'Noto Sans', sans-serif";
+    ctx.fillText(d.timeStr, 1872, 42);
+    ctx.fillStyle = "#7DD3FC";
+    ctx.font = "600 15px 'Noto Sans', sans-serif";
+    ctx.fillText(d.dateStr, 1872, 72);
+    ctx.textAlign = "left";
+
+    // 3. Panel Trái (Nội dung Slide)
+    var lx = 48, ly = 136, lw = 1068, lh = 856;
+    ctx.save();
+    roundRectPath(ctx, lx, ly, lw, lh, 24);
+    ctx.clip();
+    ctx.fillStyle = "#F4F7FB";
+    ctx.fillRect(lx, ly, lw, lh);
+
+    // Header panel trái
+    var hdrGrad = ctx.createLinearGradient(lx, ly, lx + lw, ly + 220);
+    hdrGrad.addColorStop(0, t.main);
+    hdrGrad.addColorStop(1, t.dark);
+    ctx.fillStyle = hdrGrad;
+    ctx.fillRect(lx, ly, lw, 200);
+
+    // Badge category
+    ctx.font = "800 15px 'Noto Sans', sans-serif";
+    var catText = cat.toUpperCase();
+    var catW = Math.min(480, ctx.measureText(catText).width + 36);
+    roundRectPath(ctx, lx + 36, ly + 26, catW, 34, 17);
+    ctx.fillStyle = "rgba(245,183,0,0.22)";
+    ctx.fill();
+    ctx.strokeStyle = "#F5B700";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = "#F5B700";
+    ctx.fillText(catText, lx + 54, ly + 44);
+
+    // Counter
+    var ctrStr = String(slideIdx + 1).padStart(2, "0") + " / " + String(slideList.length).padStart(2, "0");
+    roundRectPath(ctx, lx + lw - 156, ly + 28, 120, 46, 12);
+    ctx.fillStyle = "rgba(255,255,255,0.16)";
+    ctx.fill();
+    ctx.fillStyle = "#E0F2FE";
+    ctx.font = "900 22px 'Noto Sans', sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(ctrStr, lx + lw - 96, ly + 52);
+    ctx.textAlign = "left";
+
+    // Slide title
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "900 32px 'Noto Sans', sans-serif";
+    var titleLines = wrapTextLines(ctx, s.title || "", lw - 210, 2);
+    for (var ti = 0; ti < titleLines.length; ti++) {
+      ctx.fillText(titleLines[ti], lx + 36, ly + 98 + ti * 42);
+    }
+
+    // 3 Bullets
+    var bullets = Array.isArray(s.bullets) ? s.bullets.slice(0, 3) : [];
+    var isRedTheme = (s.theme === "red" || s.theme === "party" || s.theme === "alert");
+    var byStart = ly + 236;
+    var bh = 160;
+    var bgap = 22;
+    for (var bi = 0; bi < bullets.length; bi++) {
+      var by = byStart + bi * (bh + bgap);
+      var accentColor = (isRedTheme && bi === 0) ? "#C81E1E" : t.main;
+
+      roundRectPath(ctx, lx + 36, by, lw - 72, bh, 16);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+      ctx.strokeStyle = "#D6E2F0";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Vạch màu bên trái
+      ctx.fillStyle = accentColor;
+      roundRectPath(ctx, lx + 36, by, 10, bh, 5);
+      ctx.fill();
+
+      // Số thứ tự
+      ctx.fillStyle = accentColor;
+      ctx.beginPath(); ctx.arc(lx + 78, by + bh / 2, 18, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "900 18px 'Noto Sans', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(String(bi + 1), lx + 78, by + bh / 2 + 1);
+      ctx.textAlign = "left";
+
+      // Nội dung bullet
+      ctx.fillStyle = "#1E293B";
+      ctx.font = "600 22px 'Noto Sans', sans-serif";
+      var bLines = wrapTextLines(ctx, bullets[bi], lw - 165, 3);
+      var blockH = bLines.length * 32;
+      var lineY = by + (bh - blockH) / 2 + 16;
+      for (var li = 0; li < bLines.length; li++) {
+        ctx.fillText(bLines[li], lx + 114, lineY + li * 32);
+      }
+    }
+
+    // Callout nguồn & ngày đăng
+    var cy = ly + lh - 78;
+    roundRectPath(ctx, lx + 36, cy, lw - 72, 54, 14);
+    ctx.fillStyle = t.main;
+    ctx.fill();
+    ctx.fillStyle = "#F5B700";
+    ctx.font = "800 18px 'Noto Sans', sans-serif";
+    ctx.fillText("Nguồn: ", lx + 58, cy + 28);
+    var srcLabelW = ctx.measureText("Nguồn: ").width;
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "700 18px 'Noto Sans', sans-serif";
+    ctx.fillText(s.source || "Ban Biên tập Ứng Thiên Số", lx + 58 + srcLabelW, cy + 28);
+    if (s.publishedAt) {
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#F5B700";
+      ctx.font = "800 18px 'Noto Sans', sans-serif";
+      ctx.fillText("Ngày đăng: " + s.publishedAt, lx + lw - 58, cy + 28);
+      ctx.textAlign = "left";
+    }
+
+    // Thanh tiến trình slide
+    ctx.fillStyle = "#CBD5E1";
+    ctx.fillRect(lx, ly + lh - 8, lw, 8);
+    var pGrad = ctx.createLinearGradient(lx, 0, lx + lw, 0);
+    pGrad.addColorStop(0, "#C81E1E");
+    pGrad.addColorStop(1, "#F5B700");
+    ctx.fillStyle = pGrad;
+    ctx.fillRect(lx, ly + lh - 8, lw * Math.max(0, Math.min(1, slidePct)), 8);
+    ctx.restore();
+
+    // Viền bóng nhẹ panel trái
+    roundRectPath(ctx, lx, ly, lw, lh, 24);
+    ctx.strokeStyle = "rgba(255,255,255,0.22)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // 4. Panel Phải (Ảnh thật Ken Burns hoặc Vector Card sắc nét)
+    var rx = 1150, ry = 136, rw = 722, rh = 856;
+    ctx.save();
+    roundRectPath(ctx, rx, ry, rw, rh, 24);
+    ctx.clip();
+
+    var capH = 122;
+    var stageH = rh - capH;
+    var mGrad = ctx.createRadialGradient(rx + rw / 2, ry + stageH * 0.42, 40, rx + rw / 2, ry + stageH * 0.42, 520);
+    mGrad.addColorStop(0, "rgba(14,92,184,0.65)");
+    mGrad.addColorStop(1, "#051836");
+    ctx.fillStyle = mGrad;
+    ctx.fillRect(rx, ry, rw, stageH);
+
+    if (imgObj) {
+      // Vẽ ảnh cover + hiệu ứng Ken Burns nhẹ
+      var zoom = 1.0 + 0.08 * slidePct;
+      var iRatio = imgObj.width / imgObj.height;
+      var bRatio = rw / stageH;
+      var dw, dh;
+      if (iRatio > bRatio) {
+        dh = stageH * zoom;
+        dw = dh * iRatio;
+      } else {
+        dw = rw * zoom;
+        dh = dw / iRatio;
+      }
+      var dx = rx + (rw - dw) / 2 - (10 * slidePct);
+      var dy = ry + (stageH - dh) / 2 - (10 * slidePct);
+      ctx.save();
+      ctx.beginPath(); ctx.rect(rx, ry, rw, stageH); ctx.clip();
+      ctx.drawImage(imgObj, dx, dy, dw, dh);
+      ctx.restore();
+    } else {
+      // Vẽ Vector Emblem đẹp, không bao giờ lỗi CORS
+      var cx = rx + rw / 2;
+      var cyVec = ry + stageH / 2 - 54;
+      ctx.fillStyle = "rgba(255,255,255,0.08)";
+      ctx.beginPath(); ctx.arc(cx, cyVec, 110, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "rgba(245,183,0,0.75)";
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      // Biểu tượng quả địa cầu chuyển đổi số
+      ctx.strokeStyle = "#00D4FF";
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(cx, cyVec, 52, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx - 52, cyVec); ctx.lineTo(cx + 52, cyVec); ctx.stroke();
+      ctx.strokeStyle = "#F5B700";
+      ctx.beginPath(); ctx.ellipse(cx, cyVec, 24, 52, 0, 0, Math.PI * 2); ctx.stroke();
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#F5B700";
+      ctx.font = "900 28px 'Noto Sans', sans-serif";
+      var hLines = wrapTextLines(ctx, catText, rw - 90, 2);
+      for (var hi = 0; hi < hLines.length; hi++) {
+        ctx.fillText(hLines[hi], cx, cyVec + 162 + hi * 36);
+      }
+      ctx.fillStyle = "#DCEBFF";
+      ctx.font = "600 21px 'Noto Sans', sans-serif";
+      var sLines = wrapTextLines(ctx, s.title || "", rw - 110, 3);
+      for (var si = 0; si < sLines.length; si++) {
+        ctx.fillText(sLines[si], cx, cyVec + 162 + hLines.length * 36 + 24 + si * 30);
+      }
+      ctx.textAlign = "left";
+    }
+
+    // Tag góc trên ảnh
+    ctx.font = "800 14px 'Noto Sans', sans-serif";
+    var mTagW = Math.min(460, ctx.measureText(catText).width + 32);
+    roundRectPath(ctx, rx + 20, ry + 20, mTagW, 34, 17);
+    ctx.fillStyle = "rgba(4,19,43,0.84)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(245,183,0,0.7)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = "#F5B700";
+    ctx.fillText(catText, rx + 36, ry + 38);
+
+    // Caption dưới ảnh
+    ctx.fillStyle = "rgba(4,19,43,0.95)";
+    ctx.fillRect(rx, ry + stageH, rw, capH);
+    ctx.fillStyle = "rgba(0,212,255,0.4)";
+    ctx.fillRect(rx, ry + stageH, rw, 2);
+    ctx.fillStyle = "#7DD3FC";
+    ctx.font = "800 15px 'Noto Sans', sans-serif";
+    ctx.fillText("ĐIỂM NHẤN · SLIDE " + String(slideIdx + 1).padStart(2, "0"), rx + 28, ry + stageH + 34);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "700 20px 'Noto Sans', sans-serif";
+    var capLines = wrapTextLines(ctx, s.title || "", rw - 56, 2);
+    for (var ci = 0; ci < capLines.length; ci++) {
+      ctx.fillText(capLines[ci], rx + 28, ry + stageH + 66 + ci * 28);
+    }
+    ctx.restore();
+
+    roundRectPath(ctx, rx, ry, rw, rh, 24);
+    ctx.strokeStyle = "rgba(0,212,255,0.42)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // 5. Bottom Ticker
+    ctx.fillStyle = "#04132B";
+    ctx.fillRect(0, 1020, 1920, 60);
+    ctx.fillStyle = "rgba(0,212,255,0.5)";
+    ctx.fillRect(0, 1020, 1920, 2);
+
+    // Ticker text scrolling
+    ctx.save();
+    ctx.beginPath(); ctx.rect(200, 1022, 1720, 58); ctx.clip();
+    ctx.fillStyle = "#F8FAFC";
+    ctx.font = "700 20px 'Noto Sans', sans-serif";
+    var pxSpeed = 105; // px/giây
+    var offset = (globalElapsedSec * pxSpeed) % tickerWidth;
+    var tx = 220 - offset;
+    ctx.fillText(FULL_TICKER_STR, tx, 1051);
+    ctx.fillText(FULL_TICKER_STR, tx + tickerWidth, 1051);
+    ctx.restore();
+
+    // Nhãn đỏ ticker
+    ctx.fillStyle = "#C81E1E";
+    ctx.fillRect(0, 1020, 200, 60);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "900 18px 'Noto Sans', sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("BẢN TIN SỐ", 100, 1051);
+    ctx.textAlign = "left";
+
+    ctx.restore();
+  }
+
+  function formatSeconds(sec) {
+    var m = Math.floor(sec / 60);
+    var s = Math.floor(sec % 60);
+    return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  }
+
+  startExportBtn.addEventListener("click", async function () {
+    if (!slideList.length || isExporting) return;
+
+    var fromSlide = Math.max(1, Math.min(slideList.length, parseInt(expFromEl.value, 10) || 1));
+    var toSlide = Math.max(fromSlide, Math.min(slideList.length, parseInt(expToEl.value, 10) || slideList.length));
+    var resParts = (expResEl.value || "1280x720").split("x");
+    var W = parseInt(resParts[0], 10) || 1280;
+    var H = parseInt(resParts[1], 10) || 720;
+    var FPS = parseInt(expFpsEl.value, 10) || 24;
+    var pauseSec = Math.max(0, Math.min(5, parseFloat(expPauseEl.value) || 1.0));
+    var includeAudio = expIncludeAudioEl.checked;
+    var monitorAudio = expMonitorAudioEl.checked;
+
+    // Dừng phát live hiện tại để tránh đè tiếng
+    stopVoice();
+    isExporting = true;
+    cancelExportFlag = false;
+    exportStatusBox.classList.add("active");
+    startExportBtn.disabled = true;
+    closeExportBtn.disabled = true;
+    cancelModalBtn.disabled = true;
+    stopExportBtn.style.display = "inline-flex";
+    downloadVideoLink.style.display = "none";
+    if (currentDownloadUrl) { URL.revokeObjectURL(currentDownloadUrl); currentDownloadUrl = null; }
+
+    var offCanvas = document.createElement("canvas");
+    offCanvas.width = W;
+    offCanvas.height = H;
+    var offCtx = offCanvas.getContext("2d");
+
+    // Đo độ rộng ticker chuẩn
+    offCtx.font = "700 " + Math.round(20 * (W / 1920)) + "px 'Noto Sans', sans-serif";
+    var tickerWidthLogical = Math.max(1800, (offCtx.measureText(FULL_TICKER_STR).width / (W / 1920)));
+
+    var videoStream = offCanvas.captureStream(FPS);
+    var combinedStream = new MediaStream();
+    videoStream.getVideoTracks().forEach(function (tr) { combinedStream.addTrack(tr); });
+
+    var audioCtx = null;
+    var audioDest = null;
+    if (includeAudio && (window.AudioContext || window.webkitAudioContext)) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AC();
+      if (audioCtx.state === "suspended") {
+        try { await audioCtx.resume(); } catch (e) {}
+      }
+      audioDest = audioCtx.createMediaStreamDestination();
+      audioDest.stream.getAudioTracks().forEach(function (tr) { combinedStream.addTrack(tr); });
+    }
+
+    var formatInfo = pickSupportedMime();
+    var recOpts = { videoBitsPerSecond: (W >= 1920 ? 5000000 : 2800000) };
+    if (formatInfo.mime) recOpts.mimeType = formatInfo.mime;
+    if (includeAudio) recOpts.audioBitsPerSecond = 128000;
+
+    var recorder;
+    try {
+      recorder = new MediaRecorder(combinedStream, recOpts);
+    } catch (e) {
+      recorder = new MediaRecorder(combinedStream);
+    }
+
+    var chunks = [];
+    recorder.ondataavailable = function (ev) {
+      if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+    };
+
+    var stopPromise = new Promise(function (resolve) {
+      recorder.onstop = resolve;
+    });
+
+    recorder.start(1000);
+
+    var totalSlidesToExport = toSlide - fromSlide + 1;
+    var globalStart = performance.now();
+    var frameIntervalMs = 1000 / FPS;
+    var activeSourceNode = null;
+
+    var stopHandler = function () {
+      cancelExportFlag = true;
+      exportStatusText.textContent = "Đang dừng xuất video...";
+      if (activeSourceNode) {
+        try { activeSourceNode.stop(); } catch (e) {}
+      }
+    };
+    stopExportBtn.onclick = stopHandler;
+
+    var waitNextFrame = function (ms) {
+      return new Promise(function (resolve) { setTimeout(resolve, ms); });
+    };
+
+    var exportedCount = 0;
+    for (var sNum = fromSlide; sNum <= toSlide; sNum++) {
+      if (cancelExportFlag) break;
+      var sIdx = sNum - 1;
+      var sObj = slideList[sIdx];
+
+      exportStatusText.textContent =
+        "⏳ Đang nạp ảnh & giọng đọc — Slide " + String(sNum).padStart(2, "0") + " / " + String(toSlide).padStart(2, "0");
+      exportSubText.textContent = sObj.title || "";
+
+      // Tải song song ảnh (có kiểm tra CORS) + âm thanh
+      var assets = await Promise.all([
+        loadCorsImage(sObj.img, 6000),
+        (includeAudio && audioCtx) ? fetchAudioBuffer(sIdx, audioCtx) : Promise.resolve(null)
+      ]);
+      var imgObj = assets[0];
+      var audioBuf = assets[1];
+
+      if (cancelExportFlag) break;
+
+      var speechSec = audioBuf ? audioBuf.duration : Math.min(8, (sObj.duration || 6));
+      var totalSlideSec = speechSec + pauseSec;
+
+      if (includeAudio && audioCtx && audioBuf) {
+        var src = audioCtx.createBufferSource();
+        src.buffer = audioBuf;
+        src.connect(audioDest);
+        if (monitorAudio) src.connect(audioCtx.destination);
+        activeSourceNode = src;
+        try { src.start(); } catch (e) {}
+      }
+
+      var slideStart = performance.now();
+      while (!cancelExportFlag) {
+        var now = performance.now();
+        var sElapsedSec = (now - slideStart) / 1000;
+        var gElapsedSec = (now - globalStart) / 1000;
+        var slidePct = Math.min(1, sElapsedSec / Math.max(0.1, totalSlideSec));
+
+        drawStudioFrame(offCtx, W, H, sObj, sIdx, imgObj, slidePct, gElapsedSec, tickerWidthLogical);
+        // Sao chép bản xem trước nhỏ lên modal
+        previewCtx.drawImage(offCanvas, 0, 0, previewCanvas.width, previewCanvas.height);
+
+        var overallPct = ((exportedCount + slidePct) / totalSlidesToExport) * 100;
+        expBarFill.style.width = Math.min(100, overallPct).toFixed(1) + "%";
+        exportStatusText.textContent =
+          "🔴 Đang ghi hình Slide " + String(sNum).padStart(2, "0") + "/" + String(toSlide).padStart(2, "0") +
+          " · " + overallPct.toFixed(0) + "% · Đã ghi " + formatSeconds(gElapsedSec);
+        exportSubText.textContent =
+          (imgObj ? "✓ Ảnh gốc sắc nét" : "◈ Thẻ đồ họa chuẩn (không vướng CORS)") + "  |  " +
+          (audioBuf ? ("✓ Giọng BTV (" + speechSec.toFixed(1) + "s)") : (includeAudio ? "⚠️ Không tải được tiếng slide này" : "Chế độ không tiếng"));
+
+        if (sElapsedSec >= totalSlideSec) break;
+        var renderCost = performance.now() - now;
+        await waitNextFrame(Math.max(4, frameIntervalMs - renderCost));
+      }
+
+      if (activeSourceNode) {
+        try { activeSourceNode.stop(); } catch (e) {}
+        activeSourceNode = null;
+      }
+      exportedCount++;
+    }
+
+    if (recorder.state !== "inactive") {
+      recorder.stop();
+    }
+    await stopPromise;
+    if (audioCtx) {
+      try { await audioCtx.close(); } catch (e) {}
+    }
+
+    var blob = new Blob(chunks, { type: recorder.mimeType || "video/webm" });
+    var ext = (recorder.mimeType && recorder.mimeType.indexOf("mp4") !== -1) ? "mp4" : "webm";
+    var nowD = new Date();
+    var fileTag = nowD.getFullYear() +
+      String(nowD.getMonth() + 1).padStart(2, "0") +
+      String(nowD.getDate()).padStart(2, "0") + "_" +
+      String(nowD.getHours()).padStart(2, "0") +
+      String(nowD.getMinutes()).padStart(2, "0");
+    var fileName = "Ban_tin_Ung_Thien_" + (IS_HANOI_MODE ? "HaNoi_" : "So_") + fileTag + "." + ext;
+
+    currentDownloadUrl = URL.createObjectURL(blob);
+    downloadVideoLink.href = currentDownloadUrl;
+    downloadVideoLink.download = fileName;
+    downloadVideoLink.style.display = "inline-flex";
+
+    var sizeMb = (blob.size / (1024 * 1024)).toFixed(1);
+    expBarFill.style.width = cancelExportFlag ? expBarFill.style.width : "100%";
+    exportStatusText.textContent = cancelExportFlag
+      ? ("⚠️ Đã dừng sớm — Đã lưu " + exportedCount + " slides (" + sizeMb + " MB)")
+      : ("✅ Hoàn tất xuất video " + exportedCount + " slides (" + sizeMb + " MB · " + ext.toUpperCase() + ")");
+    exportSubText.textContent = "Đã tự động kích hoạt tải file: " + fileName + " — sẵn sàng đăng lên Fanpage!";
+
+    // Tự động bấm tải về máy
+    if (blob.size > 10000) {
+      downloadVideoLink.click();
+    }
+
+    isExporting = false;
+    stopExportBtn.style.display = "none";
+    startExportBtn.disabled = false;
+    closeExportBtn.disabled = false;
+    cancelModalBtn.disabled = false;
+    startExportBtn.textContent = "🔄 Xuất lại video";
+  });
 </script>
 </body>
 </html>
