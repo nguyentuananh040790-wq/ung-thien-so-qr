@@ -1,338 +1,339 @@
 const SLIDES = [
   {
     id: 1,
+    category: "TỔNG KẾT 2026",
     theme: "cobalt",
-    category: "THỜI TIẾT HÔM NAY",
-    title: "Hà Nội sáng 20/12 rét đậm 10–12 độ C, trưa hửng nắng",
-    source: "Báo Lao Động",
-    publishedAt: "19/12/2026",
-    img: "https://media-cdn-v2.laodong.vn/storage/newsportal/2026/12/19/1819709/Ha-Noi-Thoi-Tiet-5-1.jpg?w=660",
+    title: "Bản tin Đặc biệt cuối năm: Xã Ứng Thiên bứt phá toàn diện năm 2026",
+    source: "Báo Hànộimới",
+    publishedAt: "16/12/2026",
+    img: "https://hnm.1cdn.vn/2026/12/16/ae4e36abce/nguyen-chi-vien.jpg",
     audio: "",
     bullets: [
-      "Sáng sớm 20/12, Hà Nội rét đậm 10 đến 12 độ C, gió Đông Bắc cấp ba, mưa vài nơi.",
-      "Nhiệt độ cao nhất trưa và chiều nay lên mức 14 đến 16 độ C, thời tiết bớt mưa.",
-      "Dù chất lượng không khí ở mức trung bình, bà con cần giữ ấm cổ, ngực khi ra đường."
+      "Hoàn thành 10/10 chỉ tiêu Thành phố giao và 6/6 chỉ tiêu Hội đồng nhân dân xã.",
+      "Kinh tế tăng trưởng 9%, thu ngân sách vượt 17,1%, toàn xã không còn hộ nghèo.",
+      "Đột phá tinh gọn bộ máy, thông qua quy hoạch đến 2045 và chuyển đổi số thực chất."
     ],
-    voice: "Kính chào quý vị và bà con nhân dân xã Ứng Thiên buổi sáng Chủ Nhật, ngày 20 tháng 12 năm 2026. Sáng nay, Thành phố Hà Nội tiếp tục rét đậm, nhiệt độ thấp nhất phổ biến 10 đến 12 độ C, gió Đông Bắc cấp ba. Trưa và chiều nay nhiệt độ tăng lên 14 đến 16 độ C. Bà con ra đường sáng sớm nhớ giữ ấm kỹ vùng cổ và ngực."
+    voice: "Kính chào bà con xã Ứng Thiên. Hôm nay, Thứ Tư ngày 30 tháng 12 năm 2026, mời bà con cùng nhìn lại Bản tin Đặc biệt Tổng kết năm 2026. Tròn một năm vận hành mô hình chính quyền địa phương hai cấp, xã Ứng Thiên đã hoàn thành toàn bộ 10 chỉ tiêu Thành phố giao, kinh tế tăng trưởng 9 phần trăm, thu ngân sách vượt 17 phẩy 1 phần trăm và toàn xã không còn hộ nghèo."
   },
   {
     id: 2,
+    category: "BẦU CỬ 2026",
     theme: "red",
-    category: "AN SINH THỦ ĐÔ",
-    title: "Hà Nội chi hơn 223 tỷ đồng hỗ trợ bảo hiểm cho người dân",
-    source: "Báo Hànộimới",
-    publishedAt: "19/12/2026",
-    img: "https://hnm.1cdn.vn/2026/12/19/1780071e8d/quang-canh-cong-tac-thu.jpeg",
+    title: "99,99% cử tri đi bầu, bầu đủ 25 đại biểu Hội đồng nhân dân xã khóa II",
+    source: "Cổng Thông tin điện tử Thành ủy Hà Nội",
+    publishedAt: "19/03/2026",
+    img: "https://file.thanhuyhanoi.vn/thanhuy/public/0/1/2026/3/11/50038409/dd441bd8-3e7a-49d1-b714-c44271470607.jpg",
     audio: "",
     bullets: [
-      "Thành phố hỗ trợ bảo hiểm xã hội tự nguyện cho 156.904 người với hơn 65,9 tỷ đồng.",
-      "Hỗ trợ bảo hiểm y tế cho 347.425 người với kinh phí trên 157,1 tỷ đồng trong năm 2026.",
-      "Tỷ lệ bao phủ bảo hiểm y tế toàn Thành phố đạt 96,6 phần trăm dân số, vượt kế hoạch."
+      "Ngày 15/03/2026 có 35.520 trên 35.522 cử tri tham gia bỏ phiếu tại 29 khu vực.",
+      "Cử tri bầu đủ 25 đại biểu Hội đồng nhân dân xã khóa II từ 40 người ứng cử.",
+      "Ủy ban Mặt trận Tổ quốc xã được Chủ tịch Thành phố tặng Bằng khen."
     ],
-    voice: "Tin vui về an sinh xã hội của Thủ đô Hà Nội. Tính đến tháng 11 năm 2026, Thành phố đã chi hơn 65,9 tỷ đồng hỗ trợ bảo hiểm xã hội tự nguyện cho gần 157 nghìn người. Đồng thời, chi trên 157 tỷ đồng hỗ trợ bảo hiểm y tế cho hơn 347 nghìn người thuộc diện chính sách, đưa tỷ lệ bao phủ đạt 96,6 phần trăm dân số."
+    voice: "Mở đầu dấu ấn chính trị năm 2026 là ngày hội toàn dân đi bầu cử ngày 15 tháng 3. Toàn xã có 35 nghìn 520 trong tổng số 35 nghìn 522 cử tri tham gia bỏ phiếu, đạt tỷ lệ 99 phẩy 99 phần trăm. Bà con đã sáng suốt bầu đủ 25 đại biểu Hội đồng nhân dân xã khóa hai, nhiệm kỳ 2026 đến 2031. Với thành tích xuất sắc này, Mặt trận Tổ quốc xã được Thành phố tặng Bằng khen."
   },
   {
     id: 3,
+    category: "CHÍNH QUYỀN HAI CẤP",
     theme: "cobalt",
-    category: "AN SINH THỦ ĐÔ",
-    title: "Hà Nội đề xuất mô hình chăm sóc người cao tuổi ban ngày",
+    title: "Kỳ họp thứ nhất kiện toàn đồng bộ bộ máy lãnh đạo nhiệm kỳ 2026–2031",
     source: "Báo Hànộimới",
-    publishedAt: "19/12/2026",
-    img: "https://hnm.1cdn.vn/2026/12/19/0bbbb2f5ff/1797688986637_1925892586566343741_518403371336026806_6ad04e16e30c9e5af7cb6973cb981839.jpg",
+    publishedAt: "26/03/2026",
+    img: "https://hnm.1cdn.vn/2026/03/26/ae4e36abce/ung-thien-tang-hoa-2.jpg",
     audio: "",
     bullets: [
-      "Mô hình sáng đi chiều về gắn trạm y tế cơ sở lọt vòng chung khảo cải cách hành chính.",
-      "Hà Nội hiện có hơn 1,44 triệu người từ 60 tuổi trở lên, chiếm 16,3 phần trăm dân số.",
-      "Tích hợp năm nhóm chăm sóc sức khỏe, dinh dưỡng, giao lưu; dự kiến thí điểm giai đoạn 2027."
+      "Ngày 26/03/2026 tổ chức Kỳ họp thứ nhất Hội đồng nhân dân xã Ứng Thiên khóa II.",
+      "Bầu đầy đủ các chức danh chủ chốt Hội đồng nhân dân và Ủy ban nhân dân xã.",
+      "Thông qua quy chế làm việc và kế hoạch tổ chức các kỳ họp thường lệ năm 2026."
     ],
-    voice: "Sở Y tế Hà Nội vừa giới thiệu mô hình chăm sóc người cao tuổi ban ngày tại cộng đồng theo phương thức sáng đi chiều về. Mô hình tận dụng cơ sở sẵn có gắn với trạm y tế, tích hợp chăm sóc sức khỏe, phục hồi chức năng, dinh dưỡng và giao lưu câu lạc bộ. Dự kiến sáng kiến nhân văn này sẽ được thí điểm trong giai đoạn 2027 đến 2028."
+    voice: "Ngay sau khi công bố kết quả bầu cử, ngày 26 tháng 3 năm 2026, Hội đồng nhân dân xã Ứng Thiên khóa hai tổ chức kỳ họp thứ nhất. Kỳ họp đã bầu kiện toàn các chức danh chủ chốt của Hội đồng nhân dân và Ủy ban nhân dân xã, đồng thời thông qua quy chế làm việc và kế hoạch giám sát cả năm, tạo nền tảng vận hành đồng bộ cho chính quyền hai cấp."
   },
   {
     id: 4,
+    category: "TINH GỌN BỘ MÁY",
     theme: "emerald",
-    category: "TIỆN ÍCH SỐ ĐỜI SỐNG",
-    title: "Kiểm tra ngay hạn thẻ bảo hiểm y tế trên VNeID trước 31/12",
-    source: "CafeF",
-    publishedAt: "19/12/2026",
-    img: "https://baohiemxahoi.gov.vn:4545/pic/04-ASXH/2025/1_20260223031115PM.jpg",
+    title: "Sắp xếp tinh gọn từ 29 thôn xuống còn 19 thôn trên toàn địa bàn xã",
+    source: "Báo Hànộimới",
+    publishedAt: "25/06/2026",
+    img: "https://hnm.1cdn.vn/2026/06/25/ae4e36abce/7.jpg",
     audio: "",
     bullets: [
-      "Người lao động nên kiểm tra giá trị thẻ bảo hiểm y tế năm 2027 trên VNeID hoặc VssID.",
-      "Vào mục Ví giấy tờ, chọn Thẻ bảo hiểm y tế để xem thời hạn và mốc năm năm liên tục.",
-      "Hình ảnh thẻ trên ứng dụng dùng thay thẻ giấy khi đi khám, chữa bệnh tại cơ sở y tế."
+      "Kỳ họp thứ hai ngày 25/06/2026 thông qua Nghị quyết sắp xếp lại các thôn.",
+      "Sắp xếp 19 thôn hiện có thành 9 thôn mới, giữ nguyên 10 thôn đủ điều kiện.",
+      "Toàn xã giảm 10 đầu mối thôn, tổ chức lại từ 3 thành 5 cơ quan chuyên môn."
     ],
-    voice: "Trước ngày 31 tháng 12 năm 2026, bà con nên kiểm tra lại thời hạn sử dụng thẻ bảo hiểm y tế ngay trên điện thoại. Chỉ cần mở ứng dụng định danh điện tử hoặc VssID, chọn mục thẻ bảo hiểm y tế để xem ngày gia hạn và thời điểm đủ năm năm liên tục. Khi đi khám chữa bệnh, hình ảnh thẻ điện tử có thể dùng thay thế thẻ giấy."
+    voice: "Một bước đi bản lề trong giữa năm 2026 là việc tinh gọn đầu mối khu dân cư. Ngày 25 tháng 6, Hội đồng nhân dân xã thông qua Nghị quyết sắp xếp 19 thôn thành 9 thôn mới và giữ nguyên 10 thôn đủ điều kiện. Sau sắp xếp, toàn xã còn 19 thôn, giảm 10 đầu mối, giúp hoạt động của chi bộ, ban công tác mặt trận và chính quyền cơ sở gọn nhẹ và hiệu quả hơn."
   },
   {
     id: 5,
-    theme: "cobalt",
-    category: "TIỆN ÍCH SỐ ĐỜI SỐNG",
-    title: "Người dùng VNeID mức độ hai sắp được cấp chữ ký số miễn phí",
-    source: "Soha",
-    publishedAt: "19/12/2026",
-    img: "https://sohanews.sohacdn.com/160588918557773824/2026/12/19/vne-1797667545386-1797667545800372553820.png",
+    category: "TỔ CHỨC ĐẢNG",
+    theme: "amber",
+    title: "Thành lập 12 chi bộ trực thuộc và 2 Đảng bộ mới theo mô hình tinh gọn",
+    source: "Trang Thông tin điện tử xã Ứng Thiên",
+    publishedAt: "16/10/2026",
+    img: "https://sqhx-hanoi.mediacdn.vn/thumb_w/740/91579363132710912/2026/10/16/84909851211158925608332678883960420628667696n-1792146480762796836200.jpg",
     audio: "",
     bullets: [
-      "Quyết định 2461 triển khai cấp chữ ký số miễn phí trên nền tảng VNeID giai đoạn 2026–2030.",
-      "Công dân có tài khoản mức độ hai được đăng ký chữ ký số thay chữ ký tay khi làm thủ tục.",
-      "Mục tiêu đến năm 2030 đạt 100 phần trăm công dân đủ điều kiện được phổ cập miễn phí."
+      "Ngày 16/10/2026 triển khai Đề án 09 và Đề án 10 của Đảng ủy xã Ứng Thiên.",
+      "Kết thúc Đảng bộ cơ quan Đảng, Ủy ban nhân dân; lập 12 chi bộ trực thuộc.",
+      "Thành lập Đảng bộ Trạm Y tế và Đảng bộ Trường trung học phổ thông Trần Đăng Ninh."
     ],
-    voice: "Theo Quyết định 2461 của Thủ tướng Chính phủ, công dân có tài khoản định danh điện tử mức độ hai sắp được đăng ký cấp miễn phí chữ ký số cá nhân. Tiện ích này giúp thay thế chữ ký tay hợp pháp khi thực hiện dịch vụ công trực tuyến và giao dịch điện tử. Mục tiêu đến năm 2030, toàn bộ công dân đủ điều kiện đều được phổ cập miễn phí."
+    voice: "Tiếp nối công tác sắp xếp bộ máy, ngày 16 tháng 10 năm 2026, Đảng ủy xã Ứng Thiên công bố các quyết định về tổ chức Đảng và cán bộ. Theo hai đề án mới, xã thành lập 12 chi bộ trực thuộc tại các cơ quan khối Đảng và Ủy ban nhân dân xã. Đồng thời, hai Đảng bộ mới là Đảng bộ Trạm Y tế và Đảng bộ Trường trung học phổ thông Trần Đăng Ninh cũng chính thức đi vào hoạt động."
   },
   {
     id: 6,
-    theme: "emerald",
-    category: "TIỆN ÍCH SỐ ĐỜI SỐNG",
-    title: "Hà Nội mở đợt một hỗ trợ dự án khởi nghiệp sáng tạo 2026",
-    source: "Báo Hànộimới",
-    publishedAt: "19/12/2026",
-    img: "https://hnm.1cdn.vn/2026/12/19/feface1867/khoinghiep.jpg",
+    category: "XÂY DỰNG ĐẢNG",
+    theme: "red",
+    title: "Trao 217 Huy hiệu Đảng và kết nạp 45 đảng viên mới trong năm 2026",
+    source: "Trang Thông tin điện tử xã Ứng Thiên",
+    publishedAt: "18/12/2026",
+    img: "https://sqhx-hanoi.mediacdn.vn/91579363132710912/2026/1/29/c4f9b9bd1cd1928fcbc0-1769670801982862100977.jpg",
     audio: "",
     bullets: [
-      "Sở Khoa học và Công nghệ nhận hồ sơ hỗ trợ khởi nghiệp sáng tạo và sở hữu trí tuệ.",
-      "Quỹ Đầu tư mạo hiểm Thành phố triển khai với quy mô vốn ban đầu dự kiến 230 tỷ đồng.",
-      "Năm 2026 đã tổ chức 10 khóa đào tạo và 91 lượt tư vấn hỗ trợ doanh nghiệp, dự án."
+      "Ba đợt trong năm trao 217 Huy hiệu Đảng cho 203 lượt đảng viên lão thành.",
+      "Kết nạp mới 45 đảng viên, đạt 115% chỉ tiêu cả năm của Đảng bộ xã.",
+      "100% chi bộ duy trì sinh hoạt và đăng ký lịch họp trên nền tảng số."
     ],
-    voice: "Nhằm thúc đẩy đổi mới sáng tạo và chuyển đổi số, Thành phố Hà Nội vừa thông báo tiếp nhận hồ sơ hỗ trợ dự án khởi nghiệp đợt một năm 2026. Các cơ sở sản xuất, hộ kinh doanh trẻ có thể tiếp cận tư vấn về công nghệ và bảo vệ quyền sở hữu trí tuệ. Quỹ Đầu tư mạo hiểm Thành phố cũng đang được triển khai với quy mô dự kiến 230 tỷ đồng."
+    voice: "Công tác xây dựng Đảng năm 2026 ghi nhận nhiều kết quả ấn tượng. Qua ba đợt lễ trong năm, Đảng ủy xã đã trang trọng trao 217 Huy hiệu Đảng cho 203 lượt đảng viên lão thành. Toàn Đảng bộ kết nạp mới 45 đảng viên, đạt 115 phần trăm chỉ tiêu được giao. Đáng chú ý, 100 phần trăm chi bộ đã triển khai sinh hoạt trên nền tảng số với tinh thần đoàn kết và kỷ cương cao."
   },
   {
     id: 7,
-    theme: "cobalt",
-    category: "TIỆN ÍCH SỐ ĐỜI SỐNG",
-    title: "Đẩy mạnh bình dân học vụ số giúp bà con dùng tiện ích điện thoại",
-    source: "Thời báo VTV",
-    publishedAt: "19/12/2026",
-    img: "https://bcp.cdnchinhphu.vn/334894974524682240/2025/3/27/binhdan-1743049623866302611521.jpg",
+    category: "KINH TẾ 2026",
+    theme: "emerald",
+    title: "Kinh tế tăng trưởng 9%, thu nhập đạt 87,2 triệu đồng mỗi người mỗi năm",
+    source: "Báo Hànộimới",
+    publishedAt: "16/12/2026",
+    img: "https://hnm.1cdn.vn/2026/12/16/ae4e36abce/ung-thien.jpg",
     audio: "",
     bullets: [
-      "Liên thông dữ liệu theo nguyên tắc đúng, đủ, sạch, sống giúp người dân chỉ nhập một lần.",
-      "Nhiều địa phương hướng dẫn người cao tuổi dùng ứng dụng số, tiểu thương thanh toán điện tử.",
-      "Cán bộ cần phân định rõ tài liệu được phép và tuyệt đối cấm khi dùng trí tuệ nhân tạo."
+      "Giá trị sản phẩm theo giá so sánh đạt 2.978,76 tỷ đồng, tăng 9% so năm trước.",
+      "Cơ cấu gồm thương mại dịch vụ 39,54%, công nghiệp 36,72%, nông nghiệp 23,74%.",
+      "Hộ cận nghèo giảm còn 1,33% với 205 hộ, bao phủ bảo hiểm y tế đạt 95,6%."
     ],
-    voice: "Tại Hội thảo Quốc gia về Chính phủ số, các chuyên gia nhấn mạnh việc liên thông dữ liệu giúp người dân chỉ cần nhập thông tin một lần và dùng lại nhiều lần. Phong trào bình dân học vụ số đang tiếp tục hỗ trợ người cao tuổi sử dụng điện thoại thông minh, giúp tiểu thương quen dần với thanh toán không tiền mặt an toàn, nhanh chóng."
+    voice: "Bức tranh kinh tế xã Ứng Thiên năm 2026 khởi sắc rõ rệt. Tổng giá trị sản phẩm theo giá so sánh ước đạt gần 2 nghìn 979 tỷ đồng, tăng trưởng 9 phần trăm. Thu nhập bình quân đầu người đạt 87 phẩy 2 triệu đồng một năm, tăng 10 phẩy 8 phần trăm so với năm 2025. Thương mại dịch vụ và công nghiệp chiếm hơn 76 phần trăm cơ cấu, trong khi toàn xã không còn hộ nghèo."
   },
   {
     id: 8,
-    theme: "red",
-    category: "CẢNH BÁO LỪA ĐẢO",
-    title: "Cảnh giác giả danh người giao hàng chiếm đoạt hàng trăm tỷ",
-    source: "Thời báo VTV",
-    publishedAt: "19/12/2026",
-    img: "https://cdn-images.vtv.vn/thumb_w/730/66349b6076cb4dee98746cf1/2026/12/19/vna-potal-son-la-triet-pha-chuyen-an-lua-dao-chiem-doat-tai-san-bang-thu-doan-gia-danh-nhan-vien-giao-hang-stand-55419906149801162199615-20280722353092324510916.jpg",
+    category: "NGÂN SÁCH - ĐẦU TƯ",
+    theme: "amber",
+    title: "Thu ngân sách đạt 212 tỷ đồng và khởi công 30 dự án hạ tầng dân sinh",
+    source: "Báo Hànộimới",
+    publishedAt: "16/12/2026",
+    img: "https://hnm.1cdn.vn/2026/12/16/ae4e36abce/do-nang-binh.jpg",
     audio: "",
     bullets: [
-      "Công an khởi tố 28 bị can giả danh người giao hàng, thu giữ 6,7 tỷ đồng và 107 điện thoại.",
-      "Đường dây lừa hàng nghìn bị hại bằng cách dụ thao tác ngân hàng sau khi nhắc đơn cũ.",
-      "Bà con luôn kiểm tra đơn trên ứng dụng chính thức, không cung cấp mã xác thực cho số lạ."
+      "Thu ngân sách nhà nước đạt 212 tỷ đồng, bằng 117,1% dự toán Thành phố giao.",
+      "Chi ngân sách cấp xã ước 1.044 tỷ đồng, 8 trên 9 khoản thu đạt và vượt.",
+      "Khởi công 30 dự án, bàn giao 10 dự án, giải ngân ước cả năm đạt 95,02%."
     ],
-    voice: "Cơ quan Công an vừa khởi tố 28 bị can trong đường dây giả danh nhân viên giao hàng lừa đảo hàng nghìn người trên cả nước, thu giữ hơn sáu phẩy bảy tỷ đồng. Kẻ gian gọi điện nhắc đơn hàng cũ để tạo lòng tin rồi dụ nạn nhân thao tác ngân hàng. Bà con tuyệt đối kiểm tra đơn trên ứng dụng chính thức và không đọc mã xác thực cho người lạ."
+    voice: "Nguồn lực tài chính năm 2026 được xã huy động và phân bổ hiệu quả. Tổng thu ngân sách nhà nước trên địa bàn ước đạt 212 tỷ đồng, vượt 17 phẩy 1 phần trăm dự toán Thành phố giao, với 8 trên 9 khoản thu đạt và vượt kế hoạch. Toàn xã đã khởi công 30 dự án, hoàn thành bàn giao 10 dự án và quyết toán 20 dự án, phấn đấu giải ngân cao nhất cho hạ tầng dân sinh."
   },
   {
     id: 9,
-    theme: "amber",
-    category: "CẢNH BÁO LỪA ĐẢO",
-    title: "Coi chừng chiêu giả cán bộ dụ tích hợp sổ đỏ lên VNeID",
-    source: "CafeF",
-    publishedAt: "19/12/2026",
-    img: "https://cafefcdn.com/203337114487263232/2026/12/19/179766323991518493934038985454701061526786236007215ba2b92d6ea846ea3012af82bc42c9cfb-1797663341174-1797663341684171393698.jpg",
+    category: "NÔNG NGHIỆP BỀN VỮNG",
+    theme: "cobalt",
+    title: "Năng suất lúa xuân đạt 69,72 tạ mỗi héc ta, thủy sản đạt 3.800 tấn",
+    source: "Trang Thông tin điện tử xã Ứng Thiên",
+    publishedAt: "12/12/2026",
+    img: "https://sqhx-hanoi.mediacdn.vn/thumb_w/740/91579363132710912/2026/12/12/93423803843968470106272965346875411799576378n-17970572971431128752968.jpg",
     audio: "",
     bullets: [
-      "Đối tượng giả danh cán bộ gọi điện mời hỗ trợ đồng bộ sổ đỏ vào tài khoản định danh.",
-      "Chúng dụ gửi ảnh căn cước, sổ đỏ qua mạng rồi gửi mã QR, cài ứng dụng chiếm quyền máy.",
-      "Thực hiện bốn không: không lộ mã xác thực, không quét mã lạ, không chuyển phí hỗ trợ."
+      "Vụ Xuân gieo 2.099,73 héc ta, trên 90% sử dụng giống lúa chất lượng cao.",
+      "Hỗ trợ kinh phí cấy máy trên 314 héc ta với tổng số tiền 962,8 triệu đồng.",
+      "Nuôi trồng thủy sản 316,7 héc ta, sản lượng ước 3.800 tấn, không có dịch lớn."
     ],
-    voice: "Cơ quan Công an cảnh báo thủ đoạn giả danh cán bộ địa chính hoặc công an gọi điện mời hỗ trợ tích hợp sổ đỏ lên ứng dụng định danh điện tử. Chúng dụ người dân gửi ảnh giấy tờ cá nhân, quét mã lạ hoặc cài ứng dụng giả mạo để rút tiền ngân hàng. Bà con nhớ nguyên tắc bốn không và chỉ làm thủ tục trực tiếp tại Ủy ban nhân dân xã."
+    voice: "Sản xuất nông nghiệp tiếp tục là bệ đỡ vững chắc cho đời sống bà con. Năm 2026, vụ Xuân đạt hơn 2 nghìn 099 héc ta với năng suất lúa gần 70 tạ một héc ta, trên 90 phần trăm là giống lúa chất lượng cao. Xã hỗ trợ cấy máy trên 314 héc ta với kinh phí gần 963 triệu đồng. Lĩnh vực thủy sản giữ ổn định 316 héc ta với sản lượng khoảng 3 nghìn 800 tấn."
   },
   {
     id: 10,
-    theme: "red",
-    category: "CẢNH BÁO LỪA ĐẢO",
-    title: "Cảnh giác bẫy khóa học làm giàu, tư vấn đầu tư cuối năm",
-    source: "CafeF",
-    publishedAt: "20/12/2026",
-    img: "https://cafefcdn.com/zoom/1200_630/203337114487263232/2026/12/19/avatar1797645272590-1797645278293718904875.png",
+    category: "LÀNG NGHỀ - DU LỊCH",
+    theme: "emerald",
+    title: "Làng nghề tăm hương Quảng Phú Cầu và Đống Vũ vươn tầm du lịch trải nghiệm",
+    source: "Báo Hànộimới",
+    publishedAt: "13/10/2026",
+    img: "https://hnm.1cdn.vn/2026/10/13/b084443beb/langhuong1.jpg",
     audio: "",
     bullets: [
-      "Kẻ gian mạo danh chuyên gia tài chính thu học phí từ vài triệu đến hàng trăm triệu đồng.",
-      "Dấu hiệu lừa đảo: hứa lãi cao không căn cứ, giục chuyển tiền vào tài khoản cá nhân.",
-      "Tuyệt đối không vay mượn hay dùng tiền tích lũy gia đình đầu tư theo lời mời trên mạng."
+      "Triển lãm Xuân Bính Ngọ quy tụ 60 gian hàng tiêu chuẩn và khu trưng bày chung.",
+      "Điểm du lịch tăm hương Quảng Phú Cầu đón 400 đến 500 lượt khách ngày cao điểm.",
+      "Phối hợp Sở Du lịch Hà Nội hoàn thiện mô hình trải nghiệm làng nghề Đống Vũ."
     ],
-    voice: "Dịp cuối năm, nhiều đối tượng mạo danh chuyên gia tài chính mở các khóa học làm giàu để lừa đảo thu phí từ vài triệu đến hàng trăm triệu đồng. Chúng thường cam kết lợi nhuận cao bất thường và yêu cầu chuyển tiền vào tài khoản cá nhân. Bà con tuyệt đối không vay mượn hay rút tiền tiết kiệm của gia đình để tham gia những mô hình chưa được kiểm chứng."
+    voice: "Gắn kết sản xuất truyền thống với du lịch tiếp tục là lợi thế riêng của Ứng Thiên. Đầu năm, triển lãm hàng thủ công mỹ nghệ thu hút 60 gian hàng tiêu chuẩn phục vụ Xuân Bính Ngọ. Ngày cao điểm, điểm du lịch làng nghề tăm hương Quảng Phú Cầu đón 400 đến 500 lượt khách. Xã cũng phối hợp Sở Du lịch Hà Nội nâng cấp trải nghiệm tại làng nghề đan lát Đống Vũ."
   },
   {
     id: 11,
-    theme: "emerald",
-    category: "GIÁ CẢ VÀ TÚI TIỀN",
-    title: "Xăng dầu cuối tuần ổn định, E5 RON92 vùng một 17.340 đồng",
-    source: "Tạp chí Doanh nghiệp và Kinh tế xanh",
-    publishedAt: "19/12/2026",
-    img: "https://doanhnghiepkinhtexanh.vn/zoom-share/1200x630/uploads/blog/caotienviet/2026/12/19/gia-xang-dau-19-12-2026-header-1797640034.jpg",
+    category: "QUY HOẠCH 2045",
+    theme: "amber",
+    title: "Thông qua Quy hoạch chung xã Ứng Thiên đến năm 2045 rộng 3.848,9 héc ta",
+    source: "Trang Thông tin điện tử xã Ứng Thiên",
+    publishedAt: "30/10/2026",
+    img: "https://sqhx-hanoi.mediacdn.vn/thumb_w/740/91579363132710912/2026/10/30/87085477411385225919864077556795089740220278n-1793352943477474057348.jpg",
     audio: "",
     bullets: [
-      "Tại vùng một, xăng E5 RON92 ở mức 17.340 đồng một lít; E10 RON95 là 18.040 đồng.",
-      "Dầu diesel giảm sâu 1.617 đồng còn 22.180 đồng một lít; dầu hỏa ở mức 21.690 đồng.",
-      "Kỳ điều hành giá xăng dầu tiếp theo dự kiến diễn ra vào chiều thứ Năm ngày 24/12."
+      "Ngày 30/10/2026 Hội đồng nhân dân xã thông qua quy hoạch chung tầm nhìn 2045.",
+      "Dự báo dân số đạt 73.637 người năm 2030 và 128.959 người vào năm 2045.",
+      "Bố trí khoảng 392,6 héc ta cụm công nghiệp, bảo tồn 13 làng nghề truyền thống."
     ],
-    voice: "Cập nhật giá xăng dầu sáng Chủ Nhật, mức giá bán lẻ vùng một tiếp tục ổn định ở vùng thấp. Xăng E5 RON 92 hiện niêm yết 17 nghìn 340 đồng mỗi lít, xăng E10 RON 95 là 18 nghìn 040 đồng mỗi lít. Dầu diesel ở mức 22 nghìn 180 đồng mỗi lít. Kỳ điều hành giá kế tiếp dự kiến diễn ra vào chiều thứ Năm ngày 24 tháng 12."
+    voice: "Ngày 30 tháng 10 năm 2026 đi vào dấu mốc lịch sử phát triển địa phương khi Hội đồng nhân dân xã thông qua Quy hoạch chung đến năm 2045. Với quy mô hơn 3 nghìn 848 héc ta, quy hoạch định hình không gian hiện đại gồm hạt nhân trung tâm, các trục liên kết và gần 393 héc ta đất cụm công nghiệp, đồng thời bảo tồn trọn vẹn giá trị của 13 làng nghề truyền thống."
   },
   {
     id: 12,
-    theme: "amber",
-    category: "GIÁ CẢ VÀ TÚI TIỀN",
-    title: "Giá vàng sáng 20/12 neo mức bán ra 135,5 triệu đồng lượng",
-    source: "Báo Đà Nẵng",
-    publishedAt: "20/12/2026",
-    img: "https://bqn.1cdn.vn/thumbs/1200x630/2026/12/19/gia-vang-hom-nay-20-12-2026-vang-mieng-sjc-nhan-tron-9999-btmc-va-vang-the-gioi.jpeg",
+    category: "DỰ ÁN TRỌNG ĐIỂM",
+    theme: "cobalt",
+    title: "Tăng tốc giải phóng mặt bằng Quốc lộ 21B và các cụm công nghiệp mới",
+    source: "Trang Thông tin điện tử xã Ứng Thiên",
+    publishedAt: "24/12/2026",
+    img: "https://sqhx-hanoi.mediacdn.vn/thumb_w/740/91579363132710912/2026/12/24/98143576935411968427182687947163639539150392n-1798106243692393658939.jpg",
     audio: "",
     bullets: [
-      "Sáng 20/12, bảy thương hiệu lớn cùng bán ra vàng miếng SJC mức 135,5 triệu đồng một lượng.",
-      "Chiều mua vào phổ biến 131,5 triệu đồng, duy trì chênh lệch bốn triệu đồng mỗi lượng.",
-      "Vàng nhẫn 9999 tại SJC giảm 500.000 đồng về mức 131,3 đến 135,3 triệu đồng một lượng."
+      "Chi trả hơn 11 tỷ đồng bồi thường giải phóng mặt bằng dự án Quốc lộ 21B.",
+      "Triển khai Cụm công nghiệp Bắc Vân Đình với 33,8 héc ta thuộc xã Ứng Thiên.",
+      "Thống nhất mặt bằng Cụm công nghiệp Xà Cầu giai đoạn 3 quy mô 64,52 héc ta."
     ],
-    voice: "Sáng sớm ngày 20 tháng 12, giá vàng miếng SJC tại các thương hiệu lớn đồng loạt neo ở mức bán ra 135 triệu 500 nghìn đồng mỗi lượng. Giá mua vào phổ biến 131 triệu 500 nghìn đồng, chênh lệch mua bán bốn triệu đồng. Trong khi đó, vàng nhẫn tròn trơn 9999 của SJC giao dịch ở mức 131 triệu 300 nghìn đến 135 triệu 300 nghìn đồng."
+    voice: "Quý bốn năm 2026 chứng kiến nhịp độ giải phóng mặt bằng khẩn trương. Xã đã chi trả hơn 11 tỷ đồng bồi thường mở rộng Quốc lộ 21B cho bà con hai thôn Thanh Hoa và Xà Cầu. Tháng 12 này, xã đồng loạt triển khai Cụm công nghiệp Bắc Vân Đình, Cụm công nghiệp Xà Cầu giai đoạn 3 rộng 64 phẩy 5 héc ta và rà soát đất phục vụ tổ hợp công viên sinh thái lớn."
   },
   {
     id: 13,
-    theme: "emerald",
-    category: "GIÁ CẢ VÀ THỊ TRƯỜNG",
-    title: "Hà Nội tăng dự trữ hàng Tết, nhiều siêu thị giảm sâu 40–50%",
-    source: "Báo Hànộimới",
-    publishedAt: "19/12/2026",
-    img: "https://hnm.1cdn.vn/2026/04/01/57006268b1/2s.jpg",
+    category: "QUẢN LÝ ĐẤT ĐAI",
+    theme: "red",
+    title: "Cấp 389 giấy chứng nhận quyền sử dụng đất, xử phạt 138 vi phạm đất đai",
+    source: "Báo Kinh tế và Đô thị",
+    publishedAt: "25/11/2026",
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEems7vjVz-Rtc39O6x6_fEMwv7u162nLDk_htRcdK_70zgLb46CJMs6M&s=10",
     audio: "",
     bullets: [
-      "Hà Nội chuẩn bị 332.000 tấn gạo, 18.000 tấn thịt lợn và 312.000 tấn rau củ dịp Tết.",
-      "Chương trình bình ổn thị trường triển khai qua 25 đơn vị với khoảng 15.900 điểm bán.",
-      "Nhiều siêu thị lớn giảm giá 40 đến 50 phần trăm thực phẩm tươi sống đến hết tháng 12."
+      "Hoàn thành cấp 389 giấy chứng nhận và đính chính 54 hồ sơ đất đai cho dân.",
+      "Kiên quyết xử phạt hành chính 138 trường hợp vi phạm pháp luật về đất đai.",
+      "Đấu giá thành công 51 thửa đất nông nghiệp và 12 thửa tại khu ao Xà Cầu."
     ],
-    voice: "Phục vụ nhu cầu mua sắm dịp Tết Nguyên đán năm 2027, Thành phố Hà Nội đã chuẩn bị 332 nghìn tấn gạo, 18 nghìn tấn thịt lợn và 312 nghìn tấn rau củ quả. Toàn Thành phố duy trì khoảng 15 nghìn 900 điểm bán bình ổn giá để ngăn ngừa khan hàng. Hiện nhiều hệ thống siêu thị lớn đang giảm giá từ 40 đến 50 phần trăm cho thực phẩm tươi sống."
+    voice: "Đi đôi với mở rộng dự án mới, xã Ứng Thiên siết chặt kỷ cương quản lý đất đai. Trong năm qua, xã đã cấp 389 giấy chứng nhận quyền sử dụng đất, đồng thời xử phạt hành chính 138 trường hợp vi phạm. Bên cạnh đó, các phiên đấu giá 51 thửa đất nông nghiệp đợt 3 và 12 thửa đất ở tại thôn Xà Cầu thành công mang về hơn 39 tỷ đồng bổ sung cho đầu tư hạ tầng."
   },
   {
     id: 14,
-    theme: "amber",
-    category: "GIÁ CẢ VÀ CHĂN NUÔI",
-    title: "Giá heo hơi tại Hà Nội giữ mức 53.000 đồng một ki lô gam",
-    source: "Thời báo Tài chính Việt Nam",
-    publishedAt: "19/12/2026",
-    img: "https://thoibaotaichinhvietnam.vn/stores/news_dataimages/2026/122026/19/06/in_article/ngay-19-12-gia-heo-hoi-van-dang-giu-da-tang-manh-20261219061319.webp?rt=202612200630",
+    category: "CẢI CÁCH HÀNH CHÍNH",
+    theme: "emerald",
+    title: "Hơn 24.000 hồ sơ thủ tục hành chính được giải quyết đúng hạn 99,2%",
+    source: "Báo Hànộimới",
+    publishedAt: "27/12/2026",
+    img: "https://hnm.1cdn.vn/2026/12/26/b0a3fad03c/ung-thien-1.jpg",
     audio: "",
     bullets: [
-      "Mặt bằng giá heo hơi miền Bắc hiện dao động phổ biến 50.000 đến 53.000 đồng một ký.",
-      "Tại Thành phố Hà Nội, giá heo hơi vẫn giữ ở mức 53.000 đồng mỗi ki lô gam.",
-      "Người chăn nuôi cần giữ ấm đàn lợn mùa rét và theo dõi sát thị trường dịp cuối năm."
+      "Với 406 thủ tục thuộc thẩm quyền, tỷ lệ hài lòng người dân đạt 99,1%.",
+      "Hơn 12.100 hồ sơ nộp trực tuyến toàn trình giúp giảm thời gian đi lại.",
+      "5.665 trên 5.665 hồ sơ có phí, lệ phí được thanh toán trực tuyến 100%."
     ],
-    voice: "Trên thị trường chăn nuôi miền Bắc, giá heo hơi hiện dao động phổ biến từ 50 nghìn đến 53 nghìn đồng mỗi ki lô gam. Riêng tại Thành phố Hà Nội, giá thu mua vẫn giữ ở mức 53 nghìn đồng mỗi ki lô gam, thuộc nhóm cao nhất khu vực. Trong những ngày trời rét đậm, bà con cần chú ý giữ ấm chuồng trại để bảo vệ tốt đàn vật nuôi."
+    voice: "Cải cách hành chính năm 2026 của xã Ứng Thiên được Báo Hànộimới đánh giá là điểm sáng vùng nông thôn Thủ đô. Trên 406 thủ tục thuộc thẩm quyền, cả năm xã giải quyết hơn 24 nghìn hồ sơ với tỷ lệ đúng và trước hạn đạt 99 phẩy 2 phần trăm, mức độ hài lòng đạt 99 phẩy 1 phần trăm. Toàn bộ 5 nghìn 665 hồ sơ có phí đều được bà con thanh toán trực tuyến."
   },
   {
     id: 15,
+    category: "CHUYỂN ĐỔI SỐ",
     theme: "cobalt",
-    category: "GIAO THÔNG HÀ NỘI",
-    title: "Hà Nội đưa thêm 57 xe buýt điện mới vào chạy trên sáu tuyến",
-    source: "Báo Nhân Dân",
-    publishedAt: "19/12/2026",
-    img: "https://cdn.nhandan.vn/images/dNTDRe45TfMG8fI29GOav0ddOqY3nCTSjHzD9r5tbU6bduawRRy8PhD_owiX6GFV/img-1912-3.png.avif",
+    title: "Làm sạch 100% dữ liệu đất đai, 503 hộ kinh doanh thu hơn 6,3 tỷ qua số",
+    source: "Báo Hànộimới",
+    publishedAt: "27/12/2026",
+    img: "https://sqhx-hanoi.mediacdn.vn/91579363132710912/2026/7/9/74120987543614826107675808618416733582802748n-17835903018441555252017.jpg",
     audio: "",
     bullets: [
-      "Transerco thay mới toàn bộ xe chạy dầu bằng 57 xe buýt điện nhỏ trên sáu tuyến phố.",
-      "Xe có sức chứa 30 chỗ, thiết kế sàn thấp và trang bị thiết bị hỗ trợ người khuyết tật.",
-      "Từ đầu năm 2026 đến nay, đơn vị đã vận hành tổng cộng 413 xe buýt điện trên 30 tuyến."
+      "Hoàn thành làm sạch 63.570 thửa đất; 19 thôn đều có nhóm số trên ứng dụng.",
+      "Đạt 93,65% tài khoản định danh điện tử và 98,63% hồ sơ sức khỏe điện tử.",
+      "Hỗ trợ 503 hộ kinh doanh, tổ chức 12 phiên phát trực tiếp bán 128 sản phẩm."
     ],
-    voice: "Người dân đi lại vào khu vực nội thành Hà Nội có thêm nhiều lựa chọn giao thông xanh sạch. Từ ngày 19 tháng 12, Tổng công ty Vận tải Hà Nội chính thức thay mới 57 xe buýt điện sức chứa 30 chỗ trên sáu tuyến. Các xe có thiết kế sàn thấp, thân thiện với người cao tuổi và người khuyết tật, nâng tổng số xe buýt điện đang chạy lên 413 chiếc."
+    voice: "Chuyển đổi số năm 2026 không còn dừng ở khẩu hiệu mà đã mang lại giá trị thật. Xã hoàn tất làm sạch 100 phần trăm dữ liệu đất đai với 63 nghìn 570 thửa. Cả 19 thôn đều có nhóm Thôn số với 3 nghìn 250 thành viên. Đặc biệt, 503 hộ kinh doanh được hỗ trợ số hóa, trong đó 224 đơn vị đạt doanh thu trực tiếp qua kênh số hơn 6 phẩy 3 tỷ đồng."
   },
   {
     id: 16,
-    theme: "emerald",
-    category: "PHÒNG CHÁY CHỮA CHÁY",
-    title: "Phòng cháy chữa cháy từ sớm, kiểm tra kỹ điện và ga sáng nay",
-    source: "Báo Tin tức và Dân tộc",
-    publishedAt: "19/12/2026",
-    img: "https://media3.baotintuc.vn/images/Lexj-namy2VTrObPv3kQUOuu1tUfR-a8Fkt2GsQwoHXEUDEU1-i4ihC3MPATRIf0/anhpccn.jpg.avif",
+    category: "VĂN HÓA - THỂ THAO",
+    theme: "amber",
+    title: "Giành giải Ba kịch ngắn Thủ đô và sôi nổi phong trào thể thao toàn xã",
+    source: "Trang Thông tin điện tử xã Ứng Thiên",
+    publishedAt: "02/12/2026",
+    img: "https://sqhx-hanoi.mediacdn.vn/91579363132710912/2026/12/2/93464346716290879817950489020784313951400857n-17962036602411739238514.jpg",
     audio: "",
     bullets: [
-      "Năm 2026, số vụ cháy tại Hà Nội giảm 32,4 phần trăm, lực lượng đã giải cứu 239 người.",
-      "Mỗi gia đình cần khóa van ga sau khi nấu, kiểm tra thiết bị điện và lối thoát hiểm.",
-      "Không sạc xe điện chắn cửa ra vào; khi phát hiện cháy hãy gọi ngay số điện thoại 114."
+      "Sáng mùng 1 Tết đón hơn 1.000 lượt người dâng hương cụ Bùi Bằng Đoàn.",
+      "Hơn 300 vận động viên tham gia Giải thể thao mừng 1 năm thành lập xã.",
+      "Đạt giải Ba Liên hoan Sân khấu kịch ngắn Thành phố Hà Nội giữa 63 đội."
     ],
-    voice: "Công an Thành phố Hà Nội cho biết năm 2026 số vụ cháy trên địa bàn giảm 32,4 phần trăm nhờ người dân nâng cao ý thức phòng ngừa. Trong thời tiết hanh khô cuối năm, bà con nhớ kiểm tra thiết bị điện, khóa van ga sau khi đun nấu và không sạc xe điện cản trở lối thoát nạn. Khi phát hiện sự cố cháy nổ, hãy gọi ngay số 114."
+    voice: "Đời sống văn hóa tinh thần của người dân Ứng Thiên ngày càng phong phú. Mở đầu năm mới, hơn một nghìn lượt người đã dâng hương tại Khu lưu niệm cụ Bùi Bằng Đoàn. Dịp tháng 6, giải thể thao mừng một năm thành lập xã quy tụ hơn 300 vận động viên. Đặc biệt, đầu tháng 12, đội tuyển xã xuất sắc giành giải Ba Liên hoan Sân khấu kịch ngắn toàn Thành phố."
   },
   {
     id: 17,
-    theme: "cobalt",
-    category: "GIÁO DỤC HÀ NỘI",
-    title: "Hà Nội lưu ý bảo vệ học sinh trong những ngày rét đậm",
-    source: "Tạp chí Môi trường và Cuộc sống",
-    publishedAt: "19/12/2026",
-    img: "https://mtcs.1cdn.vn/thumbs/540x360/2026/12/18/28(1).jpg",
+    category: "GIÁO DỤC - Y TẾ",
+    theme: "emerald",
+    title: "Hơn 10.672 học sinh khai giảng theo mô hình 6 trường công lập đa cơ sở",
+    source: "Báo Hànộimới",
+    publishedAt: "05/09/2026",
+    img: "https://hnm.1cdn.vn/2026/09/05/ae4e36abce/tieu-hoc-1.jpg",
     audio: "",
     bullets: [
-      "Học sinh mầm non, tiểu học nghỉ học tại trường khi nhiệt độ ngoài trời dưới 10 độ C.",
-      "Học sinh trung học cơ sở nghỉ học tại trường khi nhiệt độ giảm xuống dưới 7 độ C.",
-      "Ngày rét đậm không bắt buộc mặc đồng phục và đảm bảo cơm, nước uống nóng cho học sinh."
+      "Sắp xếp 18 trường cũ thành 6 trường một cấp học từ năm học 2026–2027.",
+      "Trước sắp xếp có 12 trên 18 trường đạt chuẩn quốc gia, 7 trường mức độ 2.",
+      "Triển khai 2 đợt bổ sung Vitamin A định kỳ và kiểm soát tốt dịch bệnh."
     ],
-    voice: "Sở Giáo dục và Đào tạo Hà Nội yêu cầu các nhà trường chủ động bảo vệ sức khỏe học sinh trước đợt rét đậm kéo dài. Trẻ mầm non và tiểu học được nghỉ học khi trời dưới 10 độ C, học sinh trung học cơ sở nghỉ khi dưới 7 độ C. Trong những ngày rét sâu, nhà trường không bắt buộc mặc đồng phục và phải đảm bảo suất ăn nóng cho học sinh."
+    voice: "Ngành giáo dục xã bước vào năm học 2026 đến 2027 với dấu mốc chuyển mình mạnh mẽ. Hơn 10 nghìn 672 học sinh tại 19 điểm trường chính thức học tập theo mô hình 6 trường công lập một cấp học, đa cơ sở. Trong năm học trước, học sinh xã đạt nhiều giải học sinh giỏi Thành phố. Y tế cơ sở duy trì tốt 2 đợt uống Vitamin A và chăm sóc sức khỏe ban đầu."
   },
   {
     id: 18,
-    theme: "amber",
-    category: "MẸO HAY BUỔI SÁNG",
-    title: "Bốn lưu ý tập thể dục an toàn trong sáng rét đậm",
-    source: "Báo Sức khỏe và Đời sống",
-    publishedAt: "20/12/2026",
-    img: "https://suckhoedoisong.qltns.mediacdn.vn/thumb_w/730/324455921873985536/2026/12/18/chuyen-sang-van-dong-trong-nha-khi-troi-ret-17975793291291221799400.png",
+    category: "AN SINH XÃ HỘI",
+    theme: "red",
+    title: "Xây 12 nhà Đại đoàn kết và trao sổ tiết kiệm 1 tỷ đồng tri ân thương binh",
+    source: "Trang Thông tin điện tử xã Ứng Thiên",
+    publishedAt: "16/12/2026",
+    img: "https://sqhx-hanoi.mediacdn.vn/thumb_w/740/91579363132710912/2026/12/16/936335915122158372131136990793312914220096946n-1797416168344965034783.jpg",
     audio: "",
     bullets: [
-      "Khởi động kỹ các khớp ngay trong nhà trước khi ra ngoài để tránh sốc nhiệt buổi sáng.",
-      "Phối ba lớp áo gọn nhẹ, giữ ấm đầu, cổ, bàn tay và bàn chân; tránh mặc đồ dễ ẩm.",
-      "Nếu trời quá rét hoặc gió mạnh nên tập trong nhà; dừng ngay nếu thấy khó thở, tức ngực."
+      "Quỹ Vì người nghèo đạt 832,8 triệu đồng, Đền ơn đáp nghĩa 393,4 triệu đồng.",
+      "Xây sửa 12 nhà Đại đoàn kết và trao 18 suất sinh kế cho hộ khó khăn.",
+      "Ngày 15/12 trao sổ tiết kiệm 1 tỷ đồng tri ân 3 thương binh hạng nặng."
     ],
-    voice: "Trong sáng Chủ Nhật rét đậm, bà con có thói quen tập thể dục cần khởi động kỹ các khớp ngay trong nhà trước khi bước ra ngoài. Hãy phối ba lớp quần áo nhẹ gọn, che kín đầu, cổ, găng tay và đi tất ấm. Nếu gió lạnh quá mạnh hoặc xuất hiện cảm giác tức ngực, khó thở, bà con nên chuyển vào tập trong nhà để bảo vệ sức khỏe."
+    voice: "Truyền thống nhân ái luôn sáng rõ tại xã Ứng Thiên suốt năm 2026. Mặt trận Tổ quốc xã vận động Quỹ Vì người nghèo đạt gần 833 triệu đồng, xây mới và sửa chữa 12 căn nhà Đại đoàn kết cùng 18 suất hỗ trợ sinh kế. Hội Chữ thập đỏ vận động được 679 đơn vị máu, vượt chỉ tiêu giao. Đặc biệt, giữa tháng 12, xã phối hợp trao sổ tiết kiệm 1 tỷ đồng tri ân 3 thương binh hạng nặng."
   },
   {
     id: 19,
-    theme: "emerald",
-    category: "MẸO HAY BUỔI SÁNG",
-    title: "Ăn sáng đúng giờ giúp ổn định đường huyết suốt cả ngày",
-    source: "Báo Sức khỏe và Đời sống",
-    publishedAt: "19/12/2026",
-    img: "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2026/11/4/screenshot-2026-07-13-164307-17839359613151493788578-1793761012827-17937610132711022122780.png",
+    category: "QUỐC PHÒNG - AN NINH",
+    theme: "cobalt",
+    title: "Hoàn thành 100% chỉ tiêu tuyển quân, hài lòng định danh điện tử đạt 99,97%",
+    source: "Trang Thông tin điện tử xã Ứng Thiên",
+    publishedAt: "22/12/2026",
+    img: "https://sqhx-hanoi.mediacdn.vn/thumb_w/740/91579363132710912/2026/12/22/93978142815596120593238728388875063852642134n-17979224628361829735146.jpg",
     audio: "",
     bullets: [
-      "Bác sĩ khuyên nên ăn sáng đều đặn trong vòng một đến hai giờ sau khi thức dậy.",
-      "Người ăn sáng hơn ba lần một tuần giúp giảm nguy cơ tiểu đường, huyết áp và đột quỵ.",
-      "Ưu tiên bữa sáng ấm nóng đủ chất gồm tinh bột giàu chất xơ, đạm và rau củ ít đường."
+      "Giao đủ 40 công dân nhập ngũ năm 2026, duy trì 160 người trực thiên tai.",
+      "Công an xã cấp 4.794 hồ sơ căn cước, 4.869 định danh mức 2 đúng hạn 100%.",
+      "Duy trì 19 tổ an ninh trật tự cơ sở và 19 đội dân phòng phòng cháy."
     ],
-    voice: "Một mẹo nhỏ rất tốt cho sức khỏe sáng nay là hãy ăn sáng đều đặn trong vòng một đến hai giờ sau khi thức dậy. Các nghiên cứu cho thấy thói quen ăn sáng sớm giúp cơ thể ổn định đường huyết cả ngày và giảm nguy cơ bệnh tim mạch. Bà con nên chọn bữa sáng ấm nóng, cân đối giữa tinh bột lành mạnh, chất đạm và rau xanh."
+    voice: "Quốc phòng và an ninh trên địa bàn được giữ vững vững chắc. Năm 2026, xã hoàn thành 100 phần trăm chỉ tiêu giao quân với 40 công dân lên đường làm nhiệm vụ. Công an xã xử lý kịp thời các vụ việc vi phạm, cấp hơn 4 nghìn 860 hồ sơ định danh điện tử mức 2 đúng hạn tuyệt đối với mức độ hài lòng đạt 99 phẩy 97 phần trăm, giữ cuộc sống bình yên cho bà con."
   },
   {
     id: 20,
-    theme: "cobalt",
-    category: "LỜI CHÚC NGÀY MỚI",
-    title: "Chúc bà con xã Ứng Thiên ngày Chủ Nhật ấm áp, an lành",
-    source: "Ứng Thiên Số và Ứng Thiên - Hà Nội",
-    publishedAt: "20/12/2026",
-    img: "",
+    category: "HƯỚNG TỚI 2027",
+    theme: "red",
+    title: "Vững bước vào năm 2027: Chúc bà con xã Ứng Thiên năm mới an khang, thịnh vượng",
+    source: "Ban biên tập Ứng Thiên Số",
+    publishedAt: "30/12/2026",
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsO2Gp2E04Wy5mO7eaTTlufbDDkdFvTT3zdt7f9OH3cTRpGKrNucU8P7hD&s=10",
     audio: "",
     bullets: [
-      "Bản tin Sáng xin khép lại với những thông tin đời sống thiết thực nhất đầu ngày mới.",
-      "Kính chúc quý vị và gia đình ngày Chủ Nhật thật ấm áp, mạnh khỏe, sum vầy và bình an.",
-      "Mời bà con nhấn theo dõi hai Fanpage Ứng Thiên Số và Ứng Thiên Hà Nội để cập nhật mỗi ngày."
+      "Mục tiêu 2027 phấn đấu tăng trưởng từ 9,1% đến 9,6% và giải ngân vốn 100%.",
+      "Mở rộng thêm tối thiểu 200 hộ kinh doanh số, giữ lộ trình nông thôn mới 2029.",
+      "Nhấn theo dõi Ứng Thiên Số và Ứng Thiên - Hà Nội để đồng hành năm mới."
     ],
-    voice: "Bản tin sáng Chủ Nhật, ngày 20 tháng 12 năm 2026 xin được khép lại tại đây. Kính chúc quý vị và toàn thể bà con nhân dân xã Ứng Thiên một ngày nghỉ cuối tuần thật ấm áp, mạnh khỏe, sum vầy bên gia đình và luôn bình an. Đừng quên nhấn theo dõi hai Fanpage Ứng Thiên Số và Ứng Thiên Hà Nội để đón xem bản tin mới mỗi ngày."
+    voice: "Khép lại năm 2026 đầy dấu ấn, xã Ứng Thiên tự tin bước sang năm mới 2027 với mục tiêu tăng trưởng kinh tế trên 9 phẩy 1 phần trăm, giải ngân 100 phần trăm vốn đầu tư công và hỗ trợ thêm tối thiểu 200 hộ kinh doanh chuyển đổi số. Kính chúc bà con một năm mới 2027 mạnh khỏe, bình an, an khang và thịnh vượng. Đừng quên theo dõi hai trang Ứng Thiên Số và Ứng Thiên Hà Nội."
   }
 ];
 
 const TICKER_ITEMS = [
-  "Hà Nội sáng Chủ Nhật 20/12 rét đậm 10 đến 12 độ C, trưa chiều tăng 14 đến 16 độ C",
-  "Hà Nội chi hơn 223 tỷ đồng hỗ trợ bảo hiểm xã hội tự nguyện và bảo hiểm y tế năm 2026",
-  "Đề xuất thí điểm mô hình chăm sóc người cao tuổi ban ngày sáng đi chiều về tại cộng đồng",
-  "Bà con nên kiểm tra hạn thẻ bảo hiểm y tế năm 2027 trên VNeID và VssID trước ngày 31/12",
-  "Người dùng VNeID mức độ hai sắp được đăng ký cấp miễn phí chữ ký số cá nhân",
-  "Khởi tố 28 bị can giả danh người giao hàng lừa đảo hàng nghìn người qua ngân hàng",
-  "Cảnh giác chiêu giả danh cán bộ gọi điện mời hỗ trợ tích hợp sổ đỏ lên VNeID",
-  "Coi chừng bẫy khóa học làm giàu cuối năm hứa lãi cao, giục chuyển tiền tài khoản cá nhân",
-  "Xăng E5 RON92 vùng một ở mức 17.340 đồng một lít, dầu diesel còn 22.180 đồng",
-  "Giá vàng miếng SJC sáng 20/12 neo mức bán ra 135,5 triệu đồng mỗi lượng",
-  "Hà Nội chuẩn bị 18.000 tấn thịt lợn và 332.000 tấn gạo phục vụ Tết Đinh Mùi 2027",
-  "Transerco đưa thêm 57 xe buýt điện mới vào hoạt động trên sáu tuyến tại Hà Nội",
-  "Học sinh mầm non và tiểu học Hà Nội nghỉ học tại trường khi nhiệt độ dưới 10 độ C"
+  "Năm 2026 xã Ứng Thiên hoàn thành 10 trên 10 chỉ tiêu Thành phố giao và không còn hộ nghèo",
+  "Ngày 15 tháng 3 năm 2026 có 99,99 phần trăm cử tri đi bầu, bầu đủ 25 đại biểu Hội đồng nhân dân xã khóa II",
+  "Ngày 25 tháng 6 năm 2026 thông qua đề án sắp xếp tinh gọn từ 29 thôn xuống còn 19 thôn",
+  "Kinh tế năm 2026 tăng trưởng 9 phần trăm, thu nhập bình quân đạt 87,2 triệu đồng mỗi người mỗi năm",
+  "Tổng thu ngân sách nhà nước đạt 212 tỷ đồng, vượt 17,1 phần trăm dự toán Thành phố giao",
+  "Thông qua Quy hoạch chung xã Ứng Thiên đến năm 2045 quy mô 3.848,9 héc ta, bảo tồn 13 làng nghề",
+  "Hoàn thành làm sạch 100 phần trăm dữ liệu đất đai với 63.570 thửa đất trên toàn địa bàn xã",
+  "Hơn 24.000 hồ sơ thủ tục hành chính được giải quyết đúng và trước hạn đạt 99,2 phần trăm",
+  "503 hộ kinh doanh ứng dụng số hóa, doanh thu trực tuyến đạt hơn 6,3 tỷ đồng trong năm 2026",
+  "Hơn 10.672 học sinh khai giảng năm học mới theo mô hình 6 trường công lập đa cơ sở",
+  "Đội tuyển xã Ứng Thiên giành giải Ba Liên hoan Sân khấu kịch ngắn không chuyên Thành phố Hà Nội",
+  "Trao sổ tiết kiệm 1 tỷ đồng tri ân 3 thương binh hạng nặng và xây sửa 12 nhà Đại đoàn kết",
+  "Tuyển quân đạt 100 phần trăm chỉ tiêu; mức độ hài lòng dịch vụ định danh Công an xã đạt 99,97 phần trăm",
+  "Chúc mừng năm mới 2027 an khang, thịnh vượng tới toàn thể cán bộ và nhân dân xã Ứng Thiên"
 ];
