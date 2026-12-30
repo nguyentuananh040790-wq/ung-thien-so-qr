@@ -1,339 +1,1591 @@
-const SLIDES = [
-  {
-    id: 1,
-    category: "TỔNG KẾT 2026",
-    theme: "cobalt",
-    title: "Bản tin Đặc biệt cuối năm: Xã Ứng Thiên bứt phá toàn diện năm 2026",
-    source: "Báo Hànộimới",
-    publishedAt: "16/12/2026",
-    img: "https://hnm.1cdn.vn/2026/12/16/ae4e36abce/nguyen-chi-vien.jpg",
-    audio: "",
-    bullets: [
-      "Hoàn thành 10/10 chỉ tiêu Thành phố giao và 6/6 chỉ tiêu Hội đồng nhân dân xã.",
-      "Kinh tế tăng trưởng 9%, thu ngân sách vượt 17,1%, toàn xã không còn hộ nghèo.",
-      "Đột phá tinh gọn bộ máy, thông qua quy hoạch đến 2045 và chuyển đổi số thực chất."
-    ],
-    voice: "Kính chào bà con xã Ứng Thiên. Hôm nay, Thứ Tư ngày 30 tháng 12 năm 2026, mời bà con cùng nhìn lại Bản tin Đặc biệt Tổng kết năm 2026. Tròn một năm vận hành mô hình chính quyền địa phương hai cấp, xã Ứng Thiên đã hoàn thành toàn bộ 10 chỉ tiêu Thành phố giao, kinh tế tăng trưởng 9 phần trăm, thu ngân sách vượt 17 phẩy 1 phần trăm và toàn xã không còn hộ nghèo."
-  },
-  {
-    id: 2,
-    category: "BẦU CỬ 2026",
-    theme: "red",
-    title: "99,99% cử tri đi bầu, bầu đủ 25 đại biểu Hội đồng nhân dân xã khóa II",
-    source: "Cổng Thông tin điện tử Thành ủy Hà Nội",
-    publishedAt: "19/03/2026",
-    img: "https://file.thanhuyhanoi.vn/thanhuy/public/0/1/2026/3/11/50038409/dd441bd8-3e7a-49d1-b714-c44271470607.jpg",
-    audio: "",
-    bullets: [
-      "Ngày 15/03/2026 có 35.520 trên 35.522 cử tri tham gia bỏ phiếu tại 29 khu vực.",
-      "Cử tri bầu đủ 25 đại biểu Hội đồng nhân dân xã khóa II từ 40 người ứng cử.",
-      "Ủy ban Mặt trận Tổ quốc xã được Chủ tịch Thành phố tặng Bằng khen."
-    ],
-    voice: "Mở đầu dấu ấn chính trị năm 2026 là ngày hội toàn dân đi bầu cử ngày 15 tháng 3. Toàn xã có 35 nghìn 520 trong tổng số 35 nghìn 522 cử tri tham gia bỏ phiếu, đạt tỷ lệ 99 phẩy 99 phần trăm. Bà con đã sáng suốt bầu đủ 25 đại biểu Hội đồng nhân dân xã khóa hai, nhiệm kỳ 2026 đến 2031. Với thành tích xuất sắc này, Mặt trận Tổ quốc xã được Thành phố tặng Bằng khen."
-  },
-  {
-    id: 3,
-    category: "CHÍNH QUYỀN HAI CẤP",
-    theme: "cobalt",
-    title: "Kỳ họp thứ nhất kiện toàn đồng bộ bộ máy lãnh đạo nhiệm kỳ 2026–2031",
-    source: "Báo Hànộimới",
-    publishedAt: "26/03/2026",
-    img: "https://hnm.1cdn.vn/2026/03/26/ae4e36abce/ung-thien-tang-hoa-2.jpg",
-    audio: "",
-    bullets: [
-      "Ngày 26/03/2026 tổ chức Kỳ họp thứ nhất Hội đồng nhân dân xã Ứng Thiên khóa II.",
-      "Bầu đầy đủ các chức danh chủ chốt Hội đồng nhân dân và Ủy ban nhân dân xã.",
-      "Thông qua quy chế làm việc và kế hoạch tổ chức các kỳ họp thường lệ năm 2026."
-    ],
-    voice: "Ngay sau khi công bố kết quả bầu cử, ngày 26 tháng 3 năm 2026, Hội đồng nhân dân xã Ứng Thiên khóa hai tổ chức kỳ họp thứ nhất. Kỳ họp đã bầu kiện toàn các chức danh chủ chốt của Hội đồng nhân dân và Ủy ban nhân dân xã, đồng thời thông qua quy chế làm việc và kế hoạch giám sát cả năm, tạo nền tảng vận hành đồng bộ cho chính quyền hai cấp."
-  },
-  {
-    id: 4,
-    category: "TINH GỌN BỘ MÁY",
-    theme: "emerald",
-    title: "Sắp xếp tinh gọn từ 29 thôn xuống còn 19 thôn trên toàn địa bàn xã",
-    source: "Báo Hànộimới",
-    publishedAt: "25/06/2026",
-    img: "https://hnm.1cdn.vn/2026/06/25/ae4e36abce/7.jpg",
-    audio: "",
-    bullets: [
-      "Kỳ họp thứ hai ngày 25/06/2026 thông qua Nghị quyết sắp xếp lại các thôn.",
-      "Sắp xếp 19 thôn hiện có thành 9 thôn mới, giữ nguyên 10 thôn đủ điều kiện.",
-      "Toàn xã giảm 10 đầu mối thôn, tổ chức lại từ 3 thành 5 cơ quan chuyên môn."
-    ],
-    voice: "Một bước đi bản lề trong giữa năm 2026 là việc tinh gọn đầu mối khu dân cư. Ngày 25 tháng 6, Hội đồng nhân dân xã thông qua Nghị quyết sắp xếp 19 thôn thành 9 thôn mới và giữ nguyên 10 thôn đủ điều kiện. Sau sắp xếp, toàn xã còn 19 thôn, giảm 10 đầu mối, giúp hoạt động của chi bộ, ban công tác mặt trận và chính quyền cơ sở gọn nhẹ và hiệu quả hơn."
-  },
-  {
-    id: 5,
-    category: "TỔ CHỨC ĐẢNG",
-    theme: "amber",
-    title: "Thành lập 12 chi bộ trực thuộc và 2 Đảng bộ mới theo mô hình tinh gọn",
-    source: "Trang Thông tin điện tử xã Ứng Thiên",
-    publishedAt: "16/10/2026",
-    img: "https://sqhx-hanoi.mediacdn.vn/thumb_w/740/91579363132710912/2026/10/16/84909851211158925608332678883960420628667696n-1792146480762796836200.jpg",
-    audio: "",
-    bullets: [
-      "Ngày 16/10/2026 triển khai Đề án 09 và Đề án 10 của Đảng ủy xã Ứng Thiên.",
-      "Kết thúc Đảng bộ cơ quan Đảng, Ủy ban nhân dân; lập 12 chi bộ trực thuộc.",
-      "Thành lập Đảng bộ Trạm Y tế và Đảng bộ Trường trung học phổ thông Trần Đăng Ninh."
-    ],
-    voice: "Tiếp nối công tác sắp xếp bộ máy, ngày 16 tháng 10 năm 2026, Đảng ủy xã Ứng Thiên công bố các quyết định về tổ chức Đảng và cán bộ. Theo hai đề án mới, xã thành lập 12 chi bộ trực thuộc tại các cơ quan khối Đảng và Ủy ban nhân dân xã. Đồng thời, hai Đảng bộ mới là Đảng bộ Trạm Y tế và Đảng bộ Trường trung học phổ thông Trần Đăng Ninh cũng chính thức đi vào hoạt động."
-  },
-  {
-    id: 6,
-    category: "XÂY DỰNG ĐẢNG",
-    theme: "red",
-    title: "Trao 217 Huy hiệu Đảng và kết nạp 45 đảng viên mới trong năm 2026",
-    source: "Trang Thông tin điện tử xã Ứng Thiên",
-    publishedAt: "18/12/2026",
-    img: "https://sqhx-hanoi.mediacdn.vn/91579363132710912/2026/1/29/c4f9b9bd1cd1928fcbc0-1769670801982862100977.jpg",
-    audio: "",
-    bullets: [
-      "Ba đợt trong năm trao 217 Huy hiệu Đảng cho 203 lượt đảng viên lão thành.",
-      "Kết nạp mới 45 đảng viên, đạt 115% chỉ tiêu cả năm của Đảng bộ xã.",
-      "100% chi bộ duy trì sinh hoạt và đăng ký lịch họp trên nền tảng số."
-    ],
-    voice: "Công tác xây dựng Đảng năm 2026 ghi nhận nhiều kết quả ấn tượng. Qua ba đợt lễ trong năm, Đảng ủy xã đã trang trọng trao 217 Huy hiệu Đảng cho 203 lượt đảng viên lão thành. Toàn Đảng bộ kết nạp mới 45 đảng viên, đạt 115 phần trăm chỉ tiêu được giao. Đáng chú ý, 100 phần trăm chi bộ đã triển khai sinh hoạt trên nền tảng số với tinh thần đoàn kết và kỷ cương cao."
-  },
-  {
-    id: 7,
-    category: "KINH TẾ 2026",
-    theme: "emerald",
-    title: "Kinh tế tăng trưởng 9%, thu nhập đạt 87,2 triệu đồng mỗi người mỗi năm",
-    source: "Báo Hànộimới",
-    publishedAt: "16/12/2026",
-    img: "https://hnm.1cdn.vn/2026/12/16/ae4e36abce/ung-thien.jpg",
-    audio: "",
-    bullets: [
-      "Giá trị sản phẩm theo giá so sánh đạt 2.978,76 tỷ đồng, tăng 9% so năm trước.",
-      "Cơ cấu gồm thương mại dịch vụ 39,54%, công nghiệp 36,72%, nông nghiệp 23,74%.",
-      "Hộ cận nghèo giảm còn 1,33% với 205 hộ, bao phủ bảo hiểm y tế đạt 95,6%."
-    ],
-    voice: "Bức tranh kinh tế xã Ứng Thiên năm 2026 khởi sắc rõ rệt. Tổng giá trị sản phẩm theo giá so sánh ước đạt gần 2 nghìn 979 tỷ đồng, tăng trưởng 9 phần trăm. Thu nhập bình quân đầu người đạt 87 phẩy 2 triệu đồng một năm, tăng 10 phẩy 8 phần trăm so với năm 2025. Thương mại dịch vụ và công nghiệp chiếm hơn 76 phần trăm cơ cấu, trong khi toàn xã không còn hộ nghèo."
-  },
-  {
-    id: 8,
-    category: "NGÂN SÁCH - ĐẦU TƯ",
-    theme: "amber",
-    title: "Thu ngân sách đạt 212 tỷ đồng và khởi công 30 dự án hạ tầng dân sinh",
-    source: "Báo Hànộimới",
-    publishedAt: "16/12/2026",
-    img: "https://hnm.1cdn.vn/2026/12/16/ae4e36abce/do-nang-binh.jpg",
-    audio: "",
-    bullets: [
-      "Thu ngân sách nhà nước đạt 212 tỷ đồng, bằng 117,1% dự toán Thành phố giao.",
-      "Chi ngân sách cấp xã ước 1.044 tỷ đồng, 8 trên 9 khoản thu đạt và vượt.",
-      "Khởi công 30 dự án, bàn giao 10 dự án, giải ngân ước cả năm đạt 95,02%."
-    ],
-    voice: "Nguồn lực tài chính năm 2026 được xã huy động và phân bổ hiệu quả. Tổng thu ngân sách nhà nước trên địa bàn ước đạt 212 tỷ đồng, vượt 17 phẩy 1 phần trăm dự toán Thành phố giao, với 8 trên 9 khoản thu đạt và vượt kế hoạch. Toàn xã đã khởi công 30 dự án, hoàn thành bàn giao 10 dự án và quyết toán 20 dự án, phấn đấu giải ngân cao nhất cho hạ tầng dân sinh."
-  },
-  {
-    id: 9,
-    category: "NÔNG NGHIỆP BỀN VỮNG",
-    theme: "cobalt",
-    title: "Năng suất lúa xuân đạt 69,72 tạ mỗi héc ta, thủy sản đạt 3.800 tấn",
-    source: "Trang Thông tin điện tử xã Ứng Thiên",
-    publishedAt: "12/12/2026",
-    img: "https://sqhx-hanoi.mediacdn.vn/thumb_w/740/91579363132710912/2026/12/12/93423803843968470106272965346875411799576378n-17970572971431128752968.jpg",
-    audio: "",
-    bullets: [
-      "Vụ Xuân gieo 2.099,73 héc ta, trên 90% sử dụng giống lúa chất lượng cao.",
-      "Hỗ trợ kinh phí cấy máy trên 314 héc ta với tổng số tiền 962,8 triệu đồng.",
-      "Nuôi trồng thủy sản 316,7 héc ta, sản lượng ước 3.800 tấn, không có dịch lớn."
-    ],
-    voice: "Sản xuất nông nghiệp tiếp tục là bệ đỡ vững chắc cho đời sống bà con. Năm 2026, vụ Xuân đạt hơn 2 nghìn 099 héc ta với năng suất lúa gần 70 tạ một héc ta, trên 90 phần trăm là giống lúa chất lượng cao. Xã hỗ trợ cấy máy trên 314 héc ta với kinh phí gần 963 triệu đồng. Lĩnh vực thủy sản giữ ổn định 316 héc ta với sản lượng khoảng 3 nghìn 800 tấn."
-  },
-  {
-    id: 10,
-    category: "LÀNG NGHỀ - DU LỊCH",
-    theme: "emerald",
-    title: "Làng nghề tăm hương Quảng Phú Cầu và Đống Vũ vươn tầm du lịch trải nghiệm",
-    source: "Báo Hànộimới",
-    publishedAt: "13/10/2026",
-    img: "https://hnm.1cdn.vn/2026/10/13/b084443beb/langhuong1.jpg",
-    audio: "",
-    bullets: [
-      "Triển lãm Xuân Bính Ngọ quy tụ 60 gian hàng tiêu chuẩn và khu trưng bày chung.",
-      "Điểm du lịch tăm hương Quảng Phú Cầu đón 400 đến 500 lượt khách ngày cao điểm.",
-      "Phối hợp Sở Du lịch Hà Nội hoàn thiện mô hình trải nghiệm làng nghề Đống Vũ."
-    ],
-    voice: "Gắn kết sản xuất truyền thống với du lịch tiếp tục là lợi thế riêng của Ứng Thiên. Đầu năm, triển lãm hàng thủ công mỹ nghệ thu hút 60 gian hàng tiêu chuẩn phục vụ Xuân Bính Ngọ. Ngày cao điểm, điểm du lịch làng nghề tăm hương Quảng Phú Cầu đón 400 đến 500 lượt khách. Xã cũng phối hợp Sở Du lịch Hà Nội nâng cấp trải nghiệm tại làng nghề đan lát Đống Vũ."
-  },
-  {
-    id: 11,
-    category: "QUY HOẠCH 2045",
-    theme: "amber",
-    title: "Thông qua Quy hoạch chung xã Ứng Thiên đến năm 2045 rộng 3.848,9 héc ta",
-    source: "Trang Thông tin điện tử xã Ứng Thiên",
-    publishedAt: "30/10/2026",
-    img: "https://sqhx-hanoi.mediacdn.vn/thumb_w/740/91579363132710912/2026/10/30/87085477411385225919864077556795089740220278n-1793352943477474057348.jpg",
-    audio: "",
-    bullets: [
-      "Ngày 30/10/2026 Hội đồng nhân dân xã thông qua quy hoạch chung tầm nhìn 2045.",
-      "Dự báo dân số đạt 73.637 người năm 2030 và 128.959 người vào năm 2045.",
-      "Bố trí khoảng 392,6 héc ta cụm công nghiệp, bảo tồn 13 làng nghề truyền thống."
-    ],
-    voice: "Ngày 30 tháng 10 năm 2026 đi vào dấu mốc lịch sử phát triển địa phương khi Hội đồng nhân dân xã thông qua Quy hoạch chung đến năm 2045. Với quy mô hơn 3 nghìn 848 héc ta, quy hoạch định hình không gian hiện đại gồm hạt nhân trung tâm, các trục liên kết và gần 393 héc ta đất cụm công nghiệp, đồng thời bảo tồn trọn vẹn giá trị của 13 làng nghề truyền thống."
-  },
-  {
-    id: 12,
-    category: "DỰ ÁN TRỌNG ĐIỂM",
-    theme: "cobalt",
-    title: "Tăng tốc giải phóng mặt bằng Quốc lộ 21B và các cụm công nghiệp mới",
-    source: "Trang Thông tin điện tử xã Ứng Thiên",
-    publishedAt: "24/12/2026",
-    img: "https://sqhx-hanoi.mediacdn.vn/thumb_w/740/91579363132710912/2026/12/24/98143576935411968427182687947163639539150392n-1798106243692393658939.jpg",
-    audio: "",
-    bullets: [
-      "Chi trả hơn 11 tỷ đồng bồi thường giải phóng mặt bằng dự án Quốc lộ 21B.",
-      "Triển khai Cụm công nghiệp Bắc Vân Đình với 33,8 héc ta thuộc xã Ứng Thiên.",
-      "Thống nhất mặt bằng Cụm công nghiệp Xà Cầu giai đoạn 3 quy mô 64,52 héc ta."
-    ],
-    voice: "Quý bốn năm 2026 chứng kiến nhịp độ giải phóng mặt bằng khẩn trương. Xã đã chi trả hơn 11 tỷ đồng bồi thường mở rộng Quốc lộ 21B cho bà con hai thôn Thanh Hoa và Xà Cầu. Tháng 12 này, xã đồng loạt triển khai Cụm công nghiệp Bắc Vân Đình, Cụm công nghiệp Xà Cầu giai đoạn 3 rộng 64 phẩy 5 héc ta và rà soát đất phục vụ tổ hợp công viên sinh thái lớn."
-  },
-  {
-    id: 13,
-    category: "QUẢN LÝ ĐẤT ĐAI",
-    theme: "red",
-    title: "Cấp 389 giấy chứng nhận quyền sử dụng đất, xử phạt 138 vi phạm đất đai",
-    source: "Báo Kinh tế và Đô thị",
-    publishedAt: "25/11/2026",
-    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEems7vjVz-Rtc39O6x6_fEMwv7u162nLDk_htRcdK_70zgLb46CJMs6M&s=10",
-    audio: "",
-    bullets: [
-      "Hoàn thành cấp 389 giấy chứng nhận và đính chính 54 hồ sơ đất đai cho dân.",
-      "Kiên quyết xử phạt hành chính 138 trường hợp vi phạm pháp luật về đất đai.",
-      "Đấu giá thành công 51 thửa đất nông nghiệp và 12 thửa tại khu ao Xà Cầu."
-    ],
-    voice: "Đi đôi với mở rộng dự án mới, xã Ứng Thiên siết chặt kỷ cương quản lý đất đai. Trong năm qua, xã đã cấp 389 giấy chứng nhận quyền sử dụng đất, đồng thời xử phạt hành chính 138 trường hợp vi phạm. Bên cạnh đó, các phiên đấu giá 51 thửa đất nông nghiệp đợt 3 và 12 thửa đất ở tại thôn Xà Cầu thành công mang về hơn 39 tỷ đồng bổ sung cho đầu tư hạ tầng."
-  },
-  {
-    id: 14,
-    category: "CẢI CÁCH HÀNH CHÍNH",
-    theme: "emerald",
-    title: "Hơn 24.000 hồ sơ thủ tục hành chính được giải quyết đúng hạn 99,2%",
-    source: "Báo Hànộimới",
-    publishedAt: "27/12/2026",
-    img: "https://hnm.1cdn.vn/2026/12/26/b0a3fad03c/ung-thien-1.jpg",
-    audio: "",
-    bullets: [
-      "Với 406 thủ tục thuộc thẩm quyền, tỷ lệ hài lòng người dân đạt 99,1%.",
-      "Hơn 12.100 hồ sơ nộp trực tuyến toàn trình giúp giảm thời gian đi lại.",
-      "5.665 trên 5.665 hồ sơ có phí, lệ phí được thanh toán trực tuyến 100%."
-    ],
-    voice: "Cải cách hành chính năm 2026 của xã Ứng Thiên được Báo Hànộimới đánh giá là điểm sáng vùng nông thôn Thủ đô. Trên 406 thủ tục thuộc thẩm quyền, cả năm xã giải quyết hơn 24 nghìn hồ sơ với tỷ lệ đúng và trước hạn đạt 99 phẩy 2 phần trăm, mức độ hài lòng đạt 99 phẩy 1 phần trăm. Toàn bộ 5 nghìn 665 hồ sơ có phí đều được bà con thanh toán trực tuyến."
-  },
-  {
-    id: 15,
-    category: "CHUYỂN ĐỔI SỐ",
-    theme: "cobalt",
-    title: "Làm sạch 100% dữ liệu đất đai, 503 hộ kinh doanh thu hơn 6,3 tỷ qua số",
-    source: "Báo Hànộimới",
-    publishedAt: "27/12/2026",
-    img: "https://sqhx-hanoi.mediacdn.vn/91579363132710912/2026/7/9/74120987543614826107675808618416733582802748n-17835903018441555252017.jpg",
-    audio: "",
-    bullets: [
-      "Hoàn thành làm sạch 63.570 thửa đất; 19 thôn đều có nhóm số trên ứng dụng.",
-      "Đạt 93,65% tài khoản định danh điện tử và 98,63% hồ sơ sức khỏe điện tử.",
-      "Hỗ trợ 503 hộ kinh doanh, tổ chức 12 phiên phát trực tiếp bán 128 sản phẩm."
-    ],
-    voice: "Chuyển đổi số năm 2026 không còn dừng ở khẩu hiệu mà đã mang lại giá trị thật. Xã hoàn tất làm sạch 100 phần trăm dữ liệu đất đai với 63 nghìn 570 thửa. Cả 19 thôn đều có nhóm Thôn số với 3 nghìn 250 thành viên. Đặc biệt, 503 hộ kinh doanh được hỗ trợ số hóa, trong đó 224 đơn vị đạt doanh thu trực tiếp qua kênh số hơn 6 phẩy 3 tỷ đồng."
-  },
-  {
-    id: 16,
-    category: "VĂN HÓA - THỂ THAO",
-    theme: "amber",
-    title: "Giành giải Ba kịch ngắn Thủ đô và sôi nổi phong trào thể thao toàn xã",
-    source: "Trang Thông tin điện tử xã Ứng Thiên",
-    publishedAt: "02/12/2026",
-    img: "https://sqhx-hanoi.mediacdn.vn/91579363132710912/2026/12/2/93464346716290879817950489020784313951400857n-17962036602411739238514.jpg",
-    audio: "",
-    bullets: [
-      "Sáng mùng 1 Tết đón hơn 1.000 lượt người dâng hương cụ Bùi Bằng Đoàn.",
-      "Hơn 300 vận động viên tham gia Giải thể thao mừng 1 năm thành lập xã.",
-      "Đạt giải Ba Liên hoan Sân khấu kịch ngắn Thành phố Hà Nội giữa 63 đội."
-    ],
-    voice: "Đời sống văn hóa tinh thần của người dân Ứng Thiên ngày càng phong phú. Mở đầu năm mới, hơn một nghìn lượt người đã dâng hương tại Khu lưu niệm cụ Bùi Bằng Đoàn. Dịp tháng 6, giải thể thao mừng một năm thành lập xã quy tụ hơn 300 vận động viên. Đặc biệt, đầu tháng 12, đội tuyển xã xuất sắc giành giải Ba Liên hoan Sân khấu kịch ngắn toàn Thành phố."
-  },
-  {
-    id: 17,
-    category: "GIÁO DỤC - Y TẾ",
-    theme: "emerald",
-    title: "Hơn 10.672 học sinh khai giảng theo mô hình 6 trường công lập đa cơ sở",
-    source: "Báo Hànộimới",
-    publishedAt: "05/09/2026",
-    img: "https://hnm.1cdn.vn/2026/09/05/ae4e36abce/tieu-hoc-1.jpg",
-    audio: "",
-    bullets: [
-      "Sắp xếp 18 trường cũ thành 6 trường một cấp học từ năm học 2026–2027.",
-      "Trước sắp xếp có 12 trên 18 trường đạt chuẩn quốc gia, 7 trường mức độ 2.",
-      "Triển khai 2 đợt bổ sung Vitamin A định kỳ và kiểm soát tốt dịch bệnh."
-    ],
-    voice: "Ngành giáo dục xã bước vào năm học 2026 đến 2027 với dấu mốc chuyển mình mạnh mẽ. Hơn 10 nghìn 672 học sinh tại 19 điểm trường chính thức học tập theo mô hình 6 trường công lập một cấp học, đa cơ sở. Trong năm học trước, học sinh xã đạt nhiều giải học sinh giỏi Thành phố. Y tế cơ sở duy trì tốt 2 đợt uống Vitamin A và chăm sóc sức khỏe ban đầu."
-  },
-  {
-    id: 18,
-    category: "AN SINH XÃ HỘI",
-    theme: "red",
-    title: "Xây 12 nhà Đại đoàn kết và trao sổ tiết kiệm 1 tỷ đồng tri ân thương binh",
-    source: "Trang Thông tin điện tử xã Ứng Thiên",
-    publishedAt: "16/12/2026",
-    img: "https://sqhx-hanoi.mediacdn.vn/thumb_w/740/91579363132710912/2026/12/16/936335915122158372131136990793312914220096946n-1797416168344965034783.jpg",
-    audio: "",
-    bullets: [
-      "Quỹ Vì người nghèo đạt 832,8 triệu đồng, Đền ơn đáp nghĩa 393,4 triệu đồng.",
-      "Xây sửa 12 nhà Đại đoàn kết và trao 18 suất sinh kế cho hộ khó khăn.",
-      "Ngày 15/12 trao sổ tiết kiệm 1 tỷ đồng tri ân 3 thương binh hạng nặng."
-    ],
-    voice: "Truyền thống nhân ái luôn sáng rõ tại xã Ứng Thiên suốt năm 2026. Mặt trận Tổ quốc xã vận động Quỹ Vì người nghèo đạt gần 833 triệu đồng, xây mới và sửa chữa 12 căn nhà Đại đoàn kết cùng 18 suất hỗ trợ sinh kế. Hội Chữ thập đỏ vận động được 679 đơn vị máu, vượt chỉ tiêu giao. Đặc biệt, giữa tháng 12, xã phối hợp trao sổ tiết kiệm 1 tỷ đồng tri ân 3 thương binh hạng nặng."
-  },
-  {
-    id: 19,
-    category: "QUỐC PHÒNG - AN NINH",
-    theme: "cobalt",
-    title: "Hoàn thành 100% chỉ tiêu tuyển quân, hài lòng định danh điện tử đạt 99,97%",
-    source: "Trang Thông tin điện tử xã Ứng Thiên",
-    publishedAt: "22/12/2026",
-    img: "https://sqhx-hanoi.mediacdn.vn/thumb_w/740/91579363132710912/2026/12/22/93978142815596120593238728388875063852642134n-17979224628361829735146.jpg",
-    audio: "",
-    bullets: [
-      "Giao đủ 40 công dân nhập ngũ năm 2026, duy trì 160 người trực thiên tai.",
-      "Công an xã cấp 4.794 hồ sơ căn cước, 4.869 định danh mức 2 đúng hạn 100%.",
-      "Duy trì 19 tổ an ninh trật tự cơ sở và 19 đội dân phòng phòng cháy."
-    ],
-    voice: "Quốc phòng và an ninh trên địa bàn được giữ vững vững chắc. Năm 2026, xã hoàn thành 100 phần trăm chỉ tiêu giao quân với 40 công dân lên đường làm nhiệm vụ. Công an xã xử lý kịp thời các vụ việc vi phạm, cấp hơn 4 nghìn 860 hồ sơ định danh điện tử mức 2 đúng hạn tuyệt đối với mức độ hài lòng đạt 99 phẩy 97 phần trăm, giữ cuộc sống bình yên cho bà con."
-  },
-  {
-    id: 20,
-    category: "HƯỚNG TỚI 2027",
-    theme: "red",
-    title: "Vững bước vào năm 2027: Chúc bà con xã Ứng Thiên năm mới an khang, thịnh vượng",
-    source: "Ban biên tập Ứng Thiên Số",
-    publishedAt: "30/12/2026",
-    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsO2Gp2E04Wy5mO7eaTTlufbDDkdFvTT3zdt7f9OH3cTRpGKrNucU8P7hD&s=10",
-    audio: "",
-    bullets: [
-      "Mục tiêu 2027 phấn đấu tăng trưởng từ 9,1% đến 9,6% và giải ngân vốn 100%.",
-      "Mở rộng thêm tối thiểu 200 hộ kinh doanh số, giữ lộ trình nông thôn mới 2029.",
-      "Nhấn theo dõi Ứng Thiên Số và Ứng Thiên - Hà Nội để đồng hành năm mới."
-    ],
-    voice: "Khép lại năm 2026 đầy dấu ấn, xã Ứng Thiên tự tin bước sang năm mới 2027 với mục tiêu tăng trưởng kinh tế trên 9 phẩy 1 phần trăm, giải ngân 100 phần trăm vốn đầu tư công và hỗ trợ thêm tối thiểu 200 hộ kinh doanh chuyển đổi số. Kính chúc bà con một năm mới 2027 mạnh khỏe, bình an, an khang và thịnh vượng. Đừng quên theo dõi hai trang Ứng Thiên Số và Ứng Thiên Hà Nội."
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920, initial-scale=1.0">
+<title>Bản tin Số Xã Ứng Thiên v4.0 — Phát sóng &amp; Xuất Video 20 Slides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --theme-main: #0B4F9E;
+    --theme-dark: #072754;
+    --theme-accent: #F5B700;
   }
-];
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100vw; height: 100vh; overflow: hidden;
+    font-family: 'Noto Sans', sans-serif;
+    background: #061C3D; color: #FFFFFF;
+  }
+  .studio {
+    width: 100%; height: 100%;
+    background: radial-gradient(circle at 18% 18%, var(--theme-main) 0%, var(--theme-dark) 58%, #04132B 100%);
+    display: flex; flex-direction: column;
+    position: relative;
+    transition: background 0.8s ease;
+  }
+  .grid-bg {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0.13;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.35) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.35) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
 
-const TICKER_ITEMS = [
-  "Năm 2026 xã Ứng Thiên hoàn thành 10 trên 10 chỉ tiêu Thành phố giao và không còn hộ nghèo",
-  "Ngày 15 tháng 3 năm 2026 có 99,99 phần trăm cử tri đi bầu, bầu đủ 25 đại biểu Hội đồng nhân dân xã khóa II",
-  "Ngày 25 tháng 6 năm 2026 thông qua đề án sắp xếp tinh gọn từ 29 thôn xuống còn 19 thôn",
-  "Kinh tế năm 2026 tăng trưởng 9 phần trăm, thu nhập bình quân đạt 87,2 triệu đồng mỗi người mỗi năm",
-  "Tổng thu ngân sách nhà nước đạt 212 tỷ đồng, vượt 17,1 phần trăm dự toán Thành phố giao",
-  "Thông qua Quy hoạch chung xã Ứng Thiên đến năm 2045 quy mô 3.848,9 héc ta, bảo tồn 13 làng nghề",
-  "Hoàn thành làm sạch 100 phần trăm dữ liệu đất đai với 63.570 thửa đất trên toàn địa bàn xã",
-  "Hơn 24.000 hồ sơ thủ tục hành chính được giải quyết đúng và trước hạn đạt 99,2 phần trăm",
-  "503 hộ kinh doanh ứng dụng số hóa, doanh thu trực tuyến đạt hơn 6,3 tỷ đồng trong năm 2026",
-  "Hơn 10.672 học sinh khai giảng năm học mới theo mô hình 6 trường công lập đa cơ sở",
-  "Đội tuyển xã Ứng Thiên giành giải Ba Liên hoan Sân khấu kịch ngắn không chuyên Thành phố Hà Nội",
-  "Trao sổ tiết kiệm 1 tỷ đồng tri ân 3 thương binh hạng nặng và xây sửa 12 nhà Đại đoàn kết",
-  "Tuyển quân đạt 100 phần trăm chỉ tiêu; mức độ hài lòng dịch vụ định danh Công an xã đạt 99,97 phần trăm",
-  "Chúc mừng năm mới 2027 an khang, thịnh vượng tới toàn thể cán bộ và nhân dân xã Ứng Thiên"
-];
+  /* TOP BAR */
+  .topbar {
+    position: relative; z-index: 3;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(4, 19, 43, 0.78);
+    border-bottom: 4px solid #C81E1E;
+  }
+  .topbar::after {
+    content: ""; position: absolute; right: 0; bottom: -4px; width: 35%; height: 4px;
+    background: #F5B700;
+  }
+  .brand { display: flex; align-items: center; gap: 20px; }
+  .live-pill {
+    display: flex; align-items: center; gap: 10px;
+    background: #C81E1E; color: #FFFFFF;
+    font-size: 18px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 9px 20px; border-radius: 999px;
+    box-shadow: 0 0 20px rgba(200, 30, 30, 0.65);
+  }
+  .dot {
+    width: 12px; height: 12px; border-radius: 50%; background: #FFFFFF;
+    animation: pulse 1.2s infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.78); } }
+  .brand-name { font-size: 30px; font-weight: 900; color: #F5B700; letter-spacing: 0.03em; line-height: 1.1; }
+  .brand-sub  { font-size: 15px; font-weight: 600; color: #CFE4FF; margin-top: 3px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  .top-right { display: flex; align-items: center; gap: 14px; }
+  .voice-btn, .export-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 900;
+    padding: 11px 20px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .voice-btn {
+    background: #F5B700;
+    border: 2px solid #FFE066;
+    color: #061C3D;
+    box-shadow: 0 6px 20px rgba(245, 183, 0, 0.35);
+  }
+  .voice-btn:hover { transform: translateY(-1px); background: #FFD028; }
+  .voice-btn.off {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #CBD5E1;
+    box-shadow: none;
+  }
+  .export-btn {
+    background: linear-gradient(135deg, #0F766E 0%, #0D9488 100%);
+    border: 2px solid #5EEAD4;
+    color: #FFFFFF;
+    box-shadow: 0 6px 20px rgba(13, 148, 136, 0.38);
+  }
+  .export-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+  .export-btn.hidden-live { opacity: 0.25; }
+  .export-btn.hidden-live:hover { opacity: 1; }
+
+  .clock-box { text-align: right; margin-left: 8px; }
+  .clock-time { font-size: 38px; font-weight: 900; color: #FFFFFF; letter-spacing: 0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .clock-date { font-size: 15px; font-weight: 600; color: #7DD3FC; margin-top: 5px; }
+
+  /* MAIN STAGE */
+  .stage {
+    position: relative; z-index: 2; flex: 1;
+    display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 34px;
+    padding: 32px 48px 26px; min-height: 0;
+  }
+
+  /* LEFT: CONTENT PANEL */
+  .slide-panel {
+    background: rgba(255, 255, 255, 0.98); color: #111827;
+    border-radius: 24px; overflow: hidden;
+    display: flex; flex-direction: column;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.42);
+  }
+  .slide-header {
+    background: linear-gradient(120deg, var(--theme-main) 0%, var(--theme-dark) 100%);
+    padding: 26px 36px; color: #FFFFFF;
+    display: flex; align-items: flex-start; justify-content: space-between;
+  }
+  .slide-cat {
+    display: inline-block; background: rgba(245, 183, 0, 0.2);
+    border: 1.5px solid #F5B700; color: #F5B700;
+    font-size: 14px; font-weight: 800; padding: 5px 15px; border-radius: 999px;
+    text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px;
+  }
+  .slide-title { font-size: 33px; font-weight: 900; line-height: 1.26; color: #FFFFFF; }
+  .slide-counter {
+    font-size: 22px; font-weight: 900; color: #E0F2FE;
+    background: rgba(255,255,255,0.14); padding: 10px 18px; border-radius: 12px;
+    flex-shrink: 0; margin-left: 18px;
+  }
+  .slide-body {
+    flex: 1; padding: 28px 36px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    background: #F4F7FB; gap: 18px;
+  }
+  .points {
+    display: flex; flex-direction: column; gap: 16px; flex: 1; justify-content: center;
+  }
+  .pt {
+    background: #FFFFFF; border: 1.5px solid #D6E2F0; border-left: 7px solid var(--theme-main);
+    border-radius: 16px; padding: 20px 24px;
+    box-shadow: 0 4px 12px rgba(7,39,84,0.05);
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .pt-num {
+    width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+    background: var(--theme-main); color: #FFFFFF;
+    font-size: 16px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+  .pt.red { border-left-color: #C81E1E; }
+  .pt.red .pt-num { background: #C81E1E; }
+  .pt p { font-size: 21px; color: #1E293B; line-height: 1.48; font-weight: 600; }
+
+  .slide-callout {
+    background: var(--theme-main); color: #FFFFFF; border-radius: 14px;
+    padding: 16px 24px; font-size: 18px; font-weight: 700;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .slide-callout span { color: #F5B700; font-weight: 800; }
+
+  .progress-track { height: 7px; background: #CBD5E1; width: 100%; }
+  .progress-bar { height: 100%; background: linear-gradient(90deg, #C81E1E, #F5B700); width: 0%; transition: width 0.25s linear; }
+
+  /* RIGHT: VISUAL ILLUSTRATION / PHOTO SHOWCASE */
+  .media-panel {
+    border-radius: 24px; overflow: hidden;
+    background: #072146;
+    border: 2px solid rgba(0, 212, 255, 0.35);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    display: flex; flex-direction: column;
+    position: relative;
+  }
+  .media-stage {
+    flex: 1; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 42%, rgba(14, 92, 184, 0.55) 0%, #051836 85%);
+  }
+  .media-photo {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    animation: kenburns 30s ease-in-out forwards;
+  }
+  @keyframes kenburns {
+    0%   { transform: scale(1.0) translate(0, 0); }
+    100% { transform: scale(1.09) translate(-1.5%, -1.5%); }
+  }
+  .vector-art {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 40px; text-align: center;
+    animation: floatIn 0.8s ease;
+  }
+  @keyframes floatIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  .vector-badge {
+    width: 220px; height: 220px; border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    border: 3px solid rgba(245, 183, 0, 0.65);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 50px rgba(0, 212, 255, 0.25);
+    margin-bottom: 26px;
+  }
+  .vector-headline {
+    font-size: 30px; font-weight: 900; color: #F5B700;
+    letter-spacing: 0.02em; line-height: 1.3; margin-bottom: 12px;
+  }
+  .vector-sub {
+    font-size: 19px; color: #DCEBFF; line-height: 1.5; max-width: 520px; font-weight: 600;
+  }
+
+  .media-tag {
+    position: absolute; top: 20px; left: 20px; z-index: 3;
+    background: rgba(4, 19, 43, 0.82);
+    border: 1px solid rgba(245, 183, 0, 0.6);
+    color: #F5B700; font-size: 14px; font-weight: 800;
+    padding: 7px 16px; border-radius: 999px; letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .media-caption {
+    background: rgba(4, 19, 43, 0.92);
+    border-top: 2px solid rgba(0, 212, 255, 0.35);
+    padding: 20px 28px;
+  }
+  .media-caption-title {
+    font-size: 15px; font-weight: 800; color: #7DD3FC;
+    text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 5px;
+  }
+  .media-caption-text {
+    font-size: 19px; font-weight: 700; color: #FFFFFF; line-height: 1.4;
+  }
+
+  /* BOTTOM NEWS TICKER */
+  .ticker-wrap {
+    position: relative; z-index: 3;
+    height: 60px; background: #04132B;
+    border-top: 2px solid rgba(0,212,255,0.45);
+    display: flex; align-items: center; overflow: hidden;
+  }
+  .ticker-label {
+    background: #C81E1E; color: #FFFFFF;
+    font-size: 18px; font-weight: 900; letter-spacing: 0.05em;
+    padding: 0 28px; height: 100%; display: flex; align-items: center;
+    flex-shrink: 0; z-index: 2; text-transform: uppercase;
+  }
+  .ticker-track { flex: 1; overflow: hidden; white-space: nowrap; }
+  .ticker-text {
+    display: inline-block; padding-left: 100%;
+    font-size: 20px; font-weight: 700; color: #F8FAFC;
+    animation: marquee 115s linear infinite;
+  }
+  @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+
+  /* EXPORT VIDEO MODAL (v4.0) */
+  .export-backdrop {
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(3, 12, 28, 0.84);
+    backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center;
+    padding: 24px;
+  }
+  .export-backdrop.open { display: flex; }
+  .export-modal {
+    width: 100%; max-width: 780px;
+    background: #082042;
+    border: 2px solid rgba(0, 212, 255, 0.45);
+    border-radius: 22px;
+    box-shadow: 0 30px 90px rgba(0,0,0,0.65);
+    overflow: hidden;
+    color: #F8FAFC;
+  }
+  .export-head {
+    background: linear-gradient(120deg, #0B4F9E 0%, #072754 100%);
+    padding: 20px 28px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 3px solid #F5B700;
+  }
+  .export-head h2 { font-size: 22px; font-weight: 900; color: #F5B700; }
+  .export-close {
+    background: rgba(255,255,255,0.12); border: none; color: #FFFFFF;
+    width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
+    font-size: 20px; font-weight: 800;
+  }
+  .export-body { padding: 24px 28px; display: flex; flex-direction: column; gap: 18px; }
+  .export-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .field label {
+    display: block; font-size: 13px; font-weight: 800; color: #7DD3FC;
+    text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px;
+  }
+  .field select, .field input[type="number"] {
+    width: 100%; padding: 10px 14px; border-radius: 10px;
+    border: 1.5px solid rgba(125,211,252,0.4);
+    background: #04132B; color: #FFFFFF; font-family: inherit;
+    font-size: 15px; font-weight: 700;
+  }
+  .range-row { display: flex; align-items: center; gap: 10px; }
+  .range-row span { color: #CBD5E1; font-weight: 700; }
+  .check-row {
+    display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: #E2E8F0;
+    cursor: pointer;
+  }
+  .check-row input { width: 18px; height: 18px; accent-color: #F5B700; }
+  .export-note {
+    background: rgba(15, 118, 110, 0.22);
+    border: 1px solid rgba(94, 234, 212, 0.45);
+    border-radius: 12px; padding: 12px 16px;
+    font-size: 14px; line-height: 1.5; color: #CCFBF1;
+  }
+  .export-status-box {
+    display: none; background: #04132B;
+    border: 1.5px solid rgba(245, 183, 0, 0.45);
+    border-radius: 14px; padding: 16px;
+  }
+  .export-status-box.active { display: block; }
+  .export-status-text { font-size: 15px; font-weight: 800; color: #F5B700; margin-bottom: 10px; }
+  .export-sub-text { font-size: 13px; color: #CBD5E1; margin-top: 8px; }
+  .exp-bar-wrap { height: 12px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; }
+  .exp-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #0D9488, #F5B700); transition: width 0.2s linear; }
+  .exp-preview-wrap {
+    margin-top: 12px; border-radius: 10px; overflow: hidden;
+    border: 1px solid rgba(0,212,255,0.35); background: #020B1A;
+  }
+  #exportCanvasPreview { width: 100%; height: auto; display: block; }
+  .export-actions { display: flex; justify-content: flex-end; gap: 12px; flex-wrap: wrap; }
+  .btn-primary, .btn-secondary, .btn-danger, .btn-download {
+    border: none; border-radius: 12px; padding: 12px 22px;
+    font-family: inherit; font-size: 15px; font-weight: 900; cursor: pointer;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary { background: #F5B700; color: #061C3D; }
+  .btn-secondary { background: rgba(255,255,255,0.12); color: #FFFFFF; }
+  .btn-danger { background: #C81E1E; color: #FFFFFF; }
+  .btn-download { background: #0D9488; color: #FFFFFF; }
+  .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+</style>
+</head>
+<body>
+<div class="studio" id="studioRoot">
+  <div class="grid-bg"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="live-pill"><span class="dot"></span> TRỰC TIẾP</div>
+      <div>
+        <div class="brand-name" id="brandName">ỨNG THIÊN SỐ — BẢN TIN CHUYỂN ĐỔI SỐ</div>
+        <div class="brand-sub" id="brandSub">Đảng ủy &amp; Chính quyền xã Ứng Thiên · Thành phố Hà Nội</div>
+      </div>
+    </div>
+    <div class="top-right">
+      <button class="voice-btn" id="voiceToggleBtn" type="button">🔊 Bấm 1 lần để bật giọng BTV Nam miền Bắc</button>
+      <button class="export-btn" id="openExportBtn" type="button" title="Phím tắt: E">🎬 Xuất video 20 slides</button>
+      <div class="clock-box">
+        <div class="clock-time" id="clockTime">00:00:00</div>
+        <div class="clock-date" id="clockDate">Đang cập nhật...</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="slide-panel">
+      <div class="slide-header">
+        <div>
+          <div class="slide-cat" id="slideCat">Chuyên đề</div>
+          <h1 class="slide-title" id="slideTitle">Đang tải dữ liệu bản tin...</h1>
+        </div>
+        <div class="slide-counter" id="slideCounter">01 / 20</div>
+      </div>
+      <div class="slide-body">
+        <div class="points" id="slidePoints"></div>
+        <div class="slide-callout" id="slideCallout"></div>
+      </div>
+      <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+    </section>
+
+    <aside class="media-panel">
+      <div class="media-tag" id="mediaTag">Minh họa bản tin</div>
+      <div class="media-stage" id="mediaStage"></div>
+      <div class="media-caption">
+        <div class="media-caption-title" id="mediaCapTitle">Điểm nhấn bản tin</div>
+        <div class="media-caption-text" id="mediaCapText">Bản tin Chuyển đổi số xã Ứng Thiên</div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="ticker-wrap">
+    <div class="ticker-label">Bản tin số</div>
+    <div class="ticker-track">
+      <div class="ticker-text" id="tickerText">★ BẢN TIN TỔNG HỢP XÃ ỨNG THIÊN – THÀNH PHỐ HÀ NỘI ★</div>
+    </div>
+  </footer>
+</div>
+
+<!-- HỘP THOẠI XUẤT VIDEO 20 SLIDES (v4.0) -->
+<div class="export-backdrop" id="exportBackdrop">
+  <div class="export-modal" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+    <div class="export-head">
+      <h2 id="exportTitle">🎬 Xuất video 20 slides đăng Fanpage (v4.0)</h2>
+      <button class="export-close" id="closeExportBtn" type="button">×</button>
+    </div>
+    <div class="export-body">
+      <div class="export-grid">
+        <div class="field">
+          <label for="expRes">Độ phân giải video</label>
+          <select id="expRes">
+            <option value="1280x720" selected>HD 1280×720 (Khuyên dùng · Nhẹ, mượt)</option>
+            <option value="1920x1080">Full HD 1920×1080 (Sắc nét tối đa)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="expFps">Tốc độ khung hình</label>
+          <select id="expFps">
+            <option value="24" selected>24 fps (Ổn định, dung lượng gọn)</option>
+            <option value="30">30 fps (Chuyển động mượt)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Phạm vi slide xuất video</label>
+          <div class="range-row">
+            <input type="number" id="expFrom" min="1" value="1">
+            <span>đến</span>
+            <input type="number" id="expTo" min="1" value="20">
+          </div>
+        </div>
+        <div class="field">
+          <label for="expPause">Thời gian nghỉ sau mỗi slide (giây)</label>
+          <input type="number" id="expPause" min="0" max="5" step="0.5" value="1.0">
+        </div>
+      </div>
+
+      <label class="check-row">
+        <input type="checkbox" id="expIncludeAudio" checked>
+        Gắn giọng đọc Biên tập viên Nam miền Bắc (ưu tiên s.audio → audio/s01.mp3..s20.mp3 → Render TTS)
+      </label>
+      <label class="check-row">
+        <input type="checkbox" id="expMonitorAudio" checked>
+        Phát thử tiếng ra loa trong lúc ghi video (tắt nếu muốn xuất âm thầm)
+      </label>
+
+      <div class="export-note">
+        <strong>Lưu ý khi đăng Facebook Fanpage:</strong> Hệ thống tự ưu tiên xuất định dạng <strong>MP4 (H.264/AAC)</strong> nếu Chrome/Edge hỗ trợ; nếu không sẽ xuất <strong>WebM (VP9/Opus)</strong> — cả hai đều tải thẳng lên Fanpage bình thường. Khi xuất đủ 20 slides, tổng thời lượng khoảng 7–10 phút theo đúng tốc độ đọc thật, vui lòng giữ tab trình duyệt luôn mở.
+      </div>
+
+      <div class="export-status-box" id="exportStatusBox">
+        <div class="export-status-text" id="exportStatusText">Sẵn sàng xuất video...</div>
+        <div class="exp-bar-wrap"><div class="exp-bar-fill" id="expBarFill"></div></div>
+        <div class="export-sub-text" id="exportSubText"></div>
+        <div class="exp-preview-wrap">
+          <canvas id="exportCanvasPreview" width="640" height="360"></canvas>
+        </div>
+      </div>
+
+      <div class="export-actions">
+        <button class="btn-secondary" id="cancelModalBtn" type="button">Đóng</button>
+        <button class="btn-danger" id="stopExportBtn" type="button" style="display:none;">⏹ Dừng xuất</button>
+        <a class="btn-download" id="downloadVideoLink" href="#" download style="display:none;">⬇️ Tải video về máy</a>
+        <button class="btn-primary" id="startExportBtn" type="button">🚀 Bắt đầu xuất video</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Nạp dữ liệu từ slides.js đặt cùng thư mục -->
+<script src="slides.js"></script>
+<script>
+  // =========================================================================
+  // 1. CẤU HÌNH GIỌNG ĐỌC VBEE (CHỈ DÙNG VBEE, KHÔNG DÙNG GIỌNG TRÌNH DUYỆT)
+  // =========================================================================
+  var TTS_ENDPOINT = "https://news-to-video-mvp.onrender.com/api/tts";
+  var TTS_VOICE = "n_hanoi_male_nhabaohoangnam_news_vc";
+  var TTS_SPEED_SLIDE1 = 1.0;
+  var TTS_SPEED_OTHERS = 1.0;
+  var END_PAUSE_MS = 1200;
+  var DEFAULT_DURATION_MS = 30000;
+
+  var params = new URLSearchParams(window.location.search);
+  var IS_HANOI_MODE = (params.get("mode") === "hanoi");
+  var BRAND_TITLE = IS_HANOI_MODE ? "ỨNG THIÊN - HÀ NỘI · BẢN TIN SỐ" : "ỨNG THIÊN SỐ — BẢN TIN CHUYỂN ĐỔI SỐ";
+  var BRAND_SUB = IS_HANOI_MODE
+    ? "Thông tin thời sự & Chuyển đổi số xã Ứng Thiên"
+    : "Đảng ủy & Chính quyền xã Ứng Thiên · Thành phố Hà Nội";
+
+  document.getElementById("brandName").textContent = BRAND_TITLE;
+  document.getElementById("brandSub").textContent = BRAND_SUB;
+
+  var days = ["Chủ Nhật","Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy"];
+  function getNowDateStrings() {
+    var now = new Date();
+    var timeStr =
+      String(now.getHours()).padStart(2,"0") + ":" +
+      String(now.getMinutes()).padStart(2,"0") + ":" +
+      String(now.getSeconds()).padStart(2,"0");
+    var dateStr =
+      days[now.getDay()] + ", " + String(now.getDate()).padStart(2,"0") + "/" +
+      String(now.getMonth()+1).padStart(2,"0") + "/" + now.getFullYear();
+    return { timeStr: timeStr, dateStr: dateStr, now: now };
+  }
+  function updateClock() {
+    var d = getNowDateStrings();
+    document.getElementById("clockTime").textContent = d.timeStr;
+    document.getElementById("clockDate").textContent = d.dateStr;
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  var themes = {
+    cobalt:  { main: "#0B4F9E", dark: "#072754" },
+    red:     { main: "#9B1C1C", dark: "#581111" },
+    emerald: { main: "#0F766E", dark: "#09423E" },
+    amber:   { main: "#B45309", dark: "#632B05" },
+    tech:    { main: "#0B4F9E", dark: "#072754" },
+    party:   { main: "#9B1C1C", dark: "#581111" },
+    civic:   { main: "#0F766E", dark: "#09423E" },
+    alert:   { main: "#B45309", dark: "#632B05" }
+  };
+
+  var globeIcon = '<svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" stroke="#F5B700"/></svg>';
+
+  var slideList = (typeof SLIDES !== "undefined" && Array.isArray(SLIDES) && SLIDES.length)
+    ? SLIDES
+    : (typeof slides !== "undefined" && Array.isArray(slides) ? slides : []);
+
+  var tickerList = (typeof TICKER_ITEMS !== "undefined" && Array.isArray(TICKER_ITEMS) && TICKER_ITEMS.length)
+    ? TICKER_ITEMS
+    : ["BẢN TIN TỔNG HỢP XÃ ỨNG THIÊN – THÀNH PHỐ HÀ NỘI"];
+
+  var FULL_TICKER_STR = "★ " + tickerList.join("  •  ★ ") + "  •  ";
+  document.getElementById("tickerText").textContent = "★ " + tickerList.join("  •  ★ ") + " ★";
+
+  function getSlideCat(s) {
+    return (s && (s.category || s.tag)) || "TIN TỨC";
+  }
+
+  // =========================================================================
+  // 2. CHUẨN HÓA VĂN BẢN ĐỌC CHO VBEE
+  // =========================================================================
+  function shapeTextForVbee(raw) {
+    if (!raw) return "";
+    var t = String(raw).trim();
+    t = t.replace(/Hànộimới|Hà Nội mới|hanoimoi/gi, "Hà Nội Mới");
+    t = t.replace(/iHanoi|Ihanoi/gi, "ai Hà Nội");
+    t = t.replace(/\bVNeID\b/gi, "vê en ai đi");
+    t = t.replace(/\bAI-First\b/gi, "ưu tiên trí tuệ nhân tạo");
+    t = t.replace(/\bAI\b/g, "ây ai");
+    t = t.replace(/\bOTP\b/gi, "ô tê pê");
+    t = t.replace(/\bSIM\b/gi, "xim");
+    t = t.replace(/\bDeepfake\b/gi, "đíp phếch");
+    t = t.replace(/\bAPEC\b/gi, "a pếch");
+    t = t.replace(/Online Friday/gi, "On lai Phrai đây");
+    t = t.replace(/E5\s*RON\s*92/gi, "E năm rôn chín hai");
+    t = t.replace(/E10\s*RON\s*95(?:-III)?/gi, "E mười rôn chín lăm");
+    t = t.replace(/\bTW\b|\bTƯ\b/g, "Trung ương");
+    t = t.replace(/\bUBND\b/g, "Ủy ban nhân dân");
+    t = t.replace(/\bHĐND\b/g, "Hội đồng nhân dân");
+    t = t.replace(/\bTP\.?\s*/g, "Thành phố ");
+    t = t.replace(/\bTTĐT\b/g, "Thông tin điện tử");
+    t = t.replace(/\bKH&CN\b/g, "Khoa học và Công nghệ");
+    t = t.replace(/\bGD&ĐT\b/g, "Giáo dục và Đào tạo");
+    t = t.replace(/\bNHNN\b/g, "Ngân hàng Nhà nước");
+    t = t.replace(/\bBTV\b/g, "Biên tập viên");
+    t = t.replace(/\bCCCD\b/g, "căn cước công dân");
+    t = t.replace(/xã\s*\/\s*phường/gi, "xã, phường");
+    t = t.replace(/\s*\/\s*/g, ", ");
+    t = t.replace(/°C/g, " độ C");
+    t = t.replace(/%/g, " phần trăm");
+
+    var sentences = t.split(/([.!?]+)/);
+    for (var i = 0; i < sentences.length; i += 2) {
+      var s = sentences[i];
+      if (!s) continue;
+      var words = s.trim().split(/\s+/);
+      if (words.length > 24 && s.indexOf(",") === -1) {
+        s = s.replace(/\s+(đồng thời|nhằm|cũng như|tuy nhiên|đặc biệt|qua đó)\s+/i, ", $1 ");
+      }
+      sentences[i] = s;
+    }
+    return sentences.join("").replace(/\s+/g, " ").trim();
+  }
+
+  // =========================================================================
+  // 3. TRÌNH PHÁT ÂM THANH VBEE TRỰC TIẾP (LIVE)
+  // =========================================================================
+  var idx = 0;
+  var elapsed = 0;
+  var lastTick = Date.now();
+  var voiceEnabled = true;
+  var voiceUnlocked = false;
+  var isLoadingVoice = false;
+  var isAudioPlaying = false;
+  var isExporting = false;
+  var AUDIO_CACHE_BUST = Date.now();
+  var sharedAudio = new Audio();
+  var currentAudio = null;
+  var audioBlobCache = {};
+  var pendingFetch = {};
+  var endPauseTimer = null;
+  var activeSpeakToken = 0;
+  var voiceBtn = document.getElementById("voiceToggleBtn");
+  var openExportBtn = document.getElementById("openExportBtn");
+
+  function getStaticAudioUrl(slideIdx) {
+    return "audio/s" + String(slideIdx + 1).padStart(2, "0") + ".mp3?v=" + AUDIO_CACHE_BUST;
+  }
+
+  function updateVoiceBtn(statusText) {
+    if (!voiceEnabled) {
+      voiceBtn.style.display = "inline-flex";
+      voiceBtn.textContent = "🔇 Giọng BTV: TẮT (Bấm V để bật)";
+      voiceBtn.classList.add("off");
+      openExportBtn.classList.remove("hidden-live");
+      return;
+    }
+    if (voiceUnlocked && isAudioPlaying && !statusText) {
+      voiceBtn.style.display = "none";
+      openExportBtn.classList.add("hidden-live");
+      return;
+    }
+    voiceBtn.style.display = "inline-flex";
+    voiceBtn.classList.remove("off");
+    voiceBtn.textContent = statusText || "🔊 Bấm 1 lần để bật giọng BTV Nam miền Bắc";
+    openExportBtn.classList.remove("hidden-live");
+  }
+
+  function fetchWithTimeout(url, options, timeoutMs) {
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, timeoutMs || 25000);
+    var opts = Object.assign({}, options || {}, { signal: controller.signal });
+    return fetch(url, opts).finally(function () { clearTimeout(timer); });
+  }
+
+  function fetchTtsBlobFromRender(slideIdx, retryCount) {
+    retryCount = retryCount || 0;
+    var target = slideList[slideIdx];
+    if (!target || !target.voice) return Promise.reject(new Error("Missing voice text"));
+
+    var shapedText = shapeTextForVbee(target.voice);
+    var postUrl = TTS_ENDPOINT + "?voice=" + encodeURIComponent(TTS_VOICE);
+
+    return fetchWithTimeout(postUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ voice: TTS_VOICE, text: shapedText })
+    }, 28000)
+      .then(function (resp) {
+        if (!resp.ok) {
+          var getUrl = TTS_ENDPOINT + "?voice=" + encodeURIComponent(TTS_VOICE) + "&text=" + encodeURIComponent(shapedText);
+          return fetchWithTimeout(getUrl, { method: "GET" }, 28000);
+        }
+        return resp;
+      })
+      .then(function (resp) {
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        return resp.blob();
+      })
+      .then(function (blob) {
+        if (!blob || blob.size < 800) throw new Error("Empty audio");
+        return blob;
+      })
+      .catch(function (err) {
+        if (retryCount < 2) {
+          return new Promise(function (resolve) { setTimeout(resolve, 1200 * (retryCount + 1)); })
+            .then(function () { return fetchTtsBlobFromRender(slideIdx, retryCount + 1); });
+        }
+        throw err;
+      });
+  }
+
+  function fetchTtsFromRender(slideIdx) {
+    if (audioBlobCache[slideIdx]) return Promise.resolve(audioBlobCache[slideIdx]);
+    if (pendingFetch[slideIdx]) return pendingFetch[slideIdx];
+    var p = fetchTtsBlobFromRender(slideIdx, 0).then(function (blob) {
+      var blobUrl = URL.createObjectURL(blob);
+      audioBlobCache[slideIdx] = blobUrl;
+      delete pendingFetch[slideIdx];
+      return blobUrl;
+    }).catch(function (err) {
+      delete pendingFetch[slideIdx];
+      throw err;
+    });
+    pendingFetch[slideIdx] = p;
+    return p;
+  }
+
+  function stopVoice() {
+    activeSpeakToken++;
+    isLoadingVoice = false;
+    isAudioPlaying = false;
+    if (endPauseTimer) { clearTimeout(endPauseTimer); endPauseTimer = null; }
+    sharedAudio.onplaying = null;
+    sharedAudio.onended = null;
+    sharedAudio.onerror = null;
+    sharedAudio.onratechange = null;
+    try {
+      sharedAudio.pause();
+      sharedAudio.currentTime = 0;
+    } catch (e) {}
+    currentAudio = null;
+  }
+
+  function playAudioSource(srcUrl, slideIdx, myToken, allowRenderFallback) {
+    if (myToken !== activeSpeakToken || idx !== slideIdx || !voiceEnabled || isExporting) return;
+
+    var speed = (slideIdx === 0) ? TTS_SPEED_SLIDE1 : TTS_SPEED_OTHERS;
+    sharedAudio.src = srcUrl;
+    sharedAudio.defaultPlaybackRate = speed;
+    sharedAudio.playbackRate = speed;
+    sharedAudio.preservesPitch = true;
+
+    var enforceSpeed = function () {
+      if (sharedAudio.playbackRate !== speed) sharedAudio.playbackRate = speed;
+    };
+
+    sharedAudio.onratechange = enforceSpeed;
+    sharedAudio.onplaying = function () {
+      if (myToken !== activeSpeakToken) return;
+      isLoadingVoice = false;
+      isAudioPlaying = true;
+      voiceUnlocked = true;
+      enforceSpeed();
+      updateVoiceBtn();
+    };
+    sharedAudio.onended = function () {
+      if (myToken !== activeSpeakToken || !voiceEnabled || idx !== slideIdx || isExporting) return;
+      isAudioPlaying = false;
+      document.getElementById("progressBar").style.width = "100%";
+      endPauseTimer = setTimeout(function () {
+        idx = (idx + 1) % slideList.length;
+        renderSlide(idx);
+      }, END_PAUSE_MS);
+    };
+    sharedAudio.onerror = function () {
+      if (myToken !== activeSpeakToken) return;
+      isAudioPlaying = false;
+      if (allowRenderFallback) {
+        updateVoiceBtn("⏳ Đang tải giọng BTV từ máy chủ...");
+        fetchTtsFromRender(slideIdx)
+          .then(function (blobUrl) { playAudioSource(blobUrl, slideIdx, myToken, false); })
+          .catch(function () {
+            if (myToken === activeSpeakToken) {
+              isLoadingVoice = false;
+              updateVoiceBtn("⚠️ Không tải được âm thanh (tự chuyển slide)");
+            }
+          });
+      } else {
+        isLoadingVoice = false;
+        updateVoiceBtn("⚠️ Lỗi phát âm thanh (tự chuyển slide)");
+      }
+    };
+
+    currentAudio = sharedAudio;
+    var playPromise = sharedAudio.play();
+    if (playPromise && typeof playPromise.then === "function") {
+      playPromise.catch(function () {
+        if (myToken !== activeSpeakToken) return;
+        isLoadingVoice = false;
+        isAudioPlaying = false;
+        voiceUnlocked = false;
+        updateVoiceBtn("🔊 Bấm 1 lần để bật giọng BTV Nam miền Bắc");
+      });
+    }
+  }
+
+  function speakSlide(slideIdx) {
+    stopVoice();
+    var s = slideList[slideIdx];
+    if (!voiceEnabled || !s || isExporting) return;
+    var myToken = activeSpeakToken;
+    isLoadingVoice = true;
+    if (s.audio && s.audio.trim() !== "") {
+      playAudioSource(s.audio.trim(), slideIdx, myToken, true);
+      return;
+    }
+    playAudioSource(getStaticAudioUrl(slideIdx), slideIdx, myToken, true);
+  }
+
+  function unlockAndToggleVoice(forceEnable) {
+    voiceEnabled = (forceEnable !== undefined) ? forceEnable : !voiceEnabled;
+    if (voiceEnabled) {
+      speakSlide(idx);
+    } else {
+      stopVoice();
+      updateVoiceBtn();
+    }
+  }
+
+  voiceBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    if (!voiceUnlocked || !isAudioPlaying) {
+      unlockAndToggleVoice(true);
+    } else {
+      unlockAndToggleVoice(!voiceEnabled);
+    }
+  });
+
+  document.addEventListener("pointerdown", function (e) {
+    if (isExporting) return;
+    if (e.target.closest("#exportBackdrop") || e.target.closest("#openExportBtn")) return;
+    if (!voiceUnlocked && voiceEnabled) {
+      unlockAndToggleVoice(true);
+    }
+  });
+
+  // =========================================================================
+  // 4. HIỂN THỊ SLIDE & ĐIỀU KHIỂN
+  // =========================================================================
+  function renderFallback(s) {
+    var cat = getSlideCat(s);
+    document.getElementById("mediaStage").innerHTML =
+      '<div class="vector-art">' +
+        '<div class="vector-badge">' + globeIcon + '</div>' +
+        '<div class="vector-headline">' + cat + '</div>' +
+        '<div class="vector-sub">' + (s.title || "") + '</div>' +
+      '</div>';
+  }
+
+  function renderSlide(i) {
+    if (!slideList.length) return;
+    var s = slideList[i];
+    var t = themes[s.theme] || themes.cobalt;
+    var root = document.documentElement;
+    root.style.setProperty("--theme-main", t.main);
+    root.style.setProperty("--theme-dark", t.dark);
+
+    var cat = getSlideCat(s);
+    document.getElementById("slideCat").textContent = cat;
+    document.getElementById("slideTitle").textContent = s.title || "";
+    document.getElementById("slideCounter").textContent =
+      String(i + 1).padStart(2, "0") + " / " + String(slideList.length).padStart(2, "0");
+
+    var bullets = Array.isArray(s.bullets) ? s.bullets : [];
+    var isRedTheme = (s.theme === "red" || s.theme === "party" || s.theme === "alert");
+    document.getElementById("slidePoints").innerHTML = bullets.map(function (b, bIdx) {
+      var cls = (isRedTheme && bIdx === 0) ? "pt red" : "pt";
+      return '<div class="' + cls + '"><div class="pt-num">' + (bIdx + 1) + '</div><p>' + b + '</p></div>';
+    }).join("");
+
+    var srcText = s.source ? ("<span>Nguồn:</span> " + s.source) : "<span>Ban Biên tập Ứng Thiên Số</span>";
+    var dateText = s.publishedAt ? ("<span>Ngày đăng: " + s.publishedAt + "</span>") : "";
+    document.getElementById("slideCallout").innerHTML = '<div>' + srcText + '</div><div>' + dateText + '</div>';
+
+    var stage = document.getElementById("mediaStage");
+    document.getElementById("mediaTag").textContent = cat;
+    document.getElementById("mediaCapTitle").textContent = "Điểm nhấn · Slide " + String(i + 1).padStart(2, "0");
+    document.getElementById("mediaCapText").textContent = s.title || "";
+
+    if (s.img && s.img.trim() !== "") {
+      stage.innerHTML = "";
+      var imgEl = document.createElement("img");
+      imgEl.className = "media-photo";
+      imgEl.src = s.img;
+      imgEl.alt = s.title || "";
+      imgEl.onerror = function () { renderFallback(s); };
+      stage.appendChild(imgEl);
+    } else {
+      renderFallback(s);
+    }
+
+    elapsed = 0;
+    lastTick = Date.now();
+    document.getElementById("progressBar").style.width = "0%";
+    speakSlide(i);
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "e" || e.key === "E") {
+      if (!exportBackdrop.classList.contains("open")) openExportModal();
+      return;
+    }
+    if (e.key === "Escape" && !isExporting && exportBackdrop.classList.contains("open")) {
+      closeExportModal();
+      return;
+    }
+    if (isExporting || exportBackdrop.classList.contains("open") || !slideList.length) return;
+    if (e.code === "ArrowRight") {
+      idx = (idx + 1) % slideList.length;
+      renderSlide(idx);
+    } else if (e.code === "ArrowLeft") {
+      idx = (idx - 1 + slideList.length) % slideList.length;
+      renderSlide(idx);
+    } else if (e.key === "v" || e.key === "V") {
+      unlockAndToggleVoice(!voiceEnabled);
+    }
+  });
+
+  updateVoiceBtn();
+  renderSlide(0);
+
+  setInterval(function () {
+    if (!slideList.length || isExporting) return;
+    var now = Date.now();
+    elapsed += (now - lastTick);
+    lastTick = now;
+
+    var s = slideList[idx];
+    var slideDuration = (s && s.duration ? s.duration * 1000 : DEFAULT_DURATION_MS);
+
+    if (voiceEnabled && voiceUnlocked && currentAudio && currentAudio.duration && !isNaN(currentAudio.duration)) {
+      document.getElementById("progressBar").style.width =
+        Math.min(100, (currentAudio.currentTime / currentAudio.duration) * 100) + "%";
+    } else {
+      document.getElementById("progressBar").style.width =
+        Math.min(100, (elapsed / slideDuration) * 100) + "%";
+    }
+
+    var isSpeaking = currentAudio && !currentAudio.paused && !currentAudio.ended;
+    if (elapsed >= slideDuration && !isSpeaking && !isLoadingVoice && !endPauseTimer) {
+      idx = (idx + 1) % slideList.length;
+      renderSlide(idx);
+    }
+  }, 250);
+
+  // =========================================================================
+  // 5. TRÌNH XUẤT VIDEO 20 SLIDES ĐĂNG FANPAGE (CANVAS 2D + WEB AUDIO API)
+  // =========================================================================
+  var exportBackdrop = document.getElementById("exportBackdrop");
+  var expFromEl = document.getElementById("expFrom");
+  var expToEl = document.getElementById("expTo");
+  var expResEl = document.getElementById("expRes");
+  var expFpsEl = document.getElementById("expFps");
+  var expPauseEl = document.getElementById("expPause");
+  var expIncludeAudioEl = document.getElementById("expIncludeAudio");
+  var expMonitorAudioEl = document.getElementById("expMonitorAudio");
+  var exportStatusBox = document.getElementById("exportStatusBox");
+  var exportStatusText = document.getElementById("exportStatusText");
+  var exportSubText = document.getElementById("exportSubText");
+  var expBarFill = document.getElementById("expBarFill");
+  var startExportBtn = document.getElementById("startExportBtn");
+  var stopExportBtn = document.getElementById("stopExportBtn");
+  var closeExportBtn = document.getElementById("closeExportBtn");
+  var cancelModalBtn = document.getElementById("cancelModalBtn");
+  var downloadVideoLink = document.getElementById("downloadVideoLink");
+  var previewCanvas = document.getElementById("exportCanvasPreview");
+  var previewCtx = previewCanvas.getContext("2d");
+
+  var cancelExportFlag = false;
+  var currentDownloadUrl = null;
+
+  function openExportModal() {
+    if (slideList.length) {
+      expFromEl.max = String(slideList.length);
+      expToEl.max = String(slideList.length);
+      expToEl.value = String(slideList.length);
+    }
+    exportBackdrop.classList.add("open");
+  }
+  function closeExportModal() {
+    if (isExporting) return;
+    exportBackdrop.classList.remove("open");
+  }
+  openExportBtn.addEventListener("click", openExportModal);
+  closeExportBtn.addEventListener("click", closeExportModal);
+  cancelModalBtn.addEventListener("click", closeExportModal);
+
+  function pickSupportedMime() {
+    var candidates = [
+      { mime: "video/mp4;codecs=avc1.42E01E,mp4a.40.2", ext: "mp4" },
+      { mime: "video/mp4;codecs=avc1,mp4a.40.2", ext: "mp4" },
+      { mime: "video/mp4", ext: "mp4" },
+      { mime: "video/webm;codecs=vp9,opus", ext: "webm" },
+      { mime: "video/webm;codecs=vp8,opus", ext: "webm" },
+      { mime: "video/webm", ext: "webm" }
+    ];
+    for (var i = 0; i < candidates.length; i++) {
+      if (window.MediaRecorder && MediaRecorder.isTypeSupported(candidates[i].mime)) {
+        return candidates[i];
+      }
+    }
+    return { mime: "", ext: "webm" };
+  }
+
+  function roundRectPath(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function wrapTextLines(ctx, text, maxWidth, maxLines) {
+    var words = String(text || "").split(/\s+/);
+    var lines = [];
+    var current = "";
+    for (var i = 0; i < words.length; i++) {
+      var test = current ? (current + " " + words[i]) : words[i];
+      if (ctx.measureText(test).width > maxWidth && current) {
+        lines.push(current);
+        current = words[i];
+        if (maxLines && lines.length >= maxLines - 1) {
+          var rest = words.slice(i).join(" ");
+          while (rest.length > 3 && ctx.measureText(rest + "...").width > maxWidth) {
+            rest = rest.slice(0, -1).trim();
+          }
+          lines.push(rest + (ctx.measureText(words.slice(i).join(" ")).width > maxWidth ? "..." : ""));
+          return lines;
+        }
+      } else {
+        current = test;
+      }
+    }
+    if (current) lines.push(current);
+    return lines;
+  }
+
+  function loadCorsImage(url, timeoutMs) {
+    return new Promise(function (resolve) {
+      if (!url || !url.trim()) { resolve(null); return; }
+      var done = false;
+      var img = new Image();
+      img.crossOrigin = "anonymous";
+      var timer = setTimeout(function () {
+        if (!done) { done = true; resolve(null); }
+      }, timeoutMs || 6000);
+      img.onload = function () {
+        if (done) return;
+        done = true; clearTimeout(timer);
+        // Xác nhận ảnh không làm tainted canvas
+        try {
+          var tc = document.createElement("canvas");
+          tc.width = 2; tc.height = 2;
+          var tctx = tc.getContext("2d");
+          tctx.drawImage(img, 0, 0, 2, 2);
+          tctx.getImageData(0, 0, 1, 1);
+          resolve(img);
+        } catch (e) {
+          resolve(null);
+        }
+      };
+      img.onerror = function () {
+        if (!done) { done = true; clearTimeout(timer); resolve(null); }
+      };
+      img.src = url.trim();
+    });
+  }
+
+  function fetchAudioBuffer(slideIdx, audioCtx) {
+    var s = slideList[slideIdx];
+    var tryFetchArrayBuffer = function (url) {
+      return fetchWithTimeout(url, { method: "GET" }, 15000).then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.arrayBuffer();
+      });
+    };
+
+    var chain = Promise.reject(new Error("start"));
+    if (s && s.audio && s.audio.trim() !== "") {
+      chain = chain.catch(function () { return tryFetchArrayBuffer(s.audio.trim()); });
+    }
+    chain = chain.catch(function () { return tryFetchArrayBuffer(getStaticAudioUrl(slideIdx)); });
+    chain = chain.catch(function () {
+      return fetchTtsBlobFromRender(slideIdx, 0).then(function (blob) { return blob.arrayBuffer(); });
+    });
+
+    return chain.then(function (arrBuf) {
+      return audioCtx.decodeAudioData(arrBuf.slice(0));
+    }).catch(function () {
+      return null;
+    });
+  }
+
+  function drawStudioFrame(ctx, W, H, s, slideIdx, imgObj, slidePct, globalElapsedSec, tickerWidth) {
+    var scale = W / 1920;
+    var t = themes[s.theme] || themes.cobalt;
+    var cat = getSlideCat(s);
+    var d = getNowDateStrings();
+
+    ctx.save();
+    ctx.scale(scale, scale);
+
+    // 1. Nền studio
+    var bgGrad = ctx.createRadialGradient(345, 195, 40, 345, 195, 1650);
+    bgGrad.addColorStop(0, t.main);
+    bgGrad.addColorStop(0.58, t.dark);
+    bgGrad.addColorStop(1, "#04132B");
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    // Lưới nền nhẹ
+    ctx.strokeStyle = "rgba(0,212,255,0.08)";
+    ctx.lineWidth = 1;
+    for (var gx = 0; gx < 1920; gx += 64) {
+      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, 1080); ctx.stroke();
+    }
+    for (var gy = 0; gy < 1080; gy += 64) {
+      ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(1920, gy); ctx.stroke();
+    }
+
+    // 2. Topbar
+    ctx.fillStyle = "rgba(4, 19, 43, 0.85)";
+    ctx.fillRect(0, 0, 1920, 106);
+    ctx.fillStyle = "#C81E1E";
+    ctx.fillRect(0, 102, 1248, 4);
+    ctx.fillStyle = "#F5B700";
+    ctx.fillRect(1248, 102, 672, 4);
+
+    // Pill "BẢN TIN SỐ" (hoặc TRỰC TIẾP)
+    roundRectPath(ctx, 48, 30, 184, 46, 23);
+    ctx.fillStyle = "#C81E1E";
+    ctx.fill();
+    ctx.fillStyle = "#FFFFFF";
+    ctx.beginPath(); ctx.arc(76, 53, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.font = "900 18px 'Noto Sans', sans-serif";
+    ctx.textBaseline = "middle";
+    ctx.fillText("BẢN TIN", 92, 54);
+
+    // Brand name
+    ctx.fillStyle = "#F5B700";
+    ctx.font = "900 29px 'Noto Sans', sans-serif";
+    ctx.fillText(BRAND_TITLE, 252, 44);
+    ctx.fillStyle = "#CFE4FF";
+    ctx.font = "600 15px 'Noto Sans', sans-serif";
+    ctx.fillText(BRAND_SUB.toUpperCase(), 252, 73);
+
+    // Đồng hồ góc phải
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "900 36px 'Noto Sans', sans-serif";
+    ctx.fillText(d.timeStr, 1872, 42);
+    ctx.fillStyle = "#7DD3FC";
+    ctx.font = "600 15px 'Noto Sans', sans-serif";
+    ctx.fillText(d.dateStr, 1872, 72);
+    ctx.textAlign = "left";
+
+    // 3. Panel Trái (Nội dung Slide)
+    var lx = 48, ly = 136, lw = 1068, lh = 856;
+    ctx.save();
+    roundRectPath(ctx, lx, ly, lw, lh, 24);
+    ctx.clip();
+    ctx.fillStyle = "#F4F7FB";
+    ctx.fillRect(lx, ly, lw, lh);
+
+    // Header panel trái
+    var hdrGrad = ctx.createLinearGradient(lx, ly, lx + lw, ly + 220);
+    hdrGrad.addColorStop(0, t.main);
+    hdrGrad.addColorStop(1, t.dark);
+    ctx.fillStyle = hdrGrad;
+    ctx.fillRect(lx, ly, lw, 200);
+
+    // Badge category
+    ctx.font = "800 15px 'Noto Sans', sans-serif";
+    var catText = cat.toUpperCase();
+    var catW = Math.min(480, ctx.measureText(catText).width + 36);
+    roundRectPath(ctx, lx + 36, ly + 26, catW, 34, 17);
+    ctx.fillStyle = "rgba(245,183,0,0.22)";
+    ctx.fill();
+    ctx.strokeStyle = "#F5B700";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = "#F5B700";
+    ctx.fillText(catText, lx + 54, ly + 44);
+
+    // Counter
+    var ctrStr = String(slideIdx + 1).padStart(2, "0") + " / " + String(slideList.length).padStart(2, "0");
+    roundRectPath(ctx, lx + lw - 156, ly + 28, 120, 46, 12);
+    ctx.fillStyle = "rgba(255,255,255,0.16)";
+    ctx.fill();
+    ctx.fillStyle = "#E0F2FE";
+    ctx.font = "900 22px 'Noto Sans', sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(ctrStr, lx + lw - 96, ly + 52);
+    ctx.textAlign = "left";
+
+    // Slide title
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "900 32px 'Noto Sans', sans-serif";
+    var titleLines = wrapTextLines(ctx, s.title || "", lw - 210, 2);
+    for (var ti = 0; ti < titleLines.length; ti++) {
+      ctx.fillText(titleLines[ti], lx + 36, ly + 98 + ti * 42);
+    }
+
+    // 3 Bullets
+    var bullets = Array.isArray(s.bullets) ? s.bullets.slice(0, 3) : [];
+    var isRedTheme = (s.theme === "red" || s.theme === "party" || s.theme === "alert");
+    var byStart = ly + 236;
+    var bh = 160;
+    var bgap = 22;
+    for (var bi = 0; bi < bullets.length; bi++) {
+      var by = byStart + bi * (bh + bgap);
+      var accentColor = (isRedTheme && bi === 0) ? "#C81E1E" : t.main;
+
+      roundRectPath(ctx, lx + 36, by, lw - 72, bh, 16);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+      ctx.strokeStyle = "#D6E2F0";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Vạch màu bên trái
+      ctx.fillStyle = accentColor;
+      roundRectPath(ctx, lx + 36, by, 10, bh, 5);
+      ctx.fill();
+
+      // Số thứ tự
+      ctx.fillStyle = accentColor;
+      ctx.beginPath(); ctx.arc(lx + 78, by + bh / 2, 18, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "900 18px 'Noto Sans', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(String(bi + 1), lx + 78, by + bh / 2 + 1);
+      ctx.textAlign = "left";
+
+      // Nội dung bullet
+      ctx.fillStyle = "#1E293B";
+      ctx.font = "600 22px 'Noto Sans', sans-serif";
+      var bLines = wrapTextLines(ctx, bullets[bi], lw - 165, 3);
+      var blockH = bLines.length * 32;
+      var lineY = by + (bh - blockH) / 2 + 16;
+      for (var li = 0; li < bLines.length; li++) {
+        ctx.fillText(bLines[li], lx + 114, lineY + li * 32);
+      }
+    }
+
+    // Callout nguồn & ngày đăng
+    var cy = ly + lh - 78;
+    roundRectPath(ctx, lx + 36, cy, lw - 72, 54, 14);
+    ctx.fillStyle = t.main;
+    ctx.fill();
+    ctx.fillStyle = "#F5B700";
+    ctx.font = "800 18px 'Noto Sans', sans-serif";
+    ctx.fillText("Nguồn: ", lx + 58, cy + 28);
+    var srcLabelW = ctx.measureText("Nguồn: ").width;
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "700 18px 'Noto Sans', sans-serif";
+    ctx.fillText(s.source || "Ban Biên tập Ứng Thiên Số", lx + 58 + srcLabelW, cy + 28);
+    if (s.publishedAt) {
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#F5B700";
+      ctx.font = "800 18px 'Noto Sans', sans-serif";
+      ctx.fillText("Ngày đăng: " + s.publishedAt, lx + lw - 58, cy + 28);
+      ctx.textAlign = "left";
+    }
+
+    // Thanh tiến trình slide
+    ctx.fillStyle = "#CBD5E1";
+    ctx.fillRect(lx, ly + lh - 8, lw, 8);
+    var pGrad = ctx.createLinearGradient(lx, 0, lx + lw, 0);
+    pGrad.addColorStop(0, "#C81E1E");
+    pGrad.addColorStop(1, "#F5B700");
+    ctx.fillStyle = pGrad;
+    ctx.fillRect(lx, ly + lh - 8, lw * Math.max(0, Math.min(1, slidePct)), 8);
+    ctx.restore();
+
+    // Viền bóng nhẹ panel trái
+    roundRectPath(ctx, lx, ly, lw, lh, 24);
+    ctx.strokeStyle = "rgba(255,255,255,0.22)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // 4. Panel Phải (Ảnh thật Ken Burns hoặc Vector Card sắc nét)
+    var rx = 1150, ry = 136, rw = 722, rh = 856;
+    ctx.save();
+    roundRectPath(ctx, rx, ry, rw, rh, 24);
+    ctx.clip();
+
+    var capH = 122;
+    var stageH = rh - capH;
+    var mGrad = ctx.createRadialGradient(rx + rw / 2, ry + stageH * 0.42, 40, rx + rw / 2, ry + stageH * 0.42, 520);
+    mGrad.addColorStop(0, "rgba(14,92,184,0.65)");
+    mGrad.addColorStop(1, "#051836");
+    ctx.fillStyle = mGrad;
+    ctx.fillRect(rx, ry, rw, stageH);
+
+    if (imgObj) {
+      // Vẽ ảnh cover + hiệu ứng Ken Burns nhẹ
+      var zoom = 1.0 + 0.08 * slidePct;
+      var iRatio = imgObj.width / imgObj.height;
+      var bRatio = rw / stageH;
+      var dw, dh;
+      if (iRatio > bRatio) {
+        dh = stageH * zoom;
+        dw = dh * iRatio;
+      } else {
+        dw = rw * zoom;
+        dh = dw / iRatio;
+      }
+      var dx = rx + (rw - dw) / 2 - (10 * slidePct);
+      var dy = ry + (stageH - dh) / 2 - (10 * slidePct);
+      ctx.save();
+      ctx.beginPath(); ctx.rect(rx, ry, rw, stageH); ctx.clip();
+      ctx.drawImage(imgObj, dx, dy, dw, dh);
+      ctx.restore();
+    } else {
+      // Vẽ Vector Emblem đẹp, không bao giờ lỗi CORS
+      var cx = rx + rw / 2;
+      var cyVec = ry + stageH / 2 - 54;
+      ctx.fillStyle = "rgba(255,255,255,0.08)";
+      ctx.beginPath(); ctx.arc(cx, cyVec, 110, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "rgba(245,183,0,0.75)";
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      // Biểu tượng quả địa cầu chuyển đổi số
+      ctx.strokeStyle = "#00D4FF";
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(cx, cyVec, 52, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx - 52, cyVec); ctx.lineTo(cx + 52, cyVec); ctx.stroke();
+      ctx.strokeStyle = "#F5B700";
+      ctx.beginPath(); ctx.ellipse(cx, cyVec, 24, 52, 0, 0, Math.PI * 2); ctx.stroke();
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#F5B700";
+      ctx.font = "900 28px 'Noto Sans', sans-serif";
+      var hLines = wrapTextLines(ctx, catText, rw - 90, 2);
+      for (var hi = 0; hi < hLines.length; hi++) {
+        ctx.fillText(hLines[hi], cx, cyVec + 162 + hi * 36);
+      }
+      ctx.fillStyle = "#DCEBFF";
+      ctx.font = "600 21px 'Noto Sans', sans-serif";
+      var sLines = wrapTextLines(ctx, s.title || "", rw - 110, 3);
+      for (var si = 0; si < sLines.length; si++) {
+        ctx.fillText(sLines[si], cx, cyVec + 162 + hLines.length * 36 + 24 + si * 30);
+      }
+      ctx.textAlign = "left";
+    }
+
+    // Tag góc trên ảnh
+    ctx.font = "800 14px 'Noto Sans', sans-serif";
+    var mTagW = Math.min(460, ctx.measureText(catText).width + 32);
+    roundRectPath(ctx, rx + 20, ry + 20, mTagW, 34, 17);
+    ctx.fillStyle = "rgba(4,19,43,0.84)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(245,183,0,0.7)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = "#F5B700";
+    ctx.fillText(catText, rx + 36, ry + 38);
+
+    // Caption dưới ảnh
+    ctx.fillStyle = "rgba(4,19,43,0.95)";
+    ctx.fillRect(rx, ry + stageH, rw, capH);
+    ctx.fillStyle = "rgba(0,212,255,0.4)";
+    ctx.fillRect(rx, ry + stageH, rw, 2);
+    ctx.fillStyle = "#7DD3FC";
+    ctx.font = "800 15px 'Noto Sans', sans-serif";
+    ctx.fillText("ĐIỂM NHẤN · SLIDE " + String(slideIdx + 1).padStart(2, "0"), rx + 28, ry + stageH + 34);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "700 20px 'Noto Sans', sans-serif";
+    var capLines = wrapTextLines(ctx, s.title || "", rw - 56, 2);
+    for (var ci = 0; ci < capLines.length; ci++) {
+      ctx.fillText(capLines[ci], rx + 28, ry + stageH + 66 + ci * 28);
+    }
+    ctx.restore();
+
+    roundRectPath(ctx, rx, ry, rw, rh, 24);
+    ctx.strokeStyle = "rgba(0,212,255,0.42)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // 5. Bottom Ticker
+    ctx.fillStyle = "#04132B";
+    ctx.fillRect(0, 1020, 1920, 60);
+    ctx.fillStyle = "rgba(0,212,255,0.5)";
+    ctx.fillRect(0, 1020, 1920, 2);
+
+    // Ticker text scrolling
+    ctx.save();
+    ctx.beginPath(); ctx.rect(200, 1022, 1720, 58); ctx.clip();
+    ctx.fillStyle = "#F8FAFC";
+    ctx.font = "700 20px 'Noto Sans', sans-serif";
+    var pxSpeed = 105; // px/giây
+    var offset = (globalElapsedSec * pxSpeed) % tickerWidth;
+    var tx = 220 - offset;
+    ctx.fillText(FULL_TICKER_STR, tx, 1051);
+    ctx.fillText(FULL_TICKER_STR, tx + tickerWidth, 1051);
+    ctx.restore();
+
+    // Nhãn đỏ ticker
+    ctx.fillStyle = "#C81E1E";
+    ctx.fillRect(0, 1020, 200, 60);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "900 18px 'Noto Sans', sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("BẢN TIN SỐ", 100, 1051);
+    ctx.textAlign = "left";
+
+    ctx.restore();
+  }
+
+  function formatSeconds(sec) {
+    var m = Math.floor(sec / 60);
+    var s = Math.floor(sec % 60);
+    return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  }
+
+  startExportBtn.addEventListener("click", async function () {
+    if (!slideList.length || isExporting) return;
+
+    var fromSlide = Math.max(1, Math.min(slideList.length, parseInt(expFromEl.value, 10) || 1));
+    var toSlide = Math.max(fromSlide, Math.min(slideList.length, parseInt(expToEl.value, 10) || slideList.length));
+    var resParts = (expResEl.value || "1280x720").split("x");
+    var W = parseInt(resParts[0], 10) || 1280;
+    var H = parseInt(resParts[1], 10) || 720;
+    var FPS = parseInt(expFpsEl.value, 10) || 24;
+    var pauseSec = Math.max(0, Math.min(5, parseFloat(expPauseEl.value) || 1.0));
+    var includeAudio = expIncludeAudioEl.checked;
+    var monitorAudio = expMonitorAudioEl.checked;
+
+    // Dừng phát live hiện tại để tránh đè tiếng
+    stopVoice();
+    isExporting = true;
+    cancelExportFlag = false;
+    exportStatusBox.classList.add("active");
+    startExportBtn.disabled = true;
+    closeExportBtn.disabled = true;
+    cancelModalBtn.disabled = true;
+    stopExportBtn.style.display = "inline-flex";
+    downloadVideoLink.style.display = "none";
+    if (currentDownloadUrl) { URL.revokeObjectURL(currentDownloadUrl); currentDownloadUrl = null; }
+
+    var offCanvas = document.createElement("canvas");
+    offCanvas.width = W;
+    offCanvas.height = H;
+    var offCtx = offCanvas.getContext("2d");
+
+    // Đo độ rộng ticker chuẩn
+    offCtx.font = "700 " + Math.round(20 * (W / 1920)) + "px 'Noto Sans', sans-serif";
+    var tickerWidthLogical = Math.max(1800, (offCtx.measureText(FULL_TICKER_STR).width / (W / 1920)));
+
+    var videoStream = offCanvas.captureStream(FPS);
+    var combinedStream = new MediaStream();
+    videoStream.getVideoTracks().forEach(function (tr) { combinedStream.addTrack(tr); });
+
+    var audioCtx = null;
+    var audioDest = null;
+    if (includeAudio && (window.AudioContext || window.webkitAudioContext)) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AC();
+      if (audioCtx.state === "suspended") {
+        try { await audioCtx.resume(); } catch (e) {}
+      }
+      audioDest = audioCtx.createMediaStreamDestination();
+      audioDest.stream.getAudioTracks().forEach(function (tr) { combinedStream.addTrack(tr); });
+    }
+
+    var formatInfo = pickSupportedMime();
+    var recOpts = { videoBitsPerSecond: (W >= 1920 ? 5000000 : 2800000) };
+    if (formatInfo.mime) recOpts.mimeType = formatInfo.mime;
+    if (includeAudio) recOpts.audioBitsPerSecond = 128000;
+
+    var recorder;
+    try {
+      recorder = new MediaRecorder(combinedStream, recOpts);
+    } catch (e) {
+      recorder = new MediaRecorder(combinedStream);
+    }
+
+    var chunks = [];
+    recorder.ondataavailable = function (ev) {
+      if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+    };
+
+    var stopPromise = new Promise(function (resolve) {
+      recorder.onstop = resolve;
+    });
+
+    recorder.start(1000);
+
+    var totalSlidesToExport = toSlide - fromSlide + 1;
+    var globalStart = performance.now();
+    var frameIntervalMs = 1000 / FPS;
+    var activeSourceNode = null;
+
+    var stopHandler = function () {
+      cancelExportFlag = true;
+      exportStatusText.textContent = "Đang dừng xuất video...";
+      if (activeSourceNode) {
+        try { activeSourceNode.stop(); } catch (e) {}
+      }
+    };
+    stopExportBtn.onclick = stopHandler;
+
+    var waitNextFrame = function (ms) {
+      return new Promise(function (resolve) { setTimeout(resolve, ms); });
+    };
+
+    var exportedCount = 0;
+    for (var sNum = fromSlide; sNum <= toSlide; sNum++) {
+      if (cancelExportFlag) break;
+      var sIdx = sNum - 1;
+      var sObj = slideList[sIdx];
+
+      exportStatusText.textContent =
+        "⏳ Đang nạp ảnh & giọng đọc — Slide " + String(sNum).padStart(2, "0") + " / " + String(toSlide).padStart(2, "0");
+      exportSubText.textContent = sObj.title || "";
+
+      // Tải song song ảnh (có kiểm tra CORS) + âm thanh
+      var assets = await Promise.all([
+        loadCorsImage(sObj.img, 6000),
+        (includeAudio && audioCtx) ? fetchAudioBuffer(sIdx, audioCtx) : Promise.resolve(null)
+      ]);
+      var imgObj = assets[0];
+      var audioBuf = assets[1];
+
+      if (cancelExportFlag) break;
+
+      var speechSec = audioBuf ? audioBuf.duration : Math.min(8, (sObj.duration || 6));
+      var totalSlideSec = speechSec + pauseSec;
+
+      if (includeAudio && audioCtx && audioBuf) {
+        var src = audioCtx.createBufferSource();
+        src.buffer = audioBuf;
+        src.connect(audioDest);
+        if (monitorAudio) src.connect(audioCtx.destination);
+        activeSourceNode = src;
+        try { src.start(); } catch (e) {}
+      }
+
+      var slideStart = performance.now();
+      while (!cancelExportFlag) {
+        var now = performance.now();
+        var sElapsedSec = (now - slideStart) / 1000;
+        var gElapsedSec = (now - globalStart) / 1000;
+        var slidePct = Math.min(1, sElapsedSec / Math.max(0.1, totalSlideSec));
+
+        drawStudioFrame(offCtx, W, H, sObj, sIdx, imgObj, slidePct, gElapsedSec, tickerWidthLogical);
+        // Sao chép bản xem trước nhỏ lên modal
+        previewCtx.drawImage(offCanvas, 0, 0, previewCanvas.width, previewCanvas.height);
+
+        var overallPct = ((exportedCount + slidePct) / totalSlidesToExport) * 100;
+        expBarFill.style.width = Math.min(100, overallPct).toFixed(1) + "%";
+        exportStatusText.textContent =
+          "🔴 Đang ghi hình Slide " + String(sNum).padStart(2, "0") + "/" + String(toSlide).padStart(2, "0") +
+          " · " + overallPct.toFixed(0) + "% · Đã ghi " + formatSeconds(gElapsedSec);
+        exportSubText.textContent =
+          (imgObj ? "✓ Ảnh gốc sắc nét" : "◈ Thẻ đồ họa chuẩn (không vướng CORS)") + "  |  " +
+          (audioBuf ? ("✓ Giọng BTV (" + speechSec.toFixed(1) + "s)") : (includeAudio ? "⚠️ Không tải được tiếng slide này" : "Chế độ không tiếng"));
+
+        if (sElapsedSec >= totalSlideSec) break;
+        var renderCost = performance.now() - now;
+        await waitNextFrame(Math.max(4, frameIntervalMs - renderCost));
+      }
+
+      if (activeSourceNode) {
+        try { activeSourceNode.stop(); } catch (e) {}
+        activeSourceNode = null;
+      }
+      exportedCount++;
+    }
+
+    if (recorder.state !== "inactive") {
+      recorder.stop();
+    }
+    await stopPromise;
+    if (audioCtx) {
+      try { await audioCtx.close(); } catch (e) {}
+    }
+
+    var blob = new Blob(chunks, { type: recorder.mimeType || "video/webm" });
+    var ext = (recorder.mimeType && recorder.mimeType.indexOf("mp4") !== -1) ? "mp4" : "webm";
+    var nowD = new Date();
+    var fileTag = nowD.getFullYear() +
+      String(nowD.getMonth() + 1).padStart(2, "0") +
+      String(nowD.getDate()).padStart(2, "0") + "_" +
+      String(nowD.getHours()).padStart(2, "0") +
+      String(nowD.getMinutes()).padStart(2, "0");
+    var fileName = "Ban_tin_Ung_Thien_" + (IS_HANOI_MODE ? "HaNoi_" : "So_") + fileTag + "." + ext;
+
+    currentDownloadUrl = URL.createObjectURL(blob);
+    downloadVideoLink.href = currentDownloadUrl;
+    downloadVideoLink.download = fileName;
+    downloadVideoLink.style.display = "inline-flex";
+
+    var sizeMb = (blob.size / (1024 * 1024)).toFixed(1);
+    expBarFill.style.width = cancelExportFlag ? expBarFill.style.width : "100%";
+    exportStatusText.textContent = cancelExportFlag
+      ? ("⚠️ Đã dừng sớm — Đã lưu " + exportedCount + " slides (" + sizeMb + " MB)")
+      : ("✅ Hoàn tất xuất video " + exportedCount + " slides (" + sizeMb + " MB · " + ext.toUpperCase() + ")");
+    exportSubText.textContent = "Đã tự động kích hoạt tải file: " + fileName + " — sẵn sàng đăng lên Fanpage!";
+
+    // Tự động bấm tải về máy
+    if (blob.size > 10000) {
+      downloadVideoLink.click();
+    }
+
+    isExporting = false;
+    stopExportBtn.style.display = "none";
+    startExportBtn.disabled = false;
+    closeExportBtn.disabled = false;
+    cancelModalBtn.disabled = false;
+    startExportBtn.textContent = "🔄 Xuất lại video";
+  });
+</script>
+</body>
+</html>
