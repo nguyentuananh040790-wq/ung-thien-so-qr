@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1920, initial-scale=1.0">
-<title>Bản tin Số Xã Ứng Thiên v4.0 — Phát sóng &amp; Xuất Video 20 Slides</title>
+<title>Bản tin Số Xã Ứng Thiên v4.1 — Phát sóng &amp; Xuất Video 20 Slides</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
@@ -397,7 +397,7 @@
 <div class="export-backdrop" id="exportBackdrop">
   <div class="export-modal" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
     <div class="export-head">
-      <h2 id="exportTitle">🎬 Xuất video 20 slides đăng Fanpage (v4.0)</h2>
+      <h2 id="exportTitle">🎬 Xuất video 20 slides đăng Fanpage (v4.1 · Đã đồng bộ âm thanh)</h2>
       <button class="export-close" id="closeExportBtn" type="button">×</button>
     </div>
     <div class="export-body">
@@ -426,7 +426,7 @@
         </div>
         <div class="field">
           <label for="expPause">Thời gian nghỉ sau mỗi slide (giây)</label>
-          <input type="number" id="expPause" min="0" max="5" step="0.5" value="1.0">
+          <input type="number" id="expPause" min="0" max="5" step="0.1" value="0.5">
         </div>
       </div>
 
@@ -1069,7 +1069,6 @@
     var scale = W / 1920;
     var t = themes[s.theme] || themes.cobalt;
     var cat = getSlideCat(s);
-    var d = getNowDateStrings();
 
     ctx.save();
     ctx.scale(scale, scale);
@@ -1117,16 +1116,6 @@
     ctx.fillStyle = "#CFE4FF";
     ctx.font = "600 15px 'Noto Sans', sans-serif";
     ctx.fillText(BRAND_SUB.toUpperCase(), 252, 73);
-
-    // Đồng hồ góc phải
-    ctx.textAlign = "right";
-    ctx.fillStyle = "#FFFFFF";
-    ctx.font = "900 36px 'Noto Sans', sans-serif";
-    ctx.fillText(d.timeStr, 1872, 42);
-    ctx.fillStyle = "#7DD3FC";
-    ctx.font = "600 15px 'Noto Sans', sans-serif";
-    ctx.fillText(d.dateStr, 1872, 72);
-    ctx.textAlign = "left";
 
     // 3. Panel Trái (Nội dung Slide)
     var lx = 48, ly = 136, lw = 1068, lh = 856;
@@ -1398,7 +1387,8 @@
     var W = parseInt(resParts[0], 10) || 1280;
     var H = parseInt(resParts[1], 10) || 720;
     var FPS = parseInt(expFpsEl.value, 10) || 24;
-    var pauseSec = Math.max(0, Math.min(5, parseFloat(expPauseEl.value) || 1.0));
+    var rawPause = parseFloat(expPauseEl.value);
+    var pauseSec = Math.max(0, Math.min(5, isNaN(rawPause) ? 0 : rawPause));
     var includeAudio = expIncludeAudioEl.checked;
     var monitorAudio = expMonitorAudioEl.checked;
 
@@ -1439,6 +1429,61 @@
       audioDest.stream.getAudioTracks().forEach(function (tr) { combinedStream.addTrack(tr); });
     }
 
+    var totalSlidesToExport = toSlide - fromSlide + 1;
+    var activeSourceNode = null;
+
+    var stopHandler = function () {
+      cancelExportFlag = true;
+      exportStatusText.textContent = "Đang dừng xuất video...";
+      if (activeSourceNode) {
+        try { activeSourceNode.stop(); } catch (e) {}
+      }
+    };
+    stopExportBtn.onclick = stopHandler;
+
+    // BƯỚC 1: Tải trước TOÀN BỘ ảnh & giọng đọc TRƯỚC KHI bấm ghi hình
+    // -> Loại bỏ hoàn toàn khoảng chờ mạng gây đơ khung hình và lệch tiếng khi ghi bằng MediaRecorder
+    var preloaded = [];
+    for (var pNum = fromSlide; pNum <= toSlide; pNum++) {
+      if (cancelExportFlag) break;
+      var pIdx = pNum - 1;
+      var pObj = slideList[pIdx];
+      var preloadPct = ((pNum - fromSlide) / totalSlidesToExport) * 15;
+      expBarFill.style.width = preloadPct.toFixed(1) + "%";
+      exportStatusText.textContent =
+        "⏳ Bước 1/2: Đang tải trước ảnh & giọng đọc Slide " +
+        String(pNum).padStart(2, "0") + " / " + String(toSlide).padStart(2, "0");
+      exportSubText.textContent = pObj.title || "";
+
+      var pAssets = await Promise.all([
+        loadCorsImage(pObj.img, 8000),
+        (includeAudio && audioCtx) ? fetchAudioBuffer(pIdx, audioCtx) : Promise.resolve(null)
+      ]);
+      preloaded.push({
+        sNum: pNum,
+        sIdx: pIdx,
+        sObj: pObj,
+        imgObj: pAssets[0],
+        audioBuf: pAssets[1]
+      });
+    }
+
+    if (cancelExportFlag || preloaded.length === 0) {
+      if (audioCtx) { try { await audioCtx.close(); } catch (e) {} }
+      isExporting = false;
+      stopExportBtn.style.display = "none";
+      startExportBtn.disabled = false;
+      closeExportBtn.disabled = false;
+      cancelModalBtn.disabled = false;
+      exportStatusText.textContent = "⚠️ Đã hủy trước khi ghi hình.";
+      return;
+    }
+
+    // Vẽ sẵn frame đầu tiên của Slide 1 trước khi gọi recorder.start()
+    drawStudioFrame(offCtx, W, H, preloaded[0].sObj, preloaded[0].sIdx, preloaded[0].imgObj, 0, 0, tickerWidthLogical);
+    previewCtx.drawImage(offCanvas, 0, 0, previewCanvas.width, previewCanvas.height);
+
+    // BƯỚC 2: Khởi động MediaRecorder & đồng bộ tuyệt đối theo AudioContext.currentTime
     var formatInfo = pickSupportedMime();
     var recOpts = { videoBitsPerSecond: (W >= 1920 ? 5000000 : 2800000) };
     if (formatInfo.mime) recOpts.mimeType = formatInfo.mime;
@@ -1460,87 +1505,81 @@
       recorder.onstop = resolve;
     });
 
-    recorder.start(1000);
+    if (audioCtx && audioCtx.state === "suspended") {
+      try { await audioCtx.resume(); } catch (e) {}
+    }
 
-    var totalSlidesToExport = toSlide - fromSlide + 1;
-    var globalStart = performance.now();
-    var frameIntervalMs = 1000 / FPS;
-    var activeSourceNode = null;
-
-    var stopHandler = function () {
-      cancelExportFlag = true;
-      exportStatusText.textContent = "Đang dừng xuất video...";
-      if (activeSourceNode) {
-        try { activeSourceNode.stop(); } catch (e) {}
-      }
+    // Dùng duy nhất 1 đồng hồ gốc để hình và tiếng không bao giờ trôi khỏi nhau
+    var getClockSec = function () {
+      return audioCtx ? audioCtx.currentTime : (performance.now() / 1000);
     };
-    stopExportBtn.onclick = stopHandler;
+
+    recorder.start(1000);
+    var globalStartClock = getClockSec();
+    var nextSlideClock = globalStartClock;
+    var frameIntervalMs = 1000 / FPS;
 
     var waitNextFrame = function (ms) {
       return new Promise(function (resolve) { setTimeout(resolve, ms); });
     };
 
     var exportedCount = 0;
-    for (var sNum = fromSlide; sNum <= toSlide; sNum++) {
+    for (var pi = 0; pi < preloaded.length; pi++) {
       if (cancelExportFlag) break;
-      var sIdx = sNum - 1;
-      var sObj = slideList[sIdx];
+      var item = preloaded[pi];
+      var sNum = item.sNum;
+      var sIdx = item.sIdx;
+      var sObj = item.sObj;
+      var imgObj = item.imgObj;
+      var audioBuf = item.audioBuf;
 
-      exportStatusText.textContent =
-        "⏳ Đang nạp ảnh & giọng đọc — Slide " + String(sNum).padStart(2, "0") + " / " + String(toSlide).padStart(2, "0");
-      exportSubText.textContent = sObj.title || "";
-
-      // Tải song song ảnh (có kiểm tra CORS) + âm thanh
-      var assets = await Promise.all([
-        loadCorsImage(sObj.img, 6000),
-        (includeAudio && audioCtx) ? fetchAudioBuffer(sIdx, audioCtx) : Promise.resolve(null)
-      ]);
-      var imgObj = assets[0];
-      var audioBuf = assets[1];
-
-      if (cancelExportFlag) break;
-
-      var speechSec = audioBuf ? audioBuf.duration : Math.min(8, (sObj.duration || 6));
+      var playbackRate = (sIdx === 0) ? TTS_SPEED_SLIDE1 : TTS_SPEED_OTHERS;
+      var speechSec = audioBuf ? (audioBuf.duration / playbackRate) : Math.min(8, (sObj.duration || 6));
       var totalSlideSec = speechSec + pauseSec;
 
+      var slideStartClock = nextSlideClock;
+      var slideEndClock = slideStartClock + totalSlideSec;
+      nextSlideClock = slideEndClock;
+
+      // Phát âm thanh đúng mốc slideStartClock trên AudioContext
       if (includeAudio && audioCtx && audioBuf) {
         var src = audioCtx.createBufferSource();
         src.buffer = audioBuf;
+        src.playbackRate.value = playbackRate;
         src.connect(audioDest);
         if (monitorAudio) src.connect(audioCtx.destination);
         activeSourceNode = src;
-        try { src.start(); } catch (e) {}
+        try {
+          src.start(Math.max(audioCtx.currentTime, slideStartClock));
+        } catch (e) {
+          try { src.start(); } catch (e2) {}
+        }
       }
 
-      var slideStart = performance.now();
       while (!cancelExportFlag) {
-        var now = performance.now();
-        var sElapsedSec = (now - slideStart) / 1000;
-        var gElapsedSec = (now - globalStart) / 1000;
+        var nowClock = getClockSec();
+        var sElapsedSec = Math.max(0, nowClock - slideStartClock);
+        var gElapsedSec = Math.max(0, nowClock - globalStartClock);
         var slidePct = Math.min(1, sElapsedSec / Math.max(0.1, totalSlideSec));
 
         drawStudioFrame(offCtx, W, H, sObj, sIdx, imgObj, slidePct, gElapsedSec, tickerWidthLogical);
-        // Sao chép bản xem trước nhỏ lên modal
         previewCtx.drawImage(offCanvas, 0, 0, previewCanvas.width, previewCanvas.height);
 
-        var overallPct = ((exportedCount + slidePct) / totalSlidesToExport) * 100;
+        var overallPct = 15 + ((exportedCount + slidePct) / totalSlidesToExport) * 85;
         expBarFill.style.width = Math.min(100, overallPct).toFixed(1) + "%";
         exportStatusText.textContent =
-          "🔴 Đang ghi hình Slide " + String(sNum).padStart(2, "0") + "/" + String(toSlide).padStart(2, "0") +
+          "🔴 Bước 2/2: Đang ghi hình Slide " + String(sNum).padStart(2, "0") + "/" + String(toSlide).padStart(2, "0") +
           " · " + overallPct.toFixed(0) + "% · Đã ghi " + formatSeconds(gElapsedSec);
         exportSubText.textContent =
           (imgObj ? "✓ Ảnh gốc sắc nét" : "◈ Thẻ đồ họa chuẩn (không vướng CORS)") + "  |  " +
           (audioBuf ? ("✓ Giọng BTV (" + speechSec.toFixed(1) + "s)") : (includeAudio ? "⚠️ Không tải được tiếng slide này" : "Chế độ không tiếng"));
 
-        if (sElapsedSec >= totalSlideSec) break;
-        var renderCost = performance.now() - now;
-        await waitNextFrame(Math.max(4, frameIntervalMs - renderCost));
+        if (nowClock >= slideEndClock) break;
+        var remainMs = (slideEndClock - nowClock) * 1000;
+        await waitNextFrame(Math.min(Math.max(4, frameIntervalMs), Math.max(4, remainMs)));
       }
 
-      if (activeSourceNode) {
-        try { activeSourceNode.stop(); } catch (e) {}
-        activeSourceNode = null;
-      }
+      activeSourceNode = null;
       exportedCount++;
     }
 
