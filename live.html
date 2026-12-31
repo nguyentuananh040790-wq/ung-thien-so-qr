@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1920, initial-scale=1.0">
-<title>Bản tin Số Xã Ứng Thiên v4.1 — Phát sóng &amp; Xuất Video 20 Slides</title>
+<title>Bản tin Số Xã Ứng Thiên v4.2 — Phát sóng &amp; Xuất Video 20 Slides</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
@@ -397,7 +397,7 @@
 <div class="export-backdrop" id="exportBackdrop">
   <div class="export-modal" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
     <div class="export-head">
-      <h2 id="exportTitle">🎬 Xuất video 20 slides đăng Fanpage (v4.1 · Đã đồng bộ âm thanh)</h2>
+      <h2 id="exportTitle">🎬 Xuất video 20 slides đăng Fanpage (v4.2 · Đồng bộ tuyệt đối & Siêu mượt)</h2>
       <button class="export-close" id="closeExportBtn" type="button">×</button>
     </div>
     <div class="export-body">
@@ -426,7 +426,7 @@
         </div>
         <div class="field">
           <label for="expPause">Thời gian nghỉ sau mỗi slide (giây)</label>
-          <input type="number" id="expPause" min="0" max="5" step="0.1" value="0.5">
+          <input type="number" id="expPause" min="0" max="5" step="0.1" value="0" autocomplete="off">
         </div>
       </div>
 
@@ -1065,10 +1065,11 @@
     });
   }
 
-  function drawStudioFrame(ctx, W, H, s, slideIdx, imgObj, slidePct, globalElapsedSec, tickerWidth) {
+  function drawStaticSlideLayer(ctx, W, H, s, slideIdx, hasRealPhoto) {
     var scale = W / 1920;
     var t = themes[s.theme] || themes.cobalt;
     var cat = getSlideCat(s);
+    var catText = cat.toUpperCase();
 
     ctx.save();
     ctx.scale(scale, scale);
@@ -1091,7 +1092,7 @@
       ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(1920, gy); ctx.stroke();
     }
 
-    // 2. Topbar
+    // 2. Topbar (không vẽ đồng hồ ở chế độ xuất video)
     ctx.fillStyle = "rgba(4, 19, 43, 0.85)";
     ctx.fillRect(0, 0, 1920, 106);
     ctx.fillStyle = "#C81E1E";
@@ -1099,7 +1100,7 @@
     ctx.fillStyle = "#F5B700";
     ctx.fillRect(1248, 102, 672, 4);
 
-    // Pill "BẢN TIN SỐ" (hoặc TRỰC TIẾP)
+    // Pill "BẢN TIN"
     roundRectPath(ctx, 48, 30, 184, 46, 23);
     ctx.fillStyle = "#C81E1E";
     ctx.fill();
@@ -1134,7 +1135,6 @@
 
     // Badge category
     ctx.font = "800 15px 'Noto Sans', sans-serif";
-    var catText = cat.toUpperCase();
     var catW = Math.min(480, ctx.measureText(catText).width + 36);
     roundRectPath(ctx, lx + 36, ly + 26, catW, 34, 17);
     ctx.fillStyle = "rgba(245,183,0,0.22)";
@@ -1181,12 +1181,10 @@
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      // Vạch màu bên trái
       ctx.fillStyle = accentColor;
       roundRectPath(ctx, lx + 36, by, 10, bh, 5);
       ctx.fill();
 
-      // Số thứ tự
       ctx.fillStyle = accentColor;
       ctx.beginPath(); ctx.arc(lx + 78, by + bh / 2, 18, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = "#FFFFFF";
@@ -1195,7 +1193,6 @@
       ctx.fillText(String(bi + 1), lx + 78, by + bh / 2 + 1);
       ctx.textAlign = "left";
 
-      // Nội dung bullet
       ctx.fillStyle = "#1E293B";
       ctx.font = "600 22px 'Noto Sans', sans-serif";
       var bLines = wrapTextLines(ctx, bullets[bi], lw - 165, 3);
@@ -1226,57 +1223,31 @@
       ctx.textAlign = "left";
     }
 
-    // Thanh tiến trình slide
+    // Nền thanh tiến trình
     ctx.fillStyle = "#CBD5E1";
     ctx.fillRect(lx, ly + lh - 8, lw, 8);
-    var pGrad = ctx.createLinearGradient(lx, 0, lx + lw, 0);
-    pGrad.addColorStop(0, "#C81E1E");
-    pGrad.addColorStop(1, "#F5B700");
-    ctx.fillStyle = pGrad;
-    ctx.fillRect(lx, ly + lh - 8, lw * Math.max(0, Math.min(1, slidePct)), 8);
     ctx.restore();
 
-    // Viền bóng nhẹ panel trái
     roundRectPath(ctx, lx, ly, lw, lh, 24);
     ctx.strokeStyle = "rgba(255,255,255,0.22)";
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    // 4. Panel Phải (Ảnh thật Ken Burns hoặc Vector Card sắc nét)
+    // 4. Panel Phải (nền + Vector nếu không có ảnh thật + Caption cố định)
     var rx = 1150, ry = 136, rw = 722, rh = 856;
+    var capH = 122;
+    var stageH = rh - capH;
     ctx.save();
     roundRectPath(ctx, rx, ry, rw, rh, 24);
     ctx.clip();
 
-    var capH = 122;
-    var stageH = rh - capH;
     var mGrad = ctx.createRadialGradient(rx + rw / 2, ry + stageH * 0.42, 40, rx + rw / 2, ry + stageH * 0.42, 520);
     mGrad.addColorStop(0, "rgba(14,92,184,0.65)");
     mGrad.addColorStop(1, "#051836");
     ctx.fillStyle = mGrad;
     ctx.fillRect(rx, ry, rw, stageH);
 
-    if (imgObj) {
-      // Vẽ ảnh cover + hiệu ứng Ken Burns nhẹ
-      var zoom = 1.0 + 0.08 * slidePct;
-      var iRatio = imgObj.width / imgObj.height;
-      var bRatio = rw / stageH;
-      var dw, dh;
-      if (iRatio > bRatio) {
-        dh = stageH * zoom;
-        dw = dh * iRatio;
-      } else {
-        dw = rw * zoom;
-        dh = dw / iRatio;
-      }
-      var dx = rx + (rw - dw) / 2 - (10 * slidePct);
-      var dy = ry + (stageH - dh) / 2 - (10 * slidePct);
-      ctx.save();
-      ctx.beginPath(); ctx.rect(rx, ry, rw, stageH); ctx.clip();
-      ctx.drawImage(imgObj, dx, dy, dw, dh);
-      ctx.restore();
-    } else {
-      // Vẽ Vector Emblem đẹp, không bao giờ lỗi CORS
+    if (!hasRealPhoto) {
       var cx = rx + rw / 2;
       var cyVec = ry + stageH / 2 - 54;
       ctx.fillStyle = "rgba(255,255,255,0.08)";
@@ -1285,7 +1256,6 @@
       ctx.lineWidth = 4;
       ctx.stroke();
 
-      // Biểu tượng quả địa cầu chuyển đổi số
       ctx.strokeStyle = "#00D4FF";
       ctx.lineWidth = 4;
       ctx.beginPath(); ctx.arc(cx, cyVec, 52, 0, Math.PI * 2); ctx.stroke();
@@ -1307,19 +1277,19 @@
         ctx.fillText(sLines[si], cx, cyVec + 162 + hLines.length * 36 + 24 + si * 30);
       }
       ctx.textAlign = "left";
-    }
 
-    // Tag góc trên ảnh
-    ctx.font = "800 14px 'Noto Sans', sans-serif";
-    var mTagW = Math.min(460, ctx.measureText(catText).width + 32);
-    roundRectPath(ctx, rx + 20, ry + 20, mTagW, 34, 17);
-    ctx.fillStyle = "rgba(4,19,43,0.84)";
-    ctx.fill();
-    ctx.strokeStyle = "rgba(245,183,0,0.7)";
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-    ctx.fillStyle = "#F5B700";
-    ctx.fillText(catText, rx + 36, ry + 38);
+      // Tag góc trên vector
+      ctx.font = "800 14px 'Noto Sans', sans-serif";
+      var mTagW0 = Math.min(460, ctx.measureText(catText).width + 32);
+      roundRectPath(ctx, rx + 20, ry + 20, mTagW0, 34, 17);
+      ctx.fillStyle = "rgba(4,19,43,0.84)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(245,183,0,0.7)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = "#F5B700";
+      ctx.fillText(catText, rx + 36, ry + 38);
+    }
 
     // Caption dưới ảnh
     ctx.fillStyle = "rgba(4,19,43,0.95)";
@@ -1342,30 +1312,91 @@
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    // 5. Bottom Ticker
+    // 5. Nền Bottom Ticker
     ctx.fillStyle = "#04132B";
     ctx.fillRect(0, 1020, 1920, 60);
     ctx.fillStyle = "rgba(0,212,255,0.5)";
     ctx.fillRect(0, 1020, 1920, 2);
 
-    // Ticker text scrolling
+    ctx.restore();
+  }
+
+  function drawDynamicStudioFrame(ctx, W, H, staticCanvas, s, imgObj, slidePct, globalElapsedSec, tickerWidth) {
+    // Blit toàn bộ lớp tĩnh trong < 1ms
+    ctx.drawImage(staticCanvas, 0, 0);
+
+    var scale = W / 1920;
+    ctx.save();
+    ctx.scale(scale, scale);
+
+    // 1. Thanh tiến trình slide bên trái
+    var lx = 48, ly = 136, lw = 1068, lh = 856;
+    var pGrad = ctx.createLinearGradient(lx, 0, lx + lw, 0);
+    pGrad.addColorStop(0, "#C81E1E");
+    pGrad.addColorStop(1, "#F5B700");
+    ctx.fillStyle = pGrad;
+    ctx.fillRect(lx, ly + lh - 8, lw * Math.max(0, Math.min(1, slidePct)), 8);
+
+    // 2. Ảnh thật Ken Burns (nếu có ảnh) + Tag góc trên
+    if (imgObj) {
+      var rx = 1150, ry = 136, rw = 722, rh = 856;
+      var stageH = rh - 122;
+      ctx.save();
+      roundRectPath(ctx, rx, ry, rw, rh, 24);
+      ctx.clip();
+      ctx.beginPath(); ctx.rect(rx, ry, rw, stageH); ctx.clip();
+
+      var zoom = 1.0 + 0.08 * slidePct;
+      var iRatio = imgObj.width / imgObj.height;
+      var bRatio = rw / stageH;
+      var dw, dh;
+      if (iRatio > bRatio) {
+        dh = stageH * zoom;
+        dw = dh * iRatio;
+      } else {
+        dw = rw * zoom;
+        dh = dw / iRatio;
+      }
+      var dx = rx + (rw - dw) / 2 - (10 * slidePct);
+      var dy = ry + (stageH - dh) / 2 - (10 * slidePct);
+      ctx.drawImage(imgObj, dx, dy, dw, dh);
+
+      var catText = getSlideCat(s).toUpperCase();
+      ctx.font = "800 14px 'Noto Sans', sans-serif";
+      ctx.textBaseline = "middle";
+      var mTagW = Math.min(460, ctx.measureText(catText).width + 32);
+      roundRectPath(ctx, rx + 20, ry + 20, mTagW, 34, 17);
+      ctx.fillStyle = "rgba(4,19,43,0.84)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(245,183,0,0.7)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = "#F5B700";
+      ctx.fillText(catText, rx + 36, ry + 38);
+      ctx.restore();
+    }
+
+    // 3. Chữ chạy Bottom Ticker
+    ctx.fillStyle = "#04132B";
+    ctx.fillRect(200, 1022, 1720, 58);
     ctx.save();
     ctx.beginPath(); ctx.rect(200, 1022, 1720, 58); ctx.clip();
     ctx.fillStyle = "#F8FAFC";
     ctx.font = "700 20px 'Noto Sans', sans-serif";
-    var pxSpeed = 105; // px/giây
+    ctx.textBaseline = "middle";
+    var pxSpeed = 105;
     var offset = (globalElapsedSec * pxSpeed) % tickerWidth;
     var tx = 220 - offset;
     ctx.fillText(FULL_TICKER_STR, tx, 1051);
     ctx.fillText(FULL_TICKER_STR, tx + tickerWidth, 1051);
     ctx.restore();
 
-    // Nhãn đỏ ticker
     ctx.fillStyle = "#C81E1E";
     ctx.fillRect(0, 1020, 200, 60);
     ctx.fillStyle = "#FFFFFF";
     ctx.font = "900 18px 'Noto Sans', sans-serif";
     ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
     ctx.fillText("BẢN TIN SỐ", 100, 1051);
     ctx.textAlign = "left";
 
@@ -1392,7 +1423,6 @@
     var includeAudio = expIncludeAudioEl.checked;
     var monitorAudio = expMonitorAudioEl.checked;
 
-    // Dừng phát live hiện tại để tránh đè tiếng
     stopVoice();
     isExporting = true;
     cancelExportFlag = false;
@@ -1409,7 +1439,11 @@
     offCanvas.height = H;
     var offCtx = offCanvas.getContext("2d");
 
-    // Đo độ rộng ticker chuẩn
+    var staticCanvas = document.createElement("canvas");
+    staticCanvas.width = W;
+    staticCanvas.height = H;
+    var staticCtx = staticCanvas.getContext("2d");
+
     offCtx.font = "700 " + Math.round(20 * (W / 1920)) + "px 'Noto Sans', sans-serif";
     var tickerWidthLogical = Math.max(1800, (offCtx.measureText(FULL_TICKER_STR).width / (W / 1920)));
 
@@ -1419,6 +1453,9 @@
 
     var audioCtx = null;
     var audioDest = null;
+    var carrierOsc = null;
+    var scheduledNodes = [];
+
     if (includeAudio && (window.AudioContext || window.webkitAudioContext)) {
       var AC = window.AudioContext || window.webkitAudioContext;
       audioCtx = new AC();
@@ -1427,22 +1464,28 @@
       }
       audioDest = audioCtx.createMediaStreamDestination();
       audioDest.stream.getAudioTracks().forEach(function (tr) { combinedStream.addTrack(tr); });
+
+      // Tín hiệu nền siêu nhỏ liên tục -> ép Chromium MediaRecorder KHÔNG nén/cắt khoảng lặng giữa các slide
+      carrierOsc = audioCtx.createOscillator();
+      var carrierGain = audioCtx.createGain();
+      carrierOsc.frequency.value = 20;
+      carrierGain.gain.value = 0.00001;
+      carrierOsc.connect(carrierGain);
+      carrierGain.connect(audioDest);
+      carrierOsc.start();
     }
 
     var totalSlidesToExport = toSlide - fromSlide + 1;
-    var activeSourceNode = null;
-
     var stopHandler = function () {
       cancelExportFlag = true;
       exportStatusText.textContent = "Đang dừng xuất video...";
-      if (activeSourceNode) {
-        try { activeSourceNode.stop(); } catch (e) {}
+      for (var k = 0; k < scheduledNodes.length; k++) {
+        try { scheduledNodes[k].stop(); } catch (e) {}
       }
     };
     stopExportBtn.onclick = stopHandler;
 
-    // BƯỚC 1: Tải trước TOÀN BỘ ảnh & giọng đọc TRƯỚC KHI bấm ghi hình
-    // -> Loại bỏ hoàn toàn khoảng chờ mạng gây đơ khung hình và lệch tiếng khi ghi bằng MediaRecorder
+    // BƯỚC 1: Tải trước TOÀN BỘ ảnh & giọng đọc trước khi ghi hình
     var preloaded = [];
     for (var pNum = fromSlide; pNum <= toSlide; pNum++) {
       if (cancelExportFlag) break;
@@ -1459,16 +1502,22 @@
         loadCorsImage(pObj.img, 8000),
         (includeAudio && audioCtx) ? fetchAudioBuffer(pIdx, audioCtx) : Promise.resolve(null)
       ]);
+      var playbackRate = (pIdx === 0) ? TTS_SPEED_SLIDE1 : TTS_SPEED_OTHERS;
+      var speechSec = pAssets[1] ? (pAssets[1].duration / playbackRate) : Math.min(8, (pObj.duration || 6));
       preloaded.push({
         sNum: pNum,
         sIdx: pIdx,
         sObj: pObj,
         imgObj: pAssets[0],
-        audioBuf: pAssets[1]
+        audioBuf: pAssets[1],
+        playbackRate: playbackRate,
+        speechSec: speechSec,
+        totalSlideSec: speechSec + pauseSec
       });
     }
 
     if (cancelExportFlag || preloaded.length === 0) {
+      if (carrierOsc) { try { carrierOsc.stop(); } catch (e) {} }
       if (audioCtx) { try { await audioCtx.close(); } catch (e) {} }
       isExporting = false;
       stopExportBtn.style.display = "none";
@@ -1479,11 +1528,12 @@
       return;
     }
 
-    // Vẽ sẵn frame đầu tiên của Slide 1 trước khi gọi recorder.start()
-    drawStudioFrame(offCtx, W, H, preloaded[0].sObj, preloaded[0].sIdx, preloaded[0].imgObj, 0, 0, tickerWidthLogical);
+    // Dựng sẵn lớp tĩnh Slide 1 & vẽ frame đầu tiên trước khi bấm recorder.start()
+    drawStaticSlideLayer(staticCtx, W, H, preloaded[0].sObj, preloaded[0].sIdx, !!preloaded[0].imgObj);
+    drawDynamicStudioFrame(offCtx, W, H, staticCanvas, preloaded[0].sObj, preloaded[0].imgObj, 0, 0, tickerWidthLogical);
     previewCtx.drawImage(offCanvas, 0, 0, previewCanvas.width, previewCanvas.height);
 
-    // BƯỚC 2: Khởi động MediaRecorder & đồng bộ tuyệt đối theo AudioContext.currentTime
+    // BƯỚC 2: Khởi động MediaRecorder & đặt lịch toàn bộ âm thanh chính xác theo AudioContext
     var formatInfo = pickSupportedMime();
     var recOpts = { videoBitsPerSecond: (W >= 1920 ? 5000000 : 2800000) };
     if (formatInfo.mime) recOpts.mimeType = formatInfo.mime;
@@ -1509,79 +1559,95 @@
       try { await audioCtx.resume(); } catch (e) {}
     }
 
-    // Dùng duy nhất 1 đồng hồ gốc để hình và tiếng không bao giờ trôi khỏi nhau
     var getClockSec = function () {
       return audioCtx ? audioCtx.currentTime : (performance.now() / 1000);
     };
 
-    recorder.start(1000);
-    var globalStartClock = getClockSec();
-    var nextSlideClock = globalStartClock;
-    var frameIntervalMs = 1000 / FPS;
-
-    var waitNextFrame = function (ms) {
+    var waitMs = function (ms) {
       return new Promise(function (resolve) { setTimeout(resolve, ms); });
     };
 
-    var exportedCount = 0;
-    for (var pi = 0; pi < preloaded.length; pi++) {
-      if (cancelExportFlag) break;
-      var item = preloaded[pi];
-      var sNum = item.sNum;
-      var sIdx = item.sIdx;
-      var sObj = item.sObj;
-      var imgObj = item.imgObj;
-      var audioBuf = item.audioBuf;
+    recorder.start(1000);
+    // Chờ 150ms cho bộ mã hóa MediaRecorder ổn định hẳn rồi mới chốt mốc 0 của cả hình lẫn tiếng
+    await waitMs(150);
 
-      var playbackRate = (sIdx === 0) ? TTS_SPEED_SLIDE1 : TTS_SPEED_OTHERS;
-      var speechSec = audioBuf ? (audioBuf.duration / playbackRate) : Math.min(8, (sObj.duration || 6));
-      var totalSlideSec = speechSec + pauseSec;
+    var globalStartClock = getClockSec();
+    var cursorSec = 0;
+    for (var ti = 0; ti < preloaded.length; ti++) {
+      var pItem = preloaded[ti];
+      pItem.startOffsetSec = cursorSec;
+      pItem.endOffsetSec = cursorSec + pItem.totalSlideSec;
+      cursorSec = pItem.endOffsetSec;
 
-      var slideStartClock = nextSlideClock;
-      var slideEndClock = slideStartClock + totalSlideSec;
-      nextSlideClock = slideEndClock;
-
-      // Phát âm thanh đúng mốc slideStartClock trên AudioContext
-      if (includeAudio && audioCtx && audioBuf) {
+      if (includeAudio && audioCtx && pItem.audioBuf) {
         var src = audioCtx.createBufferSource();
-        src.buffer = audioBuf;
-        src.playbackRate.value = playbackRate;
+        src.buffer = pItem.audioBuf;
+        src.playbackRate.value = pItem.playbackRate;
         src.connect(audioDest);
         if (monitorAudio) src.connect(audioCtx.destination);
-        activeSourceNode = src;
-        try {
-          src.start(Math.max(audioCtx.currentTime, slideStartClock));
-        } catch (e) {
-          try { src.start(); } catch (e2) {}
+        src.start(globalStartClock + pItem.startOffsetSec);
+        scheduledNodes.push(src);
+      }
+    }
+
+    var totalTimelineSec = cursorSec;
+    var frameIntervalMs = 1000 / FPS;
+    var renderedStaticIdx = 0;
+    var lastUiUpdateMs = 0;
+    var exportedCount = 0;
+
+    while (!cancelExportFlag) {
+      var nowClock = getClockSec();
+      var gElapsedSec = Math.max(0, nowClock - globalStartClock);
+      if (gElapsedSec >= totalTimelineSec) {
+        exportedCount = preloaded.length;
+        break;
+      }
+
+      // Tìm chính xác slide ứng với thời điểm gElapsedSec (không bao giờ trôi hay lệch tiếng)
+      var curIdx = preloaded.length - 1;
+      for (var j = 0; j < preloaded.length; j++) {
+        if (gElapsedSec < preloaded[j].endOffsetSec) {
+          curIdx = j;
+          break;
         }
       }
+      exportedCount = curIdx + 1;
 
-      while (!cancelExportFlag) {
-        var nowClock = getClockSec();
-        var sElapsedSec = Math.max(0, nowClock - slideStartClock);
-        var gElapsedSec = Math.max(0, nowClock - globalStartClock);
-        var slidePct = Math.min(1, sElapsedSec / Math.max(0.1, totalSlideSec));
-
-        drawStudioFrame(offCtx, W, H, sObj, sIdx, imgObj, slidePct, gElapsedSec, tickerWidthLogical);
-        previewCtx.drawImage(offCanvas, 0, 0, previewCanvas.width, previewCanvas.height);
-
-        var overallPct = 15 + ((exportedCount + slidePct) / totalSlidesToExport) * 85;
-        expBarFill.style.width = Math.min(100, overallPct).toFixed(1) + "%";
-        exportStatusText.textContent =
-          "🔴 Bước 2/2: Đang ghi hình Slide " + String(sNum).padStart(2, "0") + "/" + String(toSlide).padStart(2, "0") +
-          " · " + overallPct.toFixed(0) + "% · Đã ghi " + formatSeconds(gElapsedSec);
-        exportSubText.textContent =
-          (imgObj ? "✓ Ảnh gốc sắc nét" : "◈ Thẻ đồ họa chuẩn (không vướng CORS)") + "  |  " +
-          (audioBuf ? ("✓ Giọng BTV (" + speechSec.toFixed(1) + "s)") : (includeAudio ? "⚠️ Không tải được tiếng slide này" : "Chế độ không tiếng"));
-
-        if (nowClock >= slideEndClock) break;
-        var remainMs = (slideEndClock - nowClock) * 1000;
-        await waitNextFrame(Math.min(Math.max(4, frameIntervalMs), Math.max(4, remainMs)));
+      var activeItem = preloaded[curIdx];
+      if (curIdx !== renderedStaticIdx) {
+        drawStaticSlideLayer(staticCtx, W, H, activeItem.sObj, activeItem.sIdx, !!activeItem.imgObj);
+        renderedStaticIdx = curIdx;
       }
 
-      activeSourceNode = null;
-      exportedCount++;
+      var sElapsedSec = Math.max(0, gElapsedSec - activeItem.startOffsetSec);
+      var slidePct = Math.min(1, sElapsedSec / Math.max(0.1, activeItem.totalSlideSec));
+
+      drawDynamicStudioFrame(offCtx, W, H, staticCanvas, activeItem.sObj, activeItem.imgObj, slidePct, gElapsedSec, tickerWidthLogical);
+
+      // Giảm tần suất cập nhật DOM & preview xuống 4 lần/giây để CPU rảnh tay ghi hình mượt 100%
+      var perfNow = performance.now();
+      if (perfNow - lastUiUpdateMs >= 250) {
+        lastUiUpdateMs = perfNow;
+        previewCtx.drawImage(offCanvas, 0, 0, previewCanvas.width, previewCanvas.height);
+        var overallPct = 15 + (gElapsedSec / Math.max(0.1, totalTimelineSec)) * 85;
+        expBarFill.style.width = Math.min(100, overallPct).toFixed(1) + "%";
+        exportStatusText.textContent =
+          "🔴 Bước 2/2: Đang ghi hình Slide " + String(activeItem.sNum).padStart(2, "0") + "/" + String(toSlide).padStart(2, "0") +
+          " · " + overallPct.toFixed(0) + "% · " + formatSeconds(gElapsedSec) + " / " + formatSeconds(totalTimelineSec);
+        exportSubText.textContent =
+          (activeItem.imgObj ? "✓ Ảnh gốc sắc nét" : "◈ Thẻ đồ họa chuẩn") + "  |  " +
+          (activeItem.audioBuf ? ("✓ Giọng BTV (" + activeItem.speechSec.toFixed(1) + "s) · Nghỉ " + pauseSec + "s") : (includeAudio ? "⚠️ Không tải được tiếng slide này" : "Chế độ không tiếng"));
+      }
+
+      var drawCost = performance.now() - perfNow;
+      await waitMs(Math.max(4, frameIntervalMs - drawCost));
     }
+
+    for (var m = 0; m < scheduledNodes.length; m++) {
+      try { scheduledNodes[m].stop(); } catch (e) {}
+    }
+    if (carrierOsc) { try { carrierOsc.stop(); } catch (e) {} }
 
     if (recorder.state !== "inactive") {
       recorder.stop();
@@ -1613,7 +1679,6 @@
       : ("✅ Hoàn tất xuất video " + exportedCount + " slides (" + sizeMb + " MB · " + ext.toUpperCase() + ")");
     exportSubText.textContent = "Đã tự động kích hoạt tải file: " + fileName + " — sẵn sàng đăng lên Fanpage!";
 
-    // Tự động bấm tải về máy
     if (blob.size > 10000) {
       downloadVideoLink.click();
     }
